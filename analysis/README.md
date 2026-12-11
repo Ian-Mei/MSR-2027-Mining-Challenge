@@ -3,7 +3,7 @@
 One folder per research question. Each owner works in their own folder, so nobody edits the same files.
 
 | Folder | RQ | Owner(s) |
-|---|---|---|
+| --- | --- | --- |
 | [rq1_staleness/](rq1_staleness/) | How often do skills become outdated? | Ian, Ethan |
 | [rq2_modified_copies/](rq2_modified_copies/) | Do modified copies add command execution or network access? | Euba |
 | [rq3_bundled_scripts/](rq3_bundled_scripts/) | How often do skills bundle executables, and how far do they spread? | Chloe |
@@ -18,13 +18,12 @@ One folder per research question. Each owner works in their own folder, so nobod
 - **Clear notebook outputs before committing.**
 - **Never run a script from the dataset.** Static analysis only (see risks in [docs/project_plan.md](../docs/project_plan.md)).
 - Work on a branch named after your RQ (for example `rq2`), and open a PR into `main` when something works.
+  Everything in the report must end up on `main`: the graders check the replication package.
+- **Replication package rule:** every number, table and figure in the report must come from your `run.py` (or a
+  script next to it). List each file it writes in your folder's README under "Outputs", and add each report table
+  or figure to the reproduction table in the [root README](../README.md#reproducing-the-results). Copy final
+  figures into `paper/figures/`.
 
-## Shared schedule
+## Final submission
 
-| Date | Milestone (everyone) |
-|---|---|
-| Thu Nov 12 | One preliminary number or chart per RQ for the TA check-in |
-| Tue Nov 24 | Pipeline runs end to end on the sample (most-copied skills + random sample) |
-| Sun Dec 6 | Full results, including the threshold and sample-vs-top comparisons |
-| Sun Dec 13 | Final answers written up in your folder's `FINDINGS.md`; team review |
-| Tue Dec 15 | Final project due, 11:55 PM EST |
+Requirements, RQ status and the checklist for the report, slides and replication package: [docs/final_submission.md](../docs/final_submission.md).

@@ -1,39 +1,94 @@
-% MSR 2027 Mining Challenge: 4 pages + 1 page references, double-anonymous.
-% Do NOT add compsoc/compsocconf options or change spacing/font sizes.
-\documentclass[10pt,conference]{IEEEtran}
+% CS 520 Fall 2026 final project report (MSR 2027 Mining Challenge track, GitSkills).
+% Format rules (graded): main text 11 pt, 1-inch margins on all sides, letter paper,
+% at most 10 pages NOT counting references and appendices. Do not change the font size or margins.
+% Figures, tables, captions, footnotes and references may be smaller.
+% Build: latexmk -pdf main.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{url}
 \usepackage{cite}
-
-\begin{document}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
 
 \title{TODO: Title}
-\author{\IEEEauthorblockN{Anonymous Author(s)}}
+\author{Ian Mei \and Ethan Ryan \and Euba TODO \and Chloe TODO\\[2pt]
+  \small CS 520, University of Massachusetts Amherst, Fall 2026}
+\date{December 2026}
+
+\begin{document}
 \maketitle
 
 \begin{abstract}
-TODO
+TODO: problem, data, one sentence of findings per RQ.
 \end{abstract}
 
 \section{Introduction}
+% Problem, why it matters, the RQs stated explicitly, and a summary of the ANSWERS.
+% A reader should understand the main findings from the introduction alone.
+% Relate the RQs to the challenge description (direction 5: maintenance and trust).
+\begin{itemize}
+  \item \textbf{RQ1:} How often do skills become outdated relative to the projects and tools they describe?
+  \item \textbf{RQ2:} Do modified copies of widely reused skills introduce command execution or network access
+    absent from the original?
+  \item \textbf{RQ3:} How often do skills bundle executable files, and how widely are these skills copied?
+\end{itemize}
 
-\section{Dataset}
-% State the exact snapshot/version used (required).
-We use the GitSkills dataset~\cite{gitskills} (July 2026 collection, Hugging Face Parquet mirror, revision \texttt{ebab174}).
+\section{Background and Related Work}
+% Cite PUBLISHED research papers (not just websites) and say how our work relates to each.
+% Add entries to refs.bib.
+We use the GitSkills dataset~\cite{gitskills}.
 
 \section{Methodology}
+% Enough detail that another team could repeat the study.
+
+\subsection{Dataset}
+% Required: dataset name, selection, filtering, processing, and data points per analysis.
+We use GitSkills~\cite{gitskills} (July 2026 collection), via its Hugging Face Parquet mirror at revision
+\texttt{ebab174}. TODO: tables used, filters (e.g., \texttt{history\_fetched = 1}), how many skills and repos
+each analysis keeps and skips.
+
+\subsection{RQ1: Staleness}
+% Repo staleness: gap between a skill's last commit and its repo's pushed_at; stale at T = 3, 6, 12 months;
+% age-conditioned rate. Tool staleness: TODO. Number of data points.
+
+\subsection{RQ2: Modified Copies}
+% Grouping, parent selection, diff detector, hand-labelled precision sample. Number of data points.
+
+\subsection{RQ3: Bundled Scripts}
+% Extension counts, static classifier, agreement check, statistical test. Number of data points.
 
 \section{Results}
+% Answer every RQ. State what we FOUND. Tables and figures with labels; statistical tests where relevant.
+% Every table and figure must be listed in the README's reproduction table.
 
-\section{Threats to Validity}
+\subsection{RQ1: Staleness}
 
-\section{Ethical Considerations}
-% Required by the challenge, before the conclusion.
+\subsection{RQ2: Modified Copies}
+
+\subsection{RQ3: Bundled Scripts}
+
+\section{Discussion and Threats to Validity}
+% What the results mean. Threats (data bias, measurement error, confounders, sample size) and mitigations.
 
 \section{Conclusion}
+% Contributions, findings, future work.
 
-\bibliographystyle{IEEEtran}
+\bibliographystyle{plain}
 \bibliography{refs}
+
+\appendix
+\section{Contributions Statement}
+% Read by graders; does not count toward the page limit. All members must agree.
+% Be specific: "wrote the scripts for X and produced Table 2", not "worked on the experiments".
+\begin{itemize}
+  \item \textbf{Ian Mei:} set up the repository, data download pipeline and DuckDB loader; implemented the RQ1
+    repo-staleness analysis; TODO.
+  \item \textbf{Ethan Ryan:} TODO.
+  \item \textbf{Euba TODO:} TODO.
+  \item \textbf{Chloe TODO:} TODO.
+\end{itemize}
 
 \end{document}
