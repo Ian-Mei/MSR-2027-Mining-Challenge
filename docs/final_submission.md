@@ -1,0 +1,102 @@
+# Final submission
+
+Requirements and our checklist for the final project, in one place. Official source:
+[finalProject.pdf](https://people.cs.umass.edu/~brun/class/2026Fall/CS520/project/finalProject.pdf). Challenge
+description: <https://2027.msrconf.org/track/msr-2027-mining-challenge>. Canvas:
+<https://umamherst.instructure.com/courses/41134>. Check items off as they finish.
+
+## Deadlines and deliverables
+
+| What | When |
+| --- | --- |
+| Final presentation: 7-min talk at a group meeting with our TA (book a slot early; be ready by Thu Dec 10) | Thu Dec 10 - Tue Dec 15, 2026 |
+| Canvas submission (one member submits) | **Tue Dec 15, 2026, 11:55 PM EST** |
+
+The final project has four parts: (1) the presentation, (2) the report, (3) the replication package, and (4) the
+contributions statement, which is an appendix of the report. On Canvas we submit three items:
+
+- [ ] Report PDF, including the contributions statement appendix
+- [ ] Link to the replication package repository
+- [ ] Slides PDF
+
+## Grading (100 points)
+
+No points are lost for negative results, as long as they are reported honestly and explained.
+
+| Criterion | Points | What graders check |
+| --- | --- | --- |
+| Presentation | 10 | Within 7 min (stopped at 8, no credit for parts not reached), clear slides, practiced, focused on results, more than one member can answer questions |
+| Format and clarity | 10 | 11 pt main text, 1-inch margins, letter paper, at most 10 pages excluding references and appendices; clear writing; legible, labeled figures and tables; states findings, not only what was done |
+| Introduction and related work | 10 | Problem, why it matters, RQs, summary of answers; related work cites published papers and relates them to our work |
+| Methodology | 15 | Data, pipeline and design per RQ, repeatable. MSR: dataset named; selection, filtering, and number of data points per analysis |
+| Results | 25 | Every RQ answered, statistical tests where relevant, results make sense, scope fits team size. MSR: RQs relate to the challenge description |
+| Discussion, threats, conclusion | 10 | Meaning of results, credible threats and mitigations, future work |
+| Replication package | 15 | Accessible repo; README covers install, data, and reproducing every table and figure; code plausibly produces the results |
+| Slides and contributions | 5 | Slides on Canvas; specific contributions per member |
+
+## Where each RQ stands
+
+The only place RQ status is tracked. Tasks and "Done when" criteria are in each RQ's README under
+[analysis/](../analysis/).
+
+| RQ | Owner(s) | In the repo now | Missing for the report |
+| --- | --- | --- | --- |
+| RQ1 repo staleness | Ian | `analysis/rq1_staleness/run.py` on branch `rq1` (not merged to `main`): gap between skill last commit and repo `pushed_at`, stale shares at 3/6/12 months by location class, age-conditioned rates, histogram | Top-copied vs. random sample split with a test; `FINDINGS.md`; merge to `main` |
+| RQ1 tool staleness | Ethan | Nothing pushed | Tool and version extraction, release dates, hand-checked precision sample, results |
+| RQ2 modified copies | Euba | Starter script only | Grouping, parent choice, diff detector, precision sample, results |
+| RQ3 bundled scripts | Chloe | Starter script only | Extension counts, static classifier, agreement check, Mann-Whitney U test, results |
+
+## Presentation (7 min hard limit)
+
+All members attend; missing it without a valid excuse costs that student 20 of 100 points. Results get most of the
+time. Each speaker should also be ready for questions on another member's part. Use the TA's feedback to improve the
+report before it is due.
+
+| Slide(s) | Required topic | Content | Time | Speaker |
+| --- | --- | --- | --- | --- |
+| 1 | The Problem | GitSkills, the three RQs, one-sentence summary on the slide | 1:00 | TBD |
+| 2 | The Design | Data, filtering (`history_fetched = 1`, samples), pipeline per RQ, what we measured | 1:30 | TBD |
+| 3-5 | The Results | One slide per RQ: key number or chart, and how we know it makes sense | 3:30 | RQ owners |
+| 6 | The Conclusions | What it means, main threats to validity, what we learned | 1:00 | TBD |
+
+- [ ] Slot booked with TA
+- [ ] Slides drafted
+- [ ] Rehearsed under 7 minutes
+- [ ] Slides exported to PDF for Canvas
+
+## Report ([paper/main.tex](../paper/main.tex))
+
+Format: main text 11 pt, 1-inch margins, letter paper, at most 10 pages not counting references and appendices.
+Figures, tables, captions, footnotes and references may be smaller. Staff may skip appendices other than the
+contributions statement, so everything needed goes in the 10 pages.
+
+| Section | What it must contain | Owner | Status |
+| --- | --- | --- | --- |
+| Introduction | Problem, why it matters, RQs stated explicitly, summary of the answers (readable on its own) | TBD | Not started |
+| Background and related work | Published research papers, and how our work relates to each | TBD | Not started |
+| Methodology: dataset | GitSkills, how we selected, filtered and processed it, data points per analysis, how RQs relate to the challenge | TBD | Not started |
+| Methodology and Results: RQ1 | Repeatable design; what we found, with tables, figures and tests | Ian, Ethan | Not started |
+| Methodology and Results: RQ2 | Same | Euba | Not started |
+| Methodology and Results: RQ3 | Same | Chloe | Not started |
+| Discussion and threats to validity | What results mean; data bias, measurement error, confounders, sample size; mitigations | TBD | Not started |
+| Conclusion | Contributions, findings, future work | TBD | Not started |
+| Appendix: contributions statement | Per member, specific bullets (e.g. "wrote the RQ1 scripts and produced Table 2"); all members agree, or contact the professor before the deadline | Everyone | Not started |
+
+- [ ] At least 2 published papers per RQ in related work (owners pick)
+- [ ] Every RQ states the number of data points it is based on
+- [ ] Statistical test for every comparison (top-copied vs. random, group comparisons)
+- [ ] Each RQ meets its "Done when" criteria (in its README), which answers the TA's mid-point question
+- [ ] Full names of all authors in `main.tex`
+- [ ] Builds to PDF with 11 pt main text, 1-inch margins, letter paper; main text at most 10 pages
+- [ ] Every table and figure is listed in the README's reproduction table
+
+## Replication package (this repo)
+
+- [ ] All RQ branches merged into `main`
+- [ ] Each RQ's `run.py` produces every number, table and figure it contributes to the report
+- [ ] README reproduction table filled in (report item, script, output file)
+- [ ] Dependency versions pinned: `pip freeze > requirements-lock.txt` from the environment that produced the results
+- [ ] README states disk, RAM and runtime needed
+- [ ] Fresh-clone check: clone, install, download data, run each script
+- [ ] Course staff can access the repo (make it public or add the TA). It lives at `github.com/Ian-Mei/MSR-2027-Mining-Challenge`, so Ian controls this
+- [ ] No notebook outputs or data files committed

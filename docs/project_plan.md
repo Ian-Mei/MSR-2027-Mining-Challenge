@@ -1,7 +1,7 @@
 # Project plan
 
-The 1-page plan we submitted on Canvas (Oct 8, 2026), kept up to date as the plan changes.
-We answer the research questions; we are not writing the MSR paper.
+The 1-page plan we submitted on Canvas (Oct 8, 2026). What changed since is under
+[Changes since the plan](#changes-since-the-plan). Requirements for the final report: [final_submission.md](final_submission.md).
 
 ## Dataset(s)
 
@@ -13,7 +13,7 @@ Challenge direction 5, **maintenance and trust**. Skills can instruct agents to 
 resources, and execute bundled scripts, and they are copied between repositories without formal review.
 
 | RQ | Question | Owner(s) |
-|---|---|---|
+| --- | --- | --- |
 | **RQ1** | How often do skills become outdated relative to the projects and tools they describe? | Ian, Ethan |
 | **RQ2** | Do modified copies of widely reused skills introduce command execution or network access absent from the original (the analog of a supply-chain attack in an ecosystem without a registry)? | Euba |
 | **RQ3** | How often do skills bundle executable files, and how widely are these skills copied? | Chloe |
@@ -32,13 +32,26 @@ shell commands, downloads (curl, wget), package installs, or new URLs. Report ho
 it into one of three groups: read-only, modifies files or the system, or uses the network. Compare how widely
 each group is copied.
 
+## Changes since the plan
+
+- **RQ1 "outdated" is operationalized in two parts.** Repo staleness (Ian): a skill is stale at T months when its
+  repo kept being pushed to for more than T months after the skill's last commit (T = 3, 6, 12). Because most skills
+  are only a few months old at the July 2026 snapshot, we also report an age-conditioned rate: among skills last
+  edited at least T months before the snapshot, the share that went stale. Tool staleness (Ethan) compares tool
+  versions mentioned in skills with release dates; nothing for it is pushed yet.
+- **Mid-point feedback from our TA**: the TA asked, "How will you know when you are done?" We had no answer at the
+  meeting. Our answer is an explicit "Done when" list for each RQ, in its README
+  ([RQ1](../analysis/rq1_staleness/README.md#done-when), [RQ2](../analysis/rq2_modified_copies/README.md#done-when),
+  [RQ3](../analysis/rq3_bundled_scripts/README.md#done-when)). The report uses the same criteria.
+
 ## Risks and mitigations
 
 | Risk | Mitigation |
-|---|---|
+| --- | --- |
 | We can't tell which version is the original | Use the earliest commit date; report results with and without uncertain groups |
 | Running untrusted scripts is unsafe | Static analysis only; if anything must run, use a disposable sandbox with no network access |
 | The dataset is too large to process in time | Start with the most-copied skills plus a random sample; scale up if there's time |
 | "Outdated" is subjective | Define it with explicit thresholds; show how results change under several thresholds |
 | Missing or rewritten git history | Skip affected repos in the timing analysis (`history_fetched = 1` only) and report how many were skipped |
+| Most skills are too young to have gone stale (right-censoring) | RQ1 also reports an age-conditioned rate over skills old enough to reach each threshold |
 | Highly copied skills might not represent the full dataset | Analyze highly copied skills and a random sample separately; state which group each result represents; compare |
