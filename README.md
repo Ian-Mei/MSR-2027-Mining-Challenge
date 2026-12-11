@@ -1,12 +1,21 @@
 # MSR 2027 Mining Challenge: GitSkills
 
-CS 520 (Fall 2026, UMass Amherst) final project. We are mining the
-[GitSkills](https://arxiv.org/abs/2608.10906) dataset of agent-skill files (`SKILL.md`) on GitHub
-for the [MSR 2027 Mining Challenge](https://2027.msrconf.org/track/msr-2027-mining-challenge).
+CS 520 (Fall 2026, UMass Amherst) final project, and its **replication package**. We mine the
+[GitSkills](https://arxiv.org/abs/2608.10906) dataset of agent-skill files (`SKILL.md`) on GitHub, following
+direction 5 (maintenance and trust) of the
+[MSR 2027 Mining Challenge](https://2027.msrconf.org/track/msr-2027-mining-challenge).
 
-- Course requirements and deadlines: [docs/requirements.md](docs/requirements.md)
-- Project plan and research questions: [docs/project_plan.md](docs/project_plan.md)
-- Paper draft (IEEEtran, 4 + 1 pages): [paper/main.tex](paper/main.tex)
+## Research questions
+
+- **RQ1**: How often do skills become outdated relative to the projects and tools they describe?
+- **RQ2**: Do modified copies of widely reused skills introduce command execution or network access absent from the original?
+- **RQ3**: How often do skills bundle executable files, and how widely are these skills copied?
+
+## Documents
+
+- Final report source: [paper/main.tex](paper/main.tex)
+- Course requirements, grading, RQ status and submission checklist: [docs/final_submission.md](docs/final_submission.md)
+- Project plan and changes since: [docs/project_plan.md](docs/project_plan.md)
 
 ## Dataset
 
@@ -14,8 +23,8 @@ GitSkills (Destefanis, Graziotin, Vaccargiu, Ortu; MSR '27) holds 3,797,117 `SKI
 from 282,200 public GitHub repositories, collected in July 2026. They dedupe to 1,877,981 distinct contents.
 
 | Source | Link | Notes |
-|---|---|---|
-| Hugging Face (Parquet) | https://huggingface.co/datasets/mvaccargiu/gitskills | **What we use.** One folder per table |
+| --- | --- | --- |
+| Hugging Face (Parquet) | https://huggingface.co/datasets/mvaccargiu/gitskills | **What we use**, pinned to revision `ebab17454a7c236f8f26b183567f1a126f42e3f8`. One folder per table |
 | Zenodo (full SQLite) | https://doi.org/10.5281/zenodo.21875637 | ~44 GB single file |
 | GitHub sample | https://github.com/giuseppedestefanis/gitskills-sample | Small zip for quick looks |
 
@@ -30,18 +39,33 @@ Tables:
 
 ## Setup
 
+Tested with Python 3.14 on macOS. Needs about 13 GB of free disk for the full download. RAM and runtime: TODO,
+measure during the fresh-clone check.
+
 ```bash
 python -m venv .venv
-source .venv/Scripts/activate      # Windows Git Bash; use .venv/bin/activate on macOS/Linux
+source .venv/bin/activate          # macOS/Linux; on Windows Git Bash use .venv/Scripts/activate
 pip install -r requirements.txt
+```
 
-# Small tables first, plus 2 parts of artifacts for prototyping
+## Obtaining the data
+
+The data is too large for git (the full Parquet mirror is about 12.5 GB). `scripts/download_data.py` fetches the
+pinned revision from Hugging Face into `data/gitskills/data/<table>/part-*.parquet`, which git ignores.
+
+```bash
+# Everything the analyses need (all parts of all four tables)
+python scripts/download_data.py --tables all
+
+# Or, for a quick look: small tables plus 2 parts of artifacts
 python scripts/download_data.py --tables repos mining_runs
 python scripts/download_data.py --tables artifacts --parts 2
 python scripts/explore.py
 ```
 
-Data lands in `data/gitskills/data/<table>/part-*.parquet`, which git ignores. Query it with DuckDB:
+Reported results use the **full** download; results from a partial download will differ.
+
+Query the data with DuckDB:
 
 ```python
 import sys; sys.path.insert(0, "src")
@@ -50,14 +74,37 @@ con = connect()
 con.sql("SELECT location_class, count(*) n FROM artifacts GROUP BY 1 ORDER BY n DESC").show()
 ```
 
+## Reproducing the results
+
+Run each script from the repo root. Outputs go to `results/<rq folder>/` (git-ignored). The figures used in the
+report are copied from there into `paper/figures/` by hand and committed.
+
+```bash
+python analysis/rq1_staleness/run.py          # needs artifacts, repos
+python analysis/rq2_modified_copies/run.py    # needs artifacts
+python analysis/rq3_bundled_scripts/run.py    # needs artifacts, artifact_siblings
+```
+
+Every table and figure in the report, and where it comes from:
+
+| Report item | Script | Output file |
+| --- | --- | --- |
+| TODO (RQ1 staleness table) | `analysis/rq1_staleness/run.py` | `results/rq1_staleness/repo_staleness_summary.csv` |
+| TODO (RQ1 age-conditioned rates) | `analysis/rq1_staleness/run.py` | `results/rq1_staleness/repo_staleness_age_conditioned.csv` |
+| TODO (RQ1 gap histogram) | `analysis/rq1_staleness/run.py` | `results/rq1_staleness/repo_gap_hist.png` |
+| TODO (RQ2) | `analysis/rq2_modified_copies/run.py` | TODO |
+| TODO (RQ3) | `analysis/rq3_bundled_scripts/run.py` | TODO |
+
+To build the report: `cd paper && latexmk -pdf main.tex`.
+
 ## Layout
 
 ```
-docs/        course requirements, project plan, meeting notes
+docs/        project plan, final submission requirements and checklist
 scripts/     data download and one-off analysis scripts
 src/gitskills/   shared code (DuckDB loader, helpers)
 analysis/    one workspace per RQ (rq1_staleness, rq2_modified_copies, rq3_bundled_scripts); see analysis/README.md
-paper/       LaTeX source for the challenge paper
+paper/       LaTeX source for the final report (figures in paper/figures/)
 data/        downloaded dataset (git-ignored)
 results/     generated tables and figures (git-ignored; copy final figures to paper/figures/)
 ```
@@ -65,8 +112,10 @@ results/     generated tables and figures (git-ignored; copy final figures to pa
 ## Team
 
 | Name | RQ |
-|---|---|
-| Ian Mei | RQ1 |
-| Ethan | RQ1 |
+| --- | --- |
+| Ian Mei | RQ1 (repo staleness) |
+| Ethan Ryan | RQ1 (tool staleness) |
 | Euba | RQ2 |
 | Chloe | RQ3 |
+
+What each member did is in the contributions statement, an appendix of the report.
