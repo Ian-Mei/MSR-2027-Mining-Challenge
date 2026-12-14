@@ -76,12 +76,44 @@ TOOLS = {
     "spring-boot": ("spring-boot", [r"spring\s?boot\s?(\d\.\d)\b"]),
     "laravel": ("laravel", [r"\blaravel\s?(\d{1,2})\b"]),
     "rails": ("rails", [r"\brails\s?(\d\.\d|\d)\b"]),
+    # Added 2026-12-14: the 25 next most mentioned tools on endoflife.date. Notes on version capture:
+    # - "@" / "@^" forms are npm specifiers ("tailwindcss@3"); a bare major maps to the newest cycle in it.
+    # - Tailwind: major only, since "Tailwind 4.0" usually means v4 and minor cycles reach EOL within months.
+    # - MongoDB: major.minor only, since a bare major's newest cycle is a short-lived rapid release (7.3, not 7.0).
+    # - Elasticsearch: cycles are 9.x / 8.16+ / 7 / 6, so 6 and 7 are captured as a major.
+    # - NumPy: no "<" before the version ("numpy<2.0" is an upper bound).
+    "tailwind": ("tailwind-css", [r"\btailwind(?:\s?css)?(?:@\^?|\s?v?)([1-4])\b"]),
+    "ios": ("ios", [r"\bios\s?(1[1-9]|2[0-7])\b"]),
+    "debian": ("debian", [r"\bdebian[\s:-]?v?(1[0-3]|[7-9])\b"]),
+    "redis": ("redis", [r"\bredis[\s:-]?v?([5-8]\.\d{1,2}|[5-8])\b"]),
+    "svelte": ("svelte", [r"\bsvelte(?:@\^?|\s?v?)([2-5])\b"]),
+    "nuxt": ("nuxt", [r"\bnuxt(?:\.js|js)?(?:@\^?|\s?v?)([1-4])\b"]),
+    "android": ("android", [r"\bandroid\s?v?(1[0-7]|[4-9]\.\d|[4-9])\b"]),
+    "bootstrap": ("bootstrap", [r"\bbootstrap(?:@\^?|\s?v?)([2-5])\b"]),
+    "express": ("express", [r"\bexpress(?:\.js|js)?(?:@\^?|\s?v?)([2-5])\b"]),
+    "mysql": ("mysql", [r"\bmysql[\s:-]?v?([5-9]\.\d|[89])\b"]),
+    "rust": ("rust", [r"\brust[\s:]?v?(1\.\d{2,3})\b"]),
+    "alpine": ("alpine-linux", [r"\balpine(?:\s?linux)?[\s:-]?v?(3\.\d{1,2})\b"]),
+    "eslint": ("eslint", [r"\beslint(?:@\^?|\s?v?)(10|[1-9])\b"]),
+    "kotlin": ("kotlin", [r"\bkotlin\s?v?([12]\.\d{1,2})\b"]),
+    "centos": ("centos", [r"\bcentos[\s:-]?v?([5-8])\b"]),
+    "terraform": ("terraform", [r"\bterraform\s?v?(1\.\d{1,2})\b"]),
+    "numpy": ("numpy", [r"\bnumpy\s?(?:==|>=|~=|v)?\s?([12]\.\d{1,2})\b"]),
+    "symfony": ("symfony", [r"\bsymfony\s?v?([2-8]\.\d|[2-8])\b"]),
+    "nginx": ("nginx", [r"\bnginx[\s:/-]?v?(1\.\d{1,2})\b"]),
+    "dotnet-framework": ("dotnetfx", [r"\.net\s?framework\s?v?(4\.\d(?:\.\d)?)\b"]),
+    "mongodb": ("mongodb", [r"\bmongo(?:db)?[\s:]v?([1-9]\.\d)\b"]),
+    "elasticsearch": ("elasticsearch", [r"\belasticsearch[\s:]v?([89]\.\d{1,2}|[6-9])\b"]),
+    "electron": ("electron", [r"\belectron(?:@\^?|\s?v?)([1-4]\d|[3-9])\b"]),
+    "mariadb": ("mariadb", [r"\bmariadb[\s:-]?v?(1[0-3]\.\d{1,2}|5\.\d|1[0-3])\b"]),
+    "jquery": ("jquery", [r"\bjquery(?:@\^?|-|\s?v?)([1-4])\b"]),
 }
+OS_IMAGE_TOOLS = {"ubuntu", "debian", "alpine"}  # kept after a "-" prefix: image tags ("node:20-alpine3.19")
 # Each full pattern is PRE + REJECT + tool regex + PATCH + MARK, giving groups:
 #   1 PRE     words before that make it a minimum ("requires", ">=", "since")
 #   2 REJECT  text right before the tool name that means it is not the tool: a package name ("pytest-django",
-#             "@testing-library/react", "protoc-gen-go") or TypeScript's "module": "Node16". Kept: Ubuntu in
-#             image tags ("cuda-12.1-devel-ubuntu22.04") and paths ("docker.io/library/node:20", "vercel/next.js")
+#             "@testing-library/react", "protoc-gen-go") or TypeScript's "module": "Node16". Kept: OS names in
+#             image tags ("node:20-alpine3.19", ("cuda-12.1-devel-ubuntu22.04") and paths ("docker.io/library/node:20", "vercel/next.js")
 #   3 version
 #   4 PATCH   extra version parts ("3.11.4", "18.x")
 #   5 MARK    words after that make it a minimum or range ("+", "or later", "3.10-3.12", "is the floor", "以上")
@@ -98,7 +130,7 @@ VERSION_GROUP = 3
 def classify(m: re.Match, tool: str) -> str | None:
     """'exact', 'minimum', or None when the match is not really the tool."""
     pre, reject, version, _, mark = m.group(1, 2, 3, 4, 5)
-    if reject and tool != "ubuntu" and (reject.endswith("-") or "@" in reject or reject.lower().startswith("module")):
+    if reject and tool not in OS_IMAGE_TOOLS and (reject.endswith("-") or "@" in reject or reject.lower().startswith("module")):
         return None  # package name ("pytest-django", "@types/node") or TypeScript module setting
     if mark and mark.endswith("x"):  # "10-20x faster": a speed multiple, not a version range
         return None
@@ -109,20 +141,36 @@ def classify(m: re.Match, tool: str) -> str | None:
     return "exact"
 
 
+def fetch_product(product: str) -> tuple[list, str]:
+    req = urllib.request.Request(f"https://endoflife.date/api/v1/products/{product}/",
+                                 headers={"User-Agent": "gitskills-replication"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.load(resp)
+    return data["result"]["releases"], data["schema_version"]
+
+
 def load_eol(refresh: bool) -> dict:
-    """endoflife.date releases per product (API v1), from the cache or (if missing / --refresh-eol) the API."""
+    """endoflife.date releases per product (API v1), from the cache or (if missing / --refresh-eol) the API.
+
+    Products added to TOOLS after the cache was made are fetched and appended, with their date in `added`;
+    products already cached are never re-fetched unless --refresh-eol.
+    """
+    wanted = sorted({p for p, _ in TOOLS.values()})
     if EOL_CACHE.exists() and not refresh:
         cache = json.loads(EOL_CACHE.read_text())
-        print(f"EOL data: cache {EOL_CACHE.name}, fetched {cache['fetched_at']}")
+        missing = [p for p in wanted if p not in cache["products"]]
+        for product in missing:
+            cache["products"][product], _ = fetch_product(product)
+            cache.setdefault("added", {})[product] = date.today().isoformat()
+        if missing:
+            EOL_CACHE.write_text(json.dumps(cache, indent=1))
+            print(f"EOL data: fetched {len(missing)} new products into {EOL_CACHE.name}: {', '.join(missing)}")
+        print(f"EOL data: cache {EOL_CACHE.name}, fetched {cache['fetched_at']}"
+              + (f" (+{len(cache['added'])} products added later)" if cache.get("added") else ""))
         return cache["products"]
     products, schema = {}, None
-    for product in sorted({p for p, _ in TOOLS.values()}):
-        req = urllib.request.Request(f"https://endoflife.date/api/v1/products/{product}/",
-                                     headers={"User-Agent": "gitskills-replication"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            data = json.load(resp)
-        schema = data["schema_version"]
-        products[product] = data["result"]["releases"]
+    for product in wanted:
+        products[product], schema = fetch_product(product)
     EOL_CACHE.write_text(json.dumps({"fetched_at": date.today().isoformat(), "api": "v1", "schema_version": schema,
                                      "products": products}, indent=1))
     print(f"EOL data: fetched {len(products)} products from endoflife.date into {EOL_CACHE.name}")

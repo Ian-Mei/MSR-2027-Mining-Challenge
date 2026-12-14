@@ -47,10 +47,10 @@ when you are done?".
 - [x] Repo staleness: gap between the skill's last edit and the repo's last push
 - [x] Define "outdated" with explicit thresholds (3, 6 and 12 months) and report each, by location class
 - [x] Age-conditioned stale rate (only skills old enough to reach each threshold), to handle right-censoring
-- [x] Tool mentions: extraction rules for 18 endoflife.date tools, exact vs. minimum versions
-- [ ] Tool mentions: hand-label `precision_sample.csv` (200 mentions), save as `precision_labels.csv`
+- [x] Tool mentions: extraction rules for 43 endoflife.date tools (18, plus 25 added 2026-12-14), exact vs. minimum versions
+- [x] Tool mentions: hand-label `precision_sample.csv` (200 mentions), save as `precision_labels.csv`
 - [x] Newest-version rule (stale only if no newer version of the same tool in the skill), reported next to any-mention
-- [ ] Instruction check: hand-label `instruction_sample.csv` (100 stale skills), save as `instruction_labels.csv`
+- [x] Instruction check: hand-label `instruction_sample.csv` (100 stale skills), save as `instruction_labels.csv`
 - [x] Cache endoflife.date release and EOL dates to a committed file (`eol_cache.json`)
 - [x] Tool staleness (primary): share of skills mentioning a version past EOL at the snapshot, split into born stale and went stale
 - [x] Tool staleness (secondary): technical lag in days per mention
@@ -87,7 +87,7 @@ when you are done?".
   - React and Vue 3 have no EOL dates on endoflife.date: lag and majors behind only.
   - Majors behind is weak for Python, Go and Kubernetes (always 0) and Ubuntu (counts yearly releases).
   - `last_commit_at` after the snapshot is real (the crawl ran until 2026-07-20); those stale skills are born stale.
-- `eol_cache.json`: endoflife.date data (API v1) for the 18 products, with fetch date and schema version (committed).
+- `eol_cache.json`: endoflife.date data (API v1) for the 43 products, with fetch date and schema version; the 25 products added later carry their fetch date under `added` (committed).
 - `precision_labels.csv`: hand-labelled copy of `precision_sample.csv` (committed once labelled).
 - `instruction_labels.csv`: hand-labelled copy of `instruction_sample.csv` (committed once labelled). `instructs` = 1
   if the skill tells the agent to use, target, stay compatible with, or work in a project on that EOL version,
