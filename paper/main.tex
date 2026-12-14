@@ -56,11 +56,23 @@ each analysis keeps and skips.
 % snapshot, split into born stale vs. went stale (relative to last_commit_at); secondary = technical lag in days
 % (cite Gonzalez-Barahona 2017, Cox 2015); precision sample; Fisher's exact and Mann-Whitney U for top-copied vs.
 % random. Number of data points.
-% Mention vs. instruction: report three numbers for exact mentions (judgeable skills = 10,904):
-%   any stale mention (upper bound) = 3,064 (28.1%); newest-version rule = 2,581 (23.7%);
-%   instructs an EOL version = TODO from tool_instruction_estimate.csv (stratified sample, n = 100 skills:
-%   60 still stale under the rule + 40 stale only through superseded mentions; 95% CI).
-% Copied vs. rest (Fisher): any mention p < 0.001 (OR 1.41); newest version p = 0.056 (OR 1.20). Report both.
+% Population: 458,137 skills (history_fetched = 1, dedup_primary); 17,615 mention a versioned tool (43 tools);
+%   12,688 judgeable (tool has EOL data). Exact mentions = 25,150.
+% Mention vs. instruction: report three numbers for exact mentions (judgeable skills = 12,688):
+%   any stale mention (upper bound) = 4,143 (32.7%); newest-version rule = 3,459 (27.3%);
+%   instructs an EOL version = ~2,667 (21.0%, 95% CI 17.8%-24.2%) from tool_instruction_estimate.csv
+%   (stratified sample, n = 100 skills: 43/60 still stale under the rule instruct, 11/40 stale only through
+%   superseded mentions instruct).
+% Born vs. went (any mention): born 3,647 (88%), went 491 (12%), unknown 5. Newest version: born 2,957, went 497.
+% Per tool: Node 1,282/2,166 (59%, mostly Node 20 and 18); Python 200/2,306 (8.7%); Next.js 479/2,165 (22%).
+% Lag (exact mentions): median 672 days; 59% >= 1 year, 17% >= 3 years; past-EOL mentions median 1,113 days.
+%   Figure: tool_lag_hist.png.
+% Copied 10+ (808 judgeable) vs. rest (11,880): any mention 41.0% vs. 32.1%, Fisher OR 1.47, p < 0.001;
+%   newest version 32.5% vs. 26.9%, OR 1.31, p < 0.001; median max lag 742 vs. 728 days, Mann-Whitney U
+%   p < 0.001 (significant but small). Report both measures.
+% Precision (200 hand-labelled mentions): 97% overall; exact 95.2% (n = 125); minimum 100% (n = 75).
+% Robustness (all 1,877,981 distinct skills, exact, any mention): with history 32.7% vs. without 38.6%,
+%   chi-square p < 0.001; all skills 37.0%, so the main number if anything understates staleness.
 % Threats: the newest-version rule wrongly un-flags multi-version support (e.g. "stay compatible with Python 3.9");
 %   instruction labels come from one labeller.
 
@@ -96,7 +108,15 @@ each analysis keeps and skips.
 \begin{itemize}
   \item \textbf{Ian Mei:} set up the repository, data download pipeline and DuckDB loader; implemented the RQ1
     repo-staleness analysis; TODO.
-  \item \textbf{Ethan Ryan:} TODO.
+  \item \textbf{Ethan Ryan:} designed and implemented the RQ1 tool-staleness analysis
+    (\texttt{tool\_staleness.py}): version-extraction rules for 43 tools, the cached endoflife.date data
+    (\texttt{eol\_cache.json}), the end-of-life stale share with the born/went-stale split and newest-version
+    rule, technical lag, the copied-vs.-rest tests, and the all-skills robustness check; hand-labelled the
+    200-mention precision sample and the 100-skill instruction sample; wrote the RQ1 tool-staleness findings
+    and produced Table TODO and Figure TODO (lag histogram); organized the project docs and submission
+    checklist (\texttt{docs/final\_submission.md}).
+    % TODO: fill in table/figure numbers; add "wrote the RQ1 tool-staleness methodology and results sections"
+    % once written, plus any slide or presentation work.
   \item \textbf{Euba TODO:} TODO.
   \item \textbf{Chloe TODO:} TODO.
 \end{itemize}

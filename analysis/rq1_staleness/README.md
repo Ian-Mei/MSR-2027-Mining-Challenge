@@ -59,7 +59,7 @@ when you are done?".
 - [x] Backup: majors behind as a sensitivity check
 - [x] Robustness: stale rate on all 1,877,981 distinct skills (`--all-skills`), with vs. without history (chi-square)
 - [ ] Backup, if time allows: deprecated identifiers (retired model IDs, actions versions, etc.)
-- [ ] `FINDINGS.md`: answer, numbers, charts, threats to validity
+- [x] `FINDINGS.md`: answer, numbers, charts, threats to validity (tool part done; repo part to add)
 
 ## Files
 
