@@ -119,3 +119,16 @@ not change the picture, we also ran the stale rate on all 1,877,981 distinct ski
 - **Some edits are after the snapshot.** The crawl ran until July 20, 2026, so a few skills were last edited after
   the July 9 snapshot. These are counted as born stale.
 - **Only 43 tools.** Tools not on endoflife.date, and skills that name no version at all, are not measured.
+
+### For the results slide
+
+RQ1 gets one slide, shared with the repo half, and about 70 seconds (3:30 for three RQ slides). The tool half
+should fit in about half of that.
+
+- **Headline number:** about 1 in 3 skills that name a tool version name an unsupported one (32.7%). It drops to
+  27.3% when we ignore old versions mentioned next to a newer one, and to about 21% when we count only skills that
+  tell the agent to use it. 88% were already outdated when written.
+- **Chart:** `tool_lag_hist.png` (how many years behind each mentioned version is, split by past end-of-life,
+  supported, and no end-of-life data).
+- **How we know it makes sense:** 97% of 200 hand-checked mentions were the right tool and version, and the
+  "instructs" number comes from reading 100 stale skills by hand.
