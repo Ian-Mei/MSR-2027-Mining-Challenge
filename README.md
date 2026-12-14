@@ -84,6 +84,8 @@ report are copied from there into `paper/figures/` by hand and committed.
 python analysis/rq1_staleness/run.py             # needs artifacts, repos
 python analysis/rq1_staleness/tool_staleness.py  # needs artifacts; EOL data cached in eol_cache.json
 python analysis/rq1_staleness/tool_staleness.py --all-skills  # robustness check on all distinct skills
+python analysis/rq1_staleness/copy_lag.py        # needs artifacts, repos; source versions cached in upstream_versions.csv
+python analysis/rq1_staleness/model_staleness.py # needs artifacts; retirement dates in model_retirements.csv
 python analysis/rq2_modified_copies/run.py       # needs artifacts
 python analysis/rq3_bundled_scripts/run.py       # needs artifacts, artifact_siblings
 ```
@@ -101,6 +103,10 @@ Every table and figure in the report, and where it comes from:
 | Table `tab:rq1-tool` (instructs row)                                             | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_instruction_estimate.csv`      |
 | Figure `fig:rq1-tool-lag` (committed copy `paper/figures/rq1_tool_lag_hist.png`) | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_lag_hist.png`                  |
 | Text, Results RQ1 (all-skills robustness, chi-square)                            | `analysis/rq1_staleness/tool_staleness.py --all-skills` | `results/rq1_staleness/tool_staleness_all_skills.csv`      |
+| TODO (RQ1 outdated copies table)                                                 | `analysis/rq1_staleness/copy_lag.py`                    | `results/rq1_staleness/copy_lag_summary.csv`               |
+| TODO (RQ1 outdated copies, sensitivity)                                          | `analysis/rq1_staleness/copy_lag.py`                    | `results/rq1_staleness/copy_lag_sensitivity.csv`           |
+| TODO (RQ1 retired AI models)                                                     | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_staleness_summary.csv`        |
+| TODO (RQ1 retired AI models, copied vs. rest)                                    | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_copied_vs_rest.csv`           |
 | TODO (RQ2)                                                                       | `analysis/rq2_modified_copies/run.py`                   | TODO                                                       |
 | TODO (RQ3)                                                                       | `analysis/rq3_bundled_scripts/run.py`                   | TODO                                                       |
 

@@ -49,7 +49,14 @@ Tool staleness (Ethan) is done when:
 - Copied (10+) vs. rest is compared with a statistical test (Fisher's exact, Mann-Whitney U)
 - Every number in `FINDINGS.md` and the report comes from `tool_staleness.py` outputs
 
-Repo staleness (Ian): TODO.
+Repo staleness (Ian) is done when:
+
+- The gap between each skill's last commit and its repo's last push is computed for every skill with history,
+  with the number of skills and repos used (done: 458,473 skills, 113,824 repos)
+- The stale share is reported at 3, 6 and 12 months, overall and by location class (done)
+- An age-conditioned stale share is reported, counting only skills old enough to reach each threshold (done)
+- Copied vs. rest is compared with a statistical test (to do)
+- Every number in `FINDINGS.md` and the report comes from `run.py` outputs
 
 ## Tasks
 
@@ -68,8 +75,12 @@ Repo staleness (Ian): TODO.
 - [x] Statistical tests for copied vs. rest (Fisher's exact on EOL stale rate, Mann-Whitney U on per-skill max lag)
 - [x] Backup: majors behind as a sensitivity check
 - [x] Robustness: stale rate on all 1,877,981 distinct skills (`--all-skills`), with vs. without history (chi-square)
-- [ ] Backup, if time allows: deprecated identifiers (retired model IDs, actions versions, etc.)
-- [x] `FINDINGS.md`: answer, numbers, charts, threats to validity (tool part done; repo part to add)
+- [x] Backup: retired AI model IDs (`model_staleness.py`)
+- [ ] Backup, if time allows: other deprecated identifiers (`actions/checkout@v2`, `docker-compose` v1, etc.)
+- [x] Outdated copies: exact copies of skills from four popular repos vs. the source's current version (`copy_lag.py`)
+- [ ] Check the 60 labels in `model_labels.csv` by hand (first pass was made by Claude)
+- [x] `FINDINGS.md`: answer, numbers, charts, threats to validity (both halves done)
+- [ ] Repo staleness: copied vs. rest with a statistical test
 
 ## Files
 
@@ -110,6 +121,17 @@ Repo staleness (Ian): TODO.
   including copyable code or config (`FROM node:18`, `runtime: nodejs18.x`) even under an "Example" heading. 0 for a
   placeholder or "e.g.", sample output, a feature note ("(Go 1.22+)"), history or a migration "from", a warning or
   "not supported", or an audit or lookup of old versions.
+- `copy_lag.py`: outdated copies of skills from four popular source repos (under 1 minute). Run from the repo root:
+  `python analysis/rq1_staleness/copy_lag.py`. Needs the `artifacts` and `repos` tables. Reads the source versions from
+  `upstream_versions.csv`; `--refresh-upstreams` rebuilds that file from git clones in `data/upstreams/` (needs git and
+  network access). Delete `data/upstreams/` first to pick up new commits.
+- `upstream_versions.csv`: every `SKILL.md` version in the four source repos, with when it appeared and when it was
+  replaced (committed).
+- `model_staleness.py`: skills that name retired AI models (under 1 minute). Run from the repo root:
+  `python analysis/rq1_staleness/model_staleness.py`. Needs the `artifacts` table.
+- `model_retirements.csv`: 89 model IDs shut down by the snapshot, with date and source page (committed).
+- `model_labels.csv`: labelled copy of `model_sample.csv` (committed). `instructs` = 1 if the skill uses, recommends or
+  offers the retired model; 0 for a placeholder, a naming example, a warning or history.
 
 ## Outputs (in `results/rq1_staleness/`)
 
@@ -131,3 +153,15 @@ Which report table or figure each file becomes is in the [root README](../../REA
 | `tool_instruction_estimate.csv` | per stratum: labelled share that instructs (Wilson 95% CI); total: estimated skills instructing an EOL version and share of judgeable skills, 95% CI (stratified, finite-population corrected). Only once `instruction_labels.csv` exists |
 | `tool_staleness_all_skills.csv` | robustness (`--all-skills` only): per measure and exact / all mentions, for all distinct skills, with history and without history: population, judgeable, stale, stale share; chi-square (with vs. without history) |
 | `tool_lag_hist.png` | lag in years for exact mentions, stacked by past EOL / supported / no EOL data |
+| `copy_lag_summary.csv` | per source repo and overall: pairs, removed, judged, outdated share, median versions and days behind |
+| `copy_lag_pairs.csv` | one row per (repo, skill) copy: version status, versions and days behind (raw data) |
+| `copy_lag_by_skill.csv` | the same summary per source skill |
+| `copy_lag_by_repo_activity.csv` | outdated copies in repos still pushed to, or created, after the version was replaced |
+| `copy_lag_sensitivity.csv` | outdated share with a 30 / 90 day minimum, and with each repo counted once |
+| `model_mentions.csv` | one row per (skill, model ID): retirement date and context (raw data) |
+| `model_staleness_summary.csv` | skills naming a model, a retired model, only retired models; already retired vs. went stale |
+| `model_by_id.csv` | skills per retired model ID |
+| `model_went_stale_exposure.csv` | how long before the snapshot the went-stale models were shut down |
+| `model_copied_vs_rest.csv` | copied (10+) vs. rest: share naming a retired model, Fisher's exact |
+| `model_sample.csv` | 60 random skills naming a retired model, with context, to label |
+| `model_instruction_estimate.csv` | labelled share that really uses the retired model, Wilson 95% CI |

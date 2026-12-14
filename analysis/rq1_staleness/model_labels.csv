@@ -1,0 +1,61 @@
+repo_full_name,path,model_id,instructs,reason
+amirilovic/ai-crew,.claude/skills/create-agent/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+djkeane/gendevibe,.claude/skills/add-models/SKILL.md,claude-sonnet-4-20250514,0,naming-convention example
+paranjaydubey/TalentFilter,.claude/skills/resume_screening_skill/SKILL.md,claude-3-5-sonnet-20241022,1,"in code, config, a default, a recommendation or an offered option"
+flippsandbox/ecap-test-workspace,skills/agent-inspector/SKILL.md,claude-sonnet-4-20250514,0,e.g. in an output format
+desibarra/ebook-creator,.claude/skills/agent-builder-vercel-sdk/SKILL.md,gemini-2.0-flash-exp,1,"in code, config, a default, a recommendation or an offered option"
+rajbos/ai-engineering-fluency,.claude/skills/azure-storage-loader/SKILL.md,claude-3-5-sonnet-20241022,0,example parameter value
+Gald3r-Labs/gald3r,project_template/.claude/skills/g-skl-cli-gemini/SKILL.md,gemini-2.0-flash,1,"in code, config, a default, a recommendation or an offered option"
+enderpawar/CS-NextDoor,.claude/skills/implement-phase/SKILL.md,gemini-2.0-flash,1,"in code, config, a default, a recommendation or an offered option"
+yharuto0917/Meeting-Recorder-for-Obsidian,.claude/skills/google-genai/SKILL.md,gemini-3-pro-preview,1,"in code, config, a default, a recommendation or an offered option"
+merge-api/merge-gateway-skills,.claude/skills/migrate-direct-sdk/SKILL.md,gemini-1.5-flash,1,"in code, config, a default, a recommendation or an offered option"
+lxyeternal/MalSkillBench,Dataset/Skills/benign/aisa-media-gen-skill/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+Video-API-architecture/foundingteam,.claude/skills/llm-integration/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+ismailgito/Claude-skills,claude-fitness/SKILL.md,claude-opus-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+Embassy-of-the-Free-Mind/sourcelibrary-v2,.claude/skills/pipeline-context/SKILL.md,gemini-3.1-flash-lite-preview,1,"in code, config, a default, a recommendation or an offered option"
+pmcbride/pirates,.claude/skills/generate-game-art/SKILL.md,dall-e-3,0,warns against falling back to it
+BetterPromptme/skills,.testing/staging/skills/ultra-realistic-cinematic-portrait/SKILL.md,gemini-3.1-flash-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+vercel-labs/chat-sdk-deploy-bot,.claude/skills/slack-agent/SKILL.md,gemini-2.0-flash,1,"in code, config, a default, a recommendation or an offered option"
+LeoYeAI/openclaw-master-skills,skills/inkos/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+Yash000/9tattvas,.claude/skills/gemini-api-dev/SKILL.md,gemini-3-pro-preview,1,"in code, config, a default, a recommendation or an offered option"
+janzheng/wod,.claude/skills/wod-imagegen/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+Lord1Egypt/awesome-skill-forge,community/clawhub/c/chaos-chaos/SKILL.md,claude-sonnet-4-20250514,0,placeholder to replace
+danielrosehill/Claude-Synthetic-Data-Plugin,skills/real-to-synth-llm/SKILL.md,claude-3-5-haiku-20241022,1,"in code, config, a default, a recommendation or an offered option"
+jh941213/my-codex-cli-asset,skills/nano-banana/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+kivo360/OmoiOS,.claude/skills/claude-agent-sdk-python/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+foolhardy45/portfolio,.claude/skills/vercel-ai-sdk-expert/SKILL.md,claude-3-5-sonnet-20240620,1,"in code, config, a default, a recommendation or an offered option"
+Nir-Bhay/markups,.agents/skills/usage-limits/SKILL.md,claude-sonnet-4-20250514,0,example of a logged field
+flight505/skill-forge,plugins/saas-packs/langchain-pack/skills/langchain-incident-runbook/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+yado2000-maker/ours-app,.claude/skills/llm-cost-report/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+yonatangross/create-yg-app,.claude/skills/langfuse-observability/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+eliferjunior/Claude,.claude/skills/ts-openai-realtime/SKILL.md,gpt-4o-realtime-preview,1,"in code, config, a default, a recommendation or an offered option"
+georgevetticaden/lumen-studio,.claude/skills/image/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+dxlbnl/website,.claude/skills/image-gen/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+tools-only/X-Skills,development/2559-openai_agents_sdk_841feff7/skill.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+540pd/Resources-for-data-scientist,AI Agents for Image and Video Generation/L8/skills/nano-banana-image-gen/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+Kilo-Org/kilo-marketplace,skills/gemini-api/SKILL.md,gemini-3-pro-preview,0,says it has been replaced
+undeemed/claude-config,plugins/cache/claude-plugins-official/vercel/0.44.0/.claude/skills/benchmark-agents/SKILL.md,dall-e-3,0,says not to use it
+chan4lk/timm,.claude/skills/asms/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+rakshithvasudev/cc-langgraph-blog-writer,.claude/skills/langgraph-dev/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+ArthurGodin/silvias-os,.claude/skills/ai-image-generation/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+mattsp1290/dotfiles,.claude/skills/opencode/SKILL.md,gemini-3-pro-preview,1,"in code, config, a default, a recommendation or an offered option"
+amirudinR/Ultra-Skill,ultra-design-engine/cli/assets/skills/design/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+eliferjunior/Claude,.claude/skills/ts-promptfoo/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+ADu2021/skillXiv,skills/skillxiv-v0.0.2-claude-opus-4.6/toucan-mcp-tool-agentic-dataset/SKILL.md,gpt-4.5-preview,0,benchmark comparison
+BetterPromptme/skills,skills/christmas-pet-box/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+Dannybl8ze/expense-approval-agent,ambient-expense-agent/.claude/skills/google-agents-cli-workflow/SKILL.md,gemini-1.5-flash,0,shown as an incorrect change
+netzkontrast/agency,Plan/_research/agency-system-import/skills/music/skill-model-updater/SKILL.md,claude-3-opus-20240229,0,named as deprecated
+Thomas-lee31/awra-skills,skills/openclaw-aisa-media-gen/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+JaredWalden00/SmashNotes-reactnative,.claude/skills/claude-ai-pattern/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+ASM-39/Mise,.claude/skills/mise-backend/SKILL.md,gemini-2.0-flash,1,"in code, config, a default, a recommendation or an offered option"
+kargnas/skills,skills/skill-manager/SKILL.md,claude-sonnet-4-20250514,0,listed as outdated
+aomi-labs/skills,.claude/skills/solana-agent-kit/SKILL.md,gpt-4-turbo-preview,1,"in code, config, a default, a recommendation or an offered option"
+RuohaoYan/inkos-1,skills/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+az9713/claude-runs-opencode,.claude/skills/llmbench/SKILL.md,gemini-3-pro-preview,0,maps past benchmark output files
+project-ax/ax-legacy,.claude/skills/ax-provider-llm/SKILL.md,claude-sonnet-4-20250514,1,"in code, config, a default, a recommendation or an offered option"
+evanfang0054/x-codegen-agent,.claude/skills/langchain-integrations-chat-models/SKILL.md,claude-3-opus-20240229,1,"in code, config, a default, a recommendation or an offered option"
+cywwycedward/imagegen,.claude/skills/imagegen-usage/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
+David-Li0406/meta-skill-evloving,skill-flow/data/skills-refined-36k/skillsmp/flow-convert-prompts-to-files/SKILL.md,claude-3-5-sonnet-20241022,1,"in code, config, a default, a recommendation or an offered option"
+modbender/skill-library-mcp,data/ai-sdk-core/SKILL.md,dall-e-2,1,"in code, config, a default, a recommendation or an offered option"
+gpt-cmdr/ras-commander,.claude/skills/dev_invoke_gemini-cli/SKILL.md,gemini-3-pro-preview,1,"in code, config, a default, a recommendation or an offered option"
+jaydubya818/New_baseline,skills/compound-engineering/plugins/compound-engineering/skills/gemini-imagegen/SKILL.md,gemini-3-pro-image-preview,1,"in code, config, a default, a recommendation or an offered option"
