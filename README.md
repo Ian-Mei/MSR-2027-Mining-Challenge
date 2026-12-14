@@ -82,6 +82,7 @@ report are copied from there into `paper/figures/` by hand and committed.
 ```bash
 python analysis/rq1_staleness/run.py             # needs artifacts, repos
 python analysis/rq1_staleness/tool_staleness.py  # needs artifacts; EOL data cached in eol_cache.json
+python analysis/rq1_staleness/tool_staleness.py --all-skills  # robustness check on all distinct skills
 python analysis/rq2_modified_copies/run.py       # needs artifacts
 python analysis/rq3_bundled_scripts/run.py       # needs artifacts, artifact_siblings
 ```
@@ -98,6 +99,7 @@ Every table and figure in the report, and where it comes from:
 | TODO (RQ1 extraction precision)  | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_precision.csv`                 |
 | TODO (RQ1 instruction estimate)  | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_instruction_estimate.csv`      |
 | TODO (RQ1 tool lag histogram)    | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_lag_hist.png`                  |
+| TODO (RQ1 all-skills robustness) | `analysis/rq1_staleness/tool_staleness.py --all-skills` | `results/rq1_staleness/tool_staleness_all_skills.csv` |
 | TODO (RQ2)                       | `analysis/rq2_modified_copies/run.py`      | TODO                                                       |
 | TODO (RQ3)                       | `analysis/rq3_bundled_scripts/run.py`      | TODO                                                       |
 

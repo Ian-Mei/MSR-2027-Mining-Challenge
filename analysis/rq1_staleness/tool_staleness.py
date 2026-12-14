@@ -17,7 +17,10 @@ For each skill with fetched history, extract versioned mentions of popular tools
 EOL data is cached in analysis/rq1_staleness/eol_cache.json (committed). It is fetched only when missing or
 with --refresh-eol.
 
-Run from the repo root:  python analysis/rq1_staleness/tool_staleness.py [--refresh-eol]
+- robustness: with --all-skills, only the stale rate on all distinct skills (no history needed), with history vs.
+             without history (chi-square). Writes tool_staleness_all_skills.csv and nothing else.
+
+Run from the repo root:  python analysis/rq1_staleness/tool_staleness.py [--refresh-eol] [--all-skills]
 Writes results/rq1_staleness/tool_*.csv, precision_sample.csv and tool_lag_hist.png.
 """
 
@@ -37,7 +40,7 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
-from scipy.stats import fisher_exact, mannwhitneyu  # noqa: E402
+from scipy.stats import chi2_contingency, fisher_exact, mannwhitneyu  # noqa: E402
 
 from gitskills.db import connect  # noqa: E402
 from gitskills.paths import results_dir  # noqa: E402
@@ -219,8 +222,12 @@ class Lookup:
         }
 
 
-def extract(con) -> pd.DataFrame:
-    """One row per distinct (skill, tool, version, kind) mention."""
+def extract(con, all_skills: bool = False) -> pd.DataFrame:
+    """One row per distinct (skill, tool, version, kind) mention.
+
+    Default population: distinct skills with history. all_skills: every distinct skill (dedup_primary only).
+    """
+    where = "a.dedup_primary AND a.content IS NOT NULL" + ("" if all_skills else " AND a.history_fetched = 1")
     patterns = [(tool, PRE + REJECT + rx + PATCH + MARK) for tool, (_, rxs) in TOOLS.items() for rx in rxs]
     cols = ",\n  ".join(
         f"regexp_extract_all(content, '{('(?i)' + rx).replace(chr(39), chr(39) * 2)}', 0) AS m{k}"
@@ -230,16 +237,16 @@ def extract(con) -> pd.DataFrame:
     rows = con.sql(f"""
         WITH copies AS (SELECT file_sha, count(*) AS copies FROM artifacts GROUP BY 1),
         scanned AS (
-          SELECT a.repo_full_name, a.path, a.last_commit_at, c.copies,
+          SELECT a.repo_full_name, a.path, a.last_commit_at, c.copies, coalesce(a.history_fetched = 1, false),
                  {cols}
           FROM artifacts a LEFT JOIN copies c USING (file_sha)
-          WHERE a.history_fetched = 1 AND a.dedup_primary AND a.content IS NOT NULL
+          WHERE {where}
         )
         SELECT * FROM scanned WHERE {any_match}
     """).fetchall()
     parsers = [re.compile(rx, re.I | re.A) for _, rx in patterns]  # re.A: ASCII \b and \w, as in RE2
     out, rejected = [], 0
-    for repo, path, last_commit, copies, *lists in rows:
+    for repo, path, last_commit, copies, has_history, *lists in rows:
         seen = set()
         for k, matches in enumerate(lists):
             tool = patterns[k][0]
@@ -254,10 +261,10 @@ def extract(con) -> pd.DataFrame:
                 if (tool, version, kind) in seen:
                     continue
                 seen.add((tool, version, kind))
-                out.append((repo, path, last_commit, copies, tool, TOOLS[tool][0], version, kind, text))
+                out.append((repo, path, last_commit, copies, has_history, tool, TOOLS[tool][0], version, kind, text))
     print(f"matches rejected as not the tool (package names, TypeScript settings, speed ratios): {rejected:,}")
     keys = ["repo_full_name", "path", "tool", "version", "kind"]
-    df = pd.DataFrame(out, columns=["repo_full_name", "path", "last_commit_at", "copies", "tool", "product",
+    df = pd.DataFrame(out, columns=["repo_full_name", "path", "last_commit_at", "copies", "has_history", "tool", "product",
                                     "version", "kind", "matched_text"])
     return df.sort_values(keys, ignore_index=True)  # DuckDB row order varies; sort so outputs repeat
 
@@ -453,13 +460,54 @@ def instruction_sample(con, exact: pd.DataFrame) -> None:
     print(est.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
 
 
+def all_skills_robustness(con, lookup: Lookup) -> None:
+    """Robustness check: the primary EOL rate on every distinct skill, not only those with history.
+
+    The stale rate needs no commit history (only born vs. went does), so it can be computed for all distinct skills.
+    Skills with history (the main population) are compared with skills without history by a chi-square test on
+    the 2x2 table stale / not stale (the two groups are disjoint; the all-skills row is their union).
+    """
+    pops = dict(con.sql("SELECT coalesce(history_fetched = 1, false), count(*) FROM artifacts "
+                        "WHERE dedup_primary AND content IS NOT NULL GROUP BY 1").fetchall())
+    print(f"distinct skills: {sum(pops.values()):,} (with history {pops.get(True, 0):,}, "
+          f"without {pops.get(False, 0):,})")
+    m = add_measures(extract(con, all_skills=True), lookup)
+    m = add_newest(m[m["cycle"].notna()].copy())
+    rows = []
+    for measure in MEASURES:
+        for mode, sub in [("exact", m[m["kind"] == "exact"]), ("all", m)]:
+            s = skill_table(sub, measure)
+            s["has_history"] = sub.groupby(["repo_full_name", "path"], sort=False)["has_history"].first()
+            j = s[s["judgeable"]]
+            table = [[int(j[j["has_history"] == h]["stale"].sum()), int((~j[j["has_history"] == h]["stale"]).sum())]
+                     for h in (True, False)]
+            chi2, p, _, _ = chi2_contingency(table)
+            for group, hist in [("all skills", None), ("with history", True), ("without history", False)]:
+                g = s if hist is None else s[s["has_history"] == hist]
+                judge, stale = int(g["judgeable"].sum()), int(g["stale"].sum())
+                rows.append({"measure": measure, "mentions_used": mode, "group": group,
+                             "skills_in_population": sum(pops.values()) if hist is None else pops.get(hist, 0),
+                             "skills_with_mention": len(g), "judgeable_skills": judge, "stale_skills": stale,
+                             "stale_share": stale / judge if judge else None,
+                             "chi2_history_vs_not": chi2, "chi2_p": p})
+    out = pd.DataFrame(rows)
+    out.to_csv(OUT / "tool_staleness_all_skills.csv", index=False)
+    print(out.to_string(index=False, float_format=lambda x: f"{x:.4g}"))
+    print(f"wrote {OUT / 'tool_staleness_all_skills.csv'}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--refresh-eol", action="store_true", help="re-fetch endoflife.date data into the cache")
+    ap.add_argument("--all-skills", action="store_true",
+                    help="robustness check only: stale rate on all distinct skills (writes tool_staleness_all_skills.csv)")
     args = ap.parse_args()
 
     lookup = Lookup(load_eol(args.refresh_eol))
     con = connect()
+    if args.all_skills:
+        all_skills_robustness(con, lookup)
+        return
     total, pop = con.sql("SELECT count(*), count(*) FILTER (WHERE history_fetched = 1 AND dedup_primary "
                          "AND content IS NOT NULL) FROM artifacts").fetchall()[0]
     print(f"artifacts: {total:,}; distinct skills with history: {pop:,}; skipped: {total - pop:,}")
@@ -471,7 +519,7 @@ def main() -> None:
     m = add_newest(m[~unmatched].copy())
     bad = (~m.drop_duplicates(["repo_full_name", "path"])["valid_last_commit"]).sum()
     print(f"skills with last_commit_at missing or before {VALID_COMMIT_FROM} (timing unknown): {bad:,}")
-    m.drop(columns="valid_last_commit").to_csv(OUT / "tool_mentions.csv", index=False)
+    m.drop(columns=["valid_last_commit", "has_history"]).to_csv(OUT / "tool_mentions.csv", index=False)
 
     # Summary: both measures (any stale mention; newest-version rule), exact versions (primary) and all mentions,
     # overall and per tool.

@@ -57,6 +57,7 @@ when you are done?".
 - [x] Copied skills (same content 10+ times) vs. all other skills, reported separately
 - [x] Statistical tests for copied vs. rest (Fisher's exact on EOL stale rate, Mann-Whitney U on per-skill max lag)
 - [x] Backup: majors behind as a sensitivity check
+- [x] Robustness: stale rate on all 1,877,981 distinct skills (`--all-skills`), with vs. without history (chi-square)
 - [ ] Backup, if time allows: deprecated identifiers (retired model IDs, actions versions, etc.)
 - [ ] `FINDINGS.md`: answer, numbers, charts, threats to validity
 
@@ -87,6 +88,11 @@ when you are done?".
   - React and Vue 3 have no EOL dates on endoflife.date: lag and majors behind only.
   - Majors behind is weak for Python, Go and Kubernetes (always 0) and Ubuntu (counts yearly releases).
   - `last_commit_at` after the snapshot is real (the crawl ran until 2026-07-20); those stale skills are born stale.
+  - `--all-skills` (robustness check, about 4 minutes): runs only the stale rate on every distinct skill
+    (`dedup_primary`, history or not) and writes `tool_staleness_all_skills.csv`; nothing else is written. Born vs.
+    went is skipped (skills without history have no `last_commit_at`). The 458K skills are a subset of the 1.88M,
+    so the chi-square test compares the two disjoint groups, with history vs. without history; the "with history"
+    rows equal the main run.
 - `eol_cache.json`: endoflife.date data (API v1) for the 43 products, with fetch date and schema version; the 25 products added later carry their fetch date under `added` (committed).
 - `precision_labels.csv`: hand-labelled copy of `precision_sample.csv` (committed once labelled).
 - `instruction_labels.csv`: hand-labelled copy of `instruction_sample.csv` (committed once labelled). `instructs` = 1
@@ -113,4 +119,5 @@ Which report table or figure each file becomes is in the [root README](../../REA
 | `tool_precision.csv` | precision overall and by kind (only once `precision_labels.csv` exists) |
 | `instruction_sample.csv` | 100 stale skills (stratum A: 60 still stale under the newest-version rule; B: 40 stale only through superseded mentions) with up to 2 mentions, heading and context, and an empty `instructs` column, to hand-label |
 | `tool_instruction_estimate.csv` | per stratum: labelled share that instructs (Wilson 95% CI); total: estimated skills instructing an EOL version and share of judgeable skills, 95% CI (stratified, finite-population corrected). Only once `instruction_labels.csv` exists |
+| `tool_staleness_all_skills.csv` | robustness (`--all-skills` only): per measure and exact / all mentions, for all distinct skills, with history and without history: population, judgeable, stale, stale share; chi-square (with vs. without history) |
 | `tool_lag_hist.png` | lag in years for exact mentions, stacked by past EOL / supported / no EOL data |
