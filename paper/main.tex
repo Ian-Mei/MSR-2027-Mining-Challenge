@@ -88,6 +88,34 @@ each analysis keeps and skips.
 
 \subsection{RQ1: Staleness}
 
+% RQ1 tool staleness: numbers from results/rq1_staleness/tool_staleness_summary.csv and
+% tool_instruction_estimate.csv; prose still to write. Figure is paper/figures/rq1_tool_lag_hist.png
+% (copy of results/rq1_staleness/tool_lag_hist.png).
+\begin{table}[t]
+  \centering
+  \small
+  \caption{RQ1 tool staleness: skills (with history, deduplicated) whose exact versioned tool mention is past
+    end of life at the snapshot, out of 12,688 judgeable skills. TODO: final caption.}
+  \label{tab:rq1-tool}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Measure & Stale skills & Share & Born stale & Went stale \\
+    \midrule
+    Any mention (upper bound) & 4,143 & 32.7\% & 3,647 & 491 \\
+    Newest-version rule & 3,459 & 27.3\% & 2,957 & 497 \\
+    Instructs an EOL version (est.) & $\approx$2,667 & 21.0\% (17.8--24.2) & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{rq1_tool_lag_hist}
+  \caption{RQ1 technical lag in years for exact versioned tool mentions, stacked by past EOL, supported and
+    no EOL data. TODO: final caption.}
+  \label{fig:rq1-tool-lag}
+\end{figure}
+
 \subsection{RQ2: Modified Copies}
 
 \subsection{RQ3: Bundled Scripts}

@@ -39,8 +39,9 @@ Tables:
 
 ## Setup
 
-Tested with Python 3.14 on macOS. Needs about 13 GB of free disk for the full download. RAM and runtime: TODO,
-measure during the fresh-clone check.
+Tested with Python 3.14 on macOS. Needs about 13 GB of free disk for the full download. RAM and runtime (fresh
+clone, macOS): `tool_staleness.py` about 1.5 min and 3.9 GB peak memory; with `--all-skills` about 4 min and 4.4 GB.
+Other scripts: TODO, measure during the fresh-clone check.
 
 ```bash
 python -m venv .venv
@@ -94,12 +95,12 @@ Every table and figure in the report, and where it comes from:
 | TODO (RQ1 staleness table)       | `analysis/rq1_staleness/run.py`            | `results/rq1_staleness/repo_staleness_summary.csv`         |
 | TODO (RQ1 age-conditioned rates) | `analysis/rq1_staleness/run.py`            | `results/rq1_staleness/repo_staleness_age_conditioned.csv` |
 | TODO (RQ1 gap histogram)         | `analysis/rq1_staleness/run.py`            | `results/rq1_staleness/repo_gap_hist.png`                  |
-| TODO (RQ1 tool staleness table)  | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_staleness_summary.csv`         |
-| TODO (RQ1 copied vs. rest tests) | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_copied_vs_rest.csv`            |
-| TODO (RQ1 extraction precision)  | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_precision.csv`                 |
-| TODO (RQ1 instruction estimate)  | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_instruction_estimate.csv`      |
-| TODO (RQ1 tool lag histogram)    | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_lag_hist.png`                  |
-| TODO (RQ1 all-skills robustness) | `analysis/rq1_staleness/tool_staleness.py --all-skills` | `results/rq1_staleness/tool_staleness_all_skills.csv` |
+| Table `tab:rq1-tool` (RQ1 tool staleness, any mention and newest-version rows) | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_staleness_summary.csv`         |
+| Text, Results RQ1 (copied vs. rest: Fisher's exact, Mann-Whitney U) | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_copied_vs_rest.csv`            |
+| Text, Methodology RQ1 (extraction precision) | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_precision.csv`                 |
+| Table `tab:rq1-tool` (instructs row) | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_instruction_estimate.csv`      |
+| Figure `fig:rq1-tool-lag` (committed copy `paper/figures/rq1_tool_lag_hist.png`) | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_lag_hist.png`                  |
+| Text, Results RQ1 (all-skills robustness, chi-square) | `analysis/rq1_staleness/tool_staleness.py --all-skills` | `results/rq1_staleness/tool_staleness_all_skills.csv` |
 | TODO (RQ2)                       | `analysis/rq2_modified_copies/run.py`      | TODO                                                       |
 | TODO (RQ3)                       | `analysis/rq3_bundled_scripts/run.py`      | TODO                                                       |
 

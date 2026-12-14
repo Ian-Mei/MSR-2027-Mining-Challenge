@@ -38,8 +38,18 @@ Planned experiment: [project plan](../../docs/project_plan.md#experiments).
 
 ## Done when
 
-TODO: define the criteria for calling RQ1 done. This answers the TA's mid-point question, "How will you know
-when you are done?".
+This answers the TA's mid-point question, "How will you know when you are done?".
+
+Tool staleness (Ethan) is done when:
+
+- Extraction precision is measured on a hand-labelled random sample of mentions (done: 97%, n = 200)
+- The EOL stale share at the snapshot is reported under three measures (any mention, newest-version rule,
+  instructs an EOL version with a 95% CI), with the born-stale vs. went-stale split
+- Technical lag in days is reported, with a histogram
+- Copied (10+) vs. rest is compared with a statistical test (Fisher's exact, Mann-Whitney U)
+- Every number in `FINDINGS.md` and the report comes from `tool_staleness.py` outputs
+
+Repo staleness (Ian): TODO.
 
 ## Tasks
 
