@@ -22,11 +22,11 @@ direction 5 (maintenance and trust) of the
 GitSkills (Destefanis, Graziotin, Vaccargiu, Ortu; MSR '27) holds 3,797,117 `SKILL.md` occurrences
 from 282,200 public GitHub repositories, collected in July 2026. They dedupe to 1,877,981 distinct contents.
 
-| Source | Link | Notes |
-| --- | --- | --- |
-| Hugging Face (Parquet) | https://huggingface.co/datasets/mvaccargiu/gitskills | **What we use**, pinned to revision `ebab17454a7c236f8f26b183567f1a126f42e3f8`. One folder per table |
-| Zenodo (full SQLite) | https://doi.org/10.5281/zenodo.21875637 | ~44 GB single file |
-| GitHub sample | https://github.com/giuseppedestefanis/gitskills-sample | Small zip for quick looks |
+| Source                 | Link                                                   | Notes                                                                                                |
+| ---------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Hugging Face (Parquet) | https://huggingface.co/datasets/mvaccargiu/gitskills   | **What we use**, pinned to revision `ebab17454a7c236f8f26b183567f1a126f42e3f8`. One folder per table |
+| Zenodo (full SQLite)   | https://doi.org/10.5281/zenodo.21875637                | ~44 GB single file                                                                                   |
+| GitHub sample          | https://github.com/giuseppedestefanis/gitskills-sample | Small zip for quick looks                                                                            |
 
 Tables:
 
@@ -80,20 +80,26 @@ Run each script from the repo root. Outputs go to `results/<rq folder>/` (git-ig
 report are copied from there into `paper/figures/` by hand and committed.
 
 ```bash
-python analysis/rq1_staleness/run.py          # needs artifacts, repos
-python analysis/rq2_modified_copies/run.py    # needs artifacts
-python analysis/rq3_bundled_scripts/run.py    # needs artifacts, artifact_siblings
+python analysis/rq1_staleness/run.py             # needs artifacts, repos
+python analysis/rq1_staleness/tool_staleness.py  # needs artifacts; EOL data cached in eol_cache.json
+python analysis/rq2_modified_copies/run.py       # needs artifacts
+python analysis/rq3_bundled_scripts/run.py       # needs artifacts, artifact_siblings
 ```
 
 Every table and figure in the report, and where it comes from:
 
-| Report item | Script | Output file |
-| --- | --- | --- |
-| TODO (RQ1 staleness table) | `analysis/rq1_staleness/run.py` | `results/rq1_staleness/repo_staleness_summary.csv` |
-| TODO (RQ1 age-conditioned rates) | `analysis/rq1_staleness/run.py` | `results/rq1_staleness/repo_staleness_age_conditioned.csv` |
-| TODO (RQ1 gap histogram) | `analysis/rq1_staleness/run.py` | `results/rq1_staleness/repo_gap_hist.png` |
-| TODO (RQ2) | `analysis/rq2_modified_copies/run.py` | TODO |
-| TODO (RQ3) | `analysis/rq3_bundled_scripts/run.py` | TODO |
+| Report item                      | Script                                     | Output file                                                |
+| -------------------------------- | ------------------------------------------ | ---------------------------------------------------------- |
+| TODO (RQ1 staleness table)       | `analysis/rq1_staleness/run.py`            | `results/rq1_staleness/repo_staleness_summary.csv`         |
+| TODO (RQ1 age-conditioned rates) | `analysis/rq1_staleness/run.py`            | `results/rq1_staleness/repo_staleness_age_conditioned.csv` |
+| TODO (RQ1 gap histogram)         | `analysis/rq1_staleness/run.py`            | `results/rq1_staleness/repo_gap_hist.png`                  |
+| TODO (RQ1 tool staleness table)  | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_staleness_summary.csv`         |
+| TODO (RQ1 copied vs. rest tests) | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_copied_vs_rest.csv`            |
+| TODO (RQ1 extraction precision)  | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_precision.csv`                 |
+| TODO (RQ1 instruction estimate)  | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_instruction_estimate.csv`      |
+| TODO (RQ1 tool lag histogram)    | `analysis/rq1_staleness/tool_staleness.py` | `results/rq1_staleness/tool_lag_hist.png`                  |
+| TODO (RQ2)                       | `analysis/rq2_modified_copies/run.py`      | TODO                                                       |
+| TODO (RQ3)                       | `analysis/rq3_bundled_scripts/run.py`      | TODO                                                       |
 
 To build the report: `cd paper && latexmk -pdf main.tex`.
 
@@ -111,11 +117,11 @@ results/     generated tables and figures (git-ignored; copy final figures to pa
 
 ## Team
 
-| Name | RQ |
-| --- | --- |
-| Ian Mei | RQ1 (repo staleness) |
+| Name       | RQ                   |
+| ---------- | -------------------- |
+| Ian Mei    | RQ1 (repo staleness) |
 | Ethan Ryan | RQ1 (tool staleness) |
-| Euba | RQ2 |
-| Chloe | RQ3 |
+| Euba       | RQ2                  |
+| Chloe      | RQ3                  |
 
 What each member did is in the contributions statement, an appendix of the report.

@@ -52,7 +52,17 @@ each analysis keeps and skips.
 
 \subsection{RQ1: Staleness}
 % Repo staleness: gap between a skill's last commit and its repo's pushed_at; stale at T = 3, 6, 12 months;
-% age-conditioned rate. Tool staleness: TODO. Number of data points.
+% age-conditioned rate. Tool staleness: versioned tool mentions for endoflife.date tools; stale = past EOL at the
+% snapshot, split into born stale vs. went stale (relative to last_commit_at); secondary = technical lag in days
+% (cite Gonzalez-Barahona 2017, Cox 2015); precision sample; Fisher's exact and Mann-Whitney U for top-copied vs.
+% random. Number of data points.
+% Mention vs. instruction: report three numbers for exact mentions (judgeable skills = 10,904):
+%   any stale mention (upper bound) = 3,064 (28.1%); newest-version rule = 2,581 (23.7%);
+%   instructs an EOL version = TODO from tool_instruction_estimate.csv (stratified sample, n = 100 skills:
+%   60 still stale under the rule + 40 stale only through superseded mentions; 95% CI).
+% Copied vs. rest (Fisher): any mention p < 0.001 (OR 1.41); newest version p = 0.056 (OR 1.20). Report both.
+% Threats: the newest-version rule wrongly un-flags multi-version support (e.g. "stay compatible with Python 3.9");
+%   instruction labels come from one labeller.
 
 \subsection{RQ2: Modified Copies}
 % Grouping, parent selection, diff detector, hand-labelled precision sample. Number of data points.
