@@ -37,8 +37,14 @@ each group is copied.
 - **RQ1 "outdated" is operationalized in two parts.** Repo staleness (Ian): a skill is stale at T months when its
   repo kept being pushed to for more than T months after the skill's last commit (T = 3, 6, 12). Because most skills
   are only a few months old at the July 2026 snapshot, we also report an age-conditioned rate: among skills last
-  edited at least T months before the snapshot, the share that went stale. Tool staleness (Ethan) compares tool
-  versions mentioned in skills with release dates; nothing for it is pushed yet.
+  edited at least T months before the snapshot, the share that went stale. Tool staleness (Ethan): a skill is stale
+  when it mentions a tool version that was past end of life at the snapshot, using release and EOL dates from
+  endoflife.date. We split this into born stale (already EOL at the skill's last commit) and went stale (reached
+  EOL afterwards, skill not updated), and report technical lag in days as a secondary measure. We chose EOL over
+  "older than the latest major release" because some tools rarely change major version (Python 3.x) and an older
+  but supported version is not necessarily outdated. Majors behind and a list of deprecated identifiers are
+  backups if time allows. The analysis script is on branch `rq1-tool`; the hand-labelled
+  samples are still to do.
 - **Mid-point feedback from our TA**: the TA asked, "How will you know when you are done?" We had no answer at the
   meeting. Our answer is an explicit "Done when" list for each RQ, in its README
   ([RQ1](../analysis/rq1_staleness/README.md#done-when), [RQ2](../analysis/rq2_modified_copies/README.md#done-when),
