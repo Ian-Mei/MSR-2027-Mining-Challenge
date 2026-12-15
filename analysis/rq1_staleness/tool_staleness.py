@@ -196,6 +196,11 @@ class Lookup:
             p: [c for c in cs if to_date(c.get("releaseDate")) and to_date(c["releaseDate"]) <= SNAPSHOT]
             for p, cs in products.items()
         }
+        # A tool "has EOL data" if any of its cycles has an EOL date or is marked EOL. For such a tool, a cycle with
+        # neither is still supported (endoflife.date: isEol = false). Only tools with no EOL data at all (React) can't
+        # be judged.
+        self.has_eol = {p: any(isinstance(c.get("eolFrom"), str) or c.get("isEol") for c in cs)
+                        for p, cs in products.items()}
 
     def __call__(self, product: str, version: str) -> dict | None:
         cycles = self.cycles[product]
@@ -211,7 +216,9 @@ class Lookup:
             stale = eol_date <= SNAPSHOT
         elif c.get("isEol"):  # marked EOL without a date
             eol_date, stale = None, True
-        else:  # no EOL date (e.g. React): we can't judge
+        elif self.has_eol[product]:  # not EOL yet (Vue 3.5, Tailwind 4, Go 1.26): supported at the snapshot
+            eol_date, stale = None, False
+        else:  # the tool has no EOL data at all (React): we can't judge
             eol_date, stale = None, None
         return {
             "cycle": c["name"],

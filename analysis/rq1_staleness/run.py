@@ -4,7 +4,12 @@ A skill is "stale at T months" when the repo kept being pushed to for more than 
 the skill's last commit. Only skills with fetched history (history_fetched = 1) are used.
 
 Run from the repo root:  python analysis/rq1_staleness/run.py
-Writes results/rq1_staleness/{repo_gap.csv, repo_staleness_summary.csv, repo_gap_hist.png}.
+Age-conditioned rate: most skills are only months old, so they can't be T months stale yet. We count only skills
+that already existed T months before the snapshot (first commit at least T months earlier). Choosing by the first
+commit, not the last, keeps old skills that were edited recently (the maintained ones) in the denominator.
+
+Writes results/rq1_staleness/{repo_gap.csv, repo_staleness_summary.csv, repo_staleness_age_conditioned.csv,
+repo_gap_hist.png}.
 """
 
 import sys
@@ -30,6 +35,7 @@ SELECT a.repo_full_name,
        a.path,
        a.location_class,
        a.dedup_primary,
+       CAST(a.first_commit_at AS TIMESTAMP) AS skill_first_commit,
        CAST(a.last_commit_at AS TIMESTAMP) AS skill_last_commit,
        CAST(r.pushed_at AS TIMESTAMP)      AS repo_pushed_at,
        date_diff('second', CAST(a.last_commit_at AS TIMESTAMP), CAST(r.pushed_at AS TIMESTAMP)) / 86400.0 AS gap_days
@@ -74,19 +80,24 @@ def main() -> None:
     summary.to_csv(OUT / "repo_staleness_summary.csv", index=False)
 
     # Most skills are only a few months old, so the share above is capped by skill age (right-censoring).
-    # Fairer rate: among skills last edited at least T months before the snapshot, how many went stale.
-    print(f"\nAge-conditioned (skill last edited >= T months before snapshot {SNAPSHOT}):")
+    # Fairer rate: among skills that already existed T months before the snapshot, how many went stale.
+    # repo_mean_share counts each repo once (mean of per-repo shares), so big skill dumps don't dominate.
+    print(f"\nAge-conditioned (skill first committed >= T months before snapshot {SNAPSHOT}):")
     rows = []
     for t in THRESHOLDS_MONTHS:
-        n, rate = con.sql(f"""
-            SELECT count(*), avg(CASE WHEN gap_days > {t * DAYS_PER_MONTH} THEN 1 ELSE 0 END)
-            FROM gaps WHERE skill_last_commit <= TIMESTAMP '{SNAPSHOT}' - INTERVAL {t} MONTH
+        n, repos, rate, repo_rate = con.sql(f"""
+            WITH e AS (SELECT repo_full_name, CASE WHEN gap_days > {t * DAYS_PER_MONTH} THEN 1 ELSE 0 END AS stale
+                       FROM gaps WHERE skill_first_commit <= TIMESTAMP '{SNAPSHOT}' - INTERVAL {t} MONTH),
+                 r AS (SELECT repo_full_name, avg(stale) AS share FROM e GROUP BY 1)
+            SELECT (SELECT count(*) FROM e), (SELECT count(*) FROM r), (SELECT avg(stale) FROM e),
+                   (SELECT avg(share) FROM r)
         """).fetchall()[0]
-        rows.append((t, n, rate))
-        print(f"  T = {t:>2} months: eligible {n:,}, stale {rate:.1%}")
+        rows.append((t, n, repos, rate, repo_rate))
+        print(f"  T = {t:>2} months: eligible {n:,} skills in {repos:,} repos, stale {rate:.1%} "
+              f"(each repo once: {repo_rate:.1%})")
     with open(OUT / "repo_staleness_age_conditioned.csv", "w") as f:
-        f.write("threshold_months,eligible,stale_share\n")
-        f.writelines(f"{t},{n},{rate}\n" for t, n, rate in rows)
+        f.write("threshold_months,eligible,repos,stale_share,repo_mean_share\n")
+        f.writelines(f"{t},{n},{r},{rate},{rr}\n" for t, n, r, rate, rr in rows)
     gaps = con.sql("SELECT * FROM gaps").df()
     gaps.to_csv(OUT / "repo_gap.csv", index=False)
 

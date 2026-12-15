@@ -159,10 +159,13 @@ def main() -> None:
 
     old = pairs[pairs.status == "outdated"]
     n = len(old)
-    maintained = (old.pushed_at - old.gone_at).dt.total_seconds() / 86400 > MAINTAINED_DAYS
+    # Only versions replaced more than MAINTAINED_DAYS before the snapshot can have a repo pushed that long after.
+    settled = old[old.days_behind > MAINTAINED_DAYS]
+    maintained = (settled.pushed_at - settled.gone_at).dt.total_seconds() / 86400 > MAINTAINED_DAYS
     activity = pd.DataFrame([
         ("outdated pairs", n, 1.0),
-        (f"repo pushed to more than {MAINTAINED_DAYS} days after the version was replaced",
+        (f"outdated pairs replaced more than {MAINTAINED_DAYS} days before the snapshot", len(settled), len(settled) / n),
+        (f"  of those: repo pushed to more than {MAINTAINED_DAYS} days after the version was replaced",
          int(maintained.sum()), maintained.mean()),
         ("repo created after the version was replaced (copied when already outdated)",
          int((old.created_at > old.gone_at).sum()), (old.created_at > old.gone_at).mean()),
