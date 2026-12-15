@@ -1,8 +1,19 @@
 % OWNER: TBD (shared) writes the opening and the glue; each RQ owner writes the paragraph between their markers.
 % BUDGET: 1.0 page. NEEDS (rubric): cite PUBLISHED research papers (not just websites) and say how our work
 % relates to each. Checklist: at least 2 published papers per RQ. Put bib entries in your own refs_*.bib file.
-We use the GitSkills dataset~\cite{gitskills}.
-\todo{Opening: agent skills, GitSkills, prior work on skills and agent configuration files.}
+\paragraph{Agent skills and agent instruction files.} Developers already steer coding agents with project-level
+instruction files such as \texttt{CLAUDE.md} and \texttt{AGENTS.md}. Chatlatanagulchai et al.\ studied 253
+\texttt{CLAUDE.md} files and found that they mostly describe how to build and run a project and how its code is
+organized~\cite{chatlatanagulchai2025manifests}. Galster et al.\ catalogued the ways developers configure agentic
+coding tools in 2,853 repositories, including context files and skills, and found that \texttt{AGENTS.md} is
+becoming a shared standard~\cite{galster2026configuring}. Skills differ from these files: each one targets a
+single task, can ship its own scripts, and is meant to be reused across projects. GitSkills~\cite{gitskills}, the
+dataset we use, is a large collection of skills from GitHub that records where each skill lives, its content, its
+commit dates and how often it is copied. Gao et al.\ studied how skills from a public registry are written and how reused copies change
+afterwards~\cite{gao2026registry}. These studies describe what skills and instruction files contain. We instead
+ask whether skills stay correct over time and whether copies and bundled scripts can be trusted, and we take
+methods for each question from older work on software dependencies, copied code and supply-chain security, which
+we review next.
 
 % --- RQ1 repo staleness (Ian) ---
 \paragraph{Outdated software artifacts.} Developers often leave dependencies out of date: Kula et al.\ found that

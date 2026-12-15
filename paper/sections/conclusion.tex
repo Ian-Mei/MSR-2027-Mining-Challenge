@@ -1,3 +1,13 @@
-% OWNER: TBD (shared). BUDGET: 0.25 page.
-% NEEDS (rubric): contributions, findings, future work.
-\todo{Conclusion: contributions, findings, future work.}
+% OWNER: Ethan (shared). BUDGET: 0.25 page.
+We studied the maintenance and trust of agent skills in GitSkills, the MSR 2027 Mining Challenge dataset. Skills
+are rarely updated once added: many fall behind their repository, most copies of popular skills hold a replaced
+version, and about one in six skills that name a tool version tells the agent to use an unsupported one (RQ1).
+Edited copies occasionally add hidden commands, including a repeated encoded-command pattern, but how often this
+happens depends strongly on how it is measured, and we could not tell which version came first (RQ2). About one in
+eight skills ships scripts, most of which can change the system or reach the network, and such skills are more
+common among the most-copied skills (RQ3). Our scripts and labelled samples are in the replication package.
+
+Future work can follow the same skills across several snapshots to see when and how they are updated; recover
+copy direction, for example from fork links or the first time each content appeared, so that changes made to
+copies can be separated from changes made to originals; measure the recall of our detectors, not only their
+precision; and test whether agents actually follow outdated or risky instructions when they run a skill.

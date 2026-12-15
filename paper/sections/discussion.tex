@@ -1,8 +1,28 @@
-% OWNER: TBD (shared) writes the opening (what the results mean together); each RQ owner writes their threats
+% OWNER: Ethan (shared) writes the opening (what the results mean together); each RQ owner writes their threats
 % paragraph between their markers. BUDGET: 1.0 page.
 % NEEDS (rubric): what the results mean; credible threats (data bias, measurement error, confounders, sample
 % size) and what we did to mitigate each.
-\todo{What the results mean, across RQs.}
+\paragraph{Skills are written once and rarely revisited.} Across all three questions, the same picture appears:
+a skill is added to a repository and then left alone. Most skills were never edited after they were added, three in
+ten older skills fell behind their own repository, and most copies of popular skills hold a version their source
+has replaced (RQ1). Skills that name a tool version that is past end of life were usually outdated already when they
+were last edited, which points to the moment of writing, not later neglect, as the main source: one possible reason is that
+authors reuse version numbers from older examples or from the AI model that helped write the skill. Because an agent follows the text as
+written, an outdated version in a skill becomes an outdated version installed on a user's machine.
+
+\paragraph{Copying spreads both problems and power.} Copying is the main way skills spread, and it carries more
+than the original intent. Heavily copied skills are more often stale (RQ1), and the most-copied skills more often
+ship scripts that change the system or use the network (RQ3). The risk from edited copies is real but narrow
+(RQ2): a small number of skill families account for most added commands, most additions are ordinary setup steps,
+and the clearly suspicious cases form one repeated pattern. A raw count of ``added commands'' would therefore
+overstate the danger, while ignoring copies entirely would miss the pattern we found.
+
+\paragraph{Implications.} For skill authors: name versions that are still supported, or avoid exact versions
+when any recent one will do, and say where a copied skill came from. For agent platforms: skills need what
+software packages already have, namely a record of where a skill came from, a way to learn that the source has
+changed, and simple static checks (for example, end-of-life versions, encoded shell commands, network-using
+scripts) before an agent loads a skill. For researchers: copy direction is the main missing piece; without it,
+``modified copy'' cannot be told apart from ``original that others simplified''.
 
 \subsection{Threats to Validity}
 % --- RQ1 repo staleness (Ian) ---
@@ -52,5 +72,16 @@ no claim about intent or harm, and the benchmark exclusion is name-based.
 % --- RQ3 bundled scripts (Chloe) ---
 % --- end RQ3 ---
 
-% --- Shared threats (TBD): GitSkills coverage and snapshot date, history_fetched filter ---
+% --- Shared threats (Ethan): GitSkills coverage and snapshot date, history_fetched filter ---
+\paragraph{Shared threats.} \emph{One snapshot.} All results come from a single collection made in July 2026,
+so we see each skill at one point in time and cannot watch it change; dates come from the commit history GitSkills
+fetched. \emph{Coverage.} GitSkills covers only public GitHub repositories, so skills in private repositories or
+hosted elsewhere are missing. \emph{Non-random history.} Commit history exists for only about 12\% of files,
+mostly in standard locations, so the RQ1 sample is not random. For tool staleness we checked this directly: skills
+without history are, if anything, more often stale, so our RQ1 numbers are likely low rather than high. \emph{A young
+ecosystem.} Most skills are only a few months old, which limits how stale they can be; RQ1 reports rates among
+skills old enough to be judged. \emph{Measurement.} Every RQ relies on static text patterns, which make mistakes.
+We measured this with hand-labelled samples in each RQ (precision of 97\% for tool mentions, 18 false positives
+in 100 RQ2 command lines, 78\% accuracy for RQ3 tiers) and report several thresholds rather than one number. Each
+sample was labelled by one person, so we have no agreement score between labellers.
 % --- end shared ---
