@@ -11,6 +11,14 @@
 % --- RQ1 tool staleness (Ethan) ---
 % Newest-version rule wrongly un-flags multi-version support (e.g. "stay compatible with Python 3.9");
 % instruction labels come from one labeller.
+\paragraph{RQ1 tool staleness.} The main measurement risk is extraction error. Precision is 97\% over 200
+hand-labelled mentions but only 83\% for stale exact mentions (24 of 29, 95\% CI 66--92\%), so the stale shares may
+be somewhat high; this is one reason we give three measures instead of a single number. One person labelled both
+hand-checked samples, so we have no agreement score. The newest-version rule can miss skills that support several
+versions on purpose (``must still work on Python 3.9''), which pushes that measure down. We cover only 43 tools and
+only skills that write out a version number, so the true amount of tool staleness is likely higher. EOL dates were
+saved on December 13--14, 2026 and can change later. Finally, the copied group is small (968 judgeable skills) and
+is compared with all other skills rather than a random sample, so the gap shows an association, not a cause.
 % --- end RQ1 tool staleness ---
 
 % --- RQ2 modified copies (Euba) ---

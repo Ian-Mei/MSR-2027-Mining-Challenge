@@ -11,4 +11,28 @@
 %   stale exact mentions only 83% (24/29, 95% CI 66-92%), so stale shares may be overstated.
 \subsubsection{Tool staleness}
 \label{sec:rq1-tool-method}
-\todo{RQ1 tool staleness method.}
+Skills often tell an agent which version of a tool to use, for example ``use Node 18'' or a Dockerfile line
+\texttt{FROM python:3.9}. Every version eventually reaches its end of life (EOL), the date its maintainers stop
+fixing bugs and security problems, so a skill that names a version past that date steers the agent toward
+unsupported software. We ask how often this happens.
+
+\paragraph{Skills and mentions.} We start from the 458,137 distinct skills (one row per distinct content) that
+have commit history (\texttt{history\_fetched = 1}). We search the skill text for exact versions of 43
+popular tools tracked by endoflife.date, such as Python, Node.js and PostgreSQL. Each tool has fixed text patterns
+(``Python 3.9'', \texttt{node:20}, ``Django 4.2''). 17,615 skills name an exact version of a tracked tool. We can
+judge 16,137 of them (the other 1,478 name only React, which publishes no EOL dates). These 16,137 skills, with
+25,150 exact mentions, are our data points.
+
+\paragraph{When a skill is stale.} A skill is stale if it names a version that was past its EOL date on the
+snapshot date, July 9, 2026. A version that has no EOL date yet is still supported and does not count as stale.
+EOL and release dates come from endoflife.date and are saved in the repository, so the analysis can be rerun
+without querying the site. Because naming an old version is not always an instruction to use it (``migrate from
+Node 16 to Node 20''), we report three measures, defined in Table~\ref{tab:rq1-tool}. We split stale skills into
+born stale (already past EOL at the skill's last edit) and went stale (reached EOL after it). We also measure
+technical lag, the days between the named version's release and the tool's newest release at the snapshot.
+
+\paragraph{Copied skills and checks.} We compare skills copied 10 or more times (the same content appears at
+least 10 times in the dataset) with all other skills, using Fisher's exact test for the stale share and the
+Mann-Whitney U test for each skill's largest lag. We hand-labelled 200 random mentions to measure extraction
+precision. As a robustness check, we also compute the stale rate on all 1,877,981 distinct skills, with or
+without history, and compare the two groups with a chi-square test.
