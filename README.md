@@ -40,7 +40,7 @@ Tables:
 ## Setup
 
 Tested with Python 3.14 on macOS. Needs about 13 GB of free disk for the full download. RAM and runtime (fresh
-clone, macOS): `tool_staleness.py` about 1.5 min and 3.9 GB peak memory; with `--all-skills` about 4 min and 4.4 GB.
+clone, macOS): `tool_staleness.py` about 1.5 min and 3.9 GB peak memory; with `--all-skills` about 4 min and 4.4 GB. `rq3_bundled_scripts/run.py` about 12 min across all 45 `artifact_siblings` parts.
 Other scripts: TODO, measure during the fresh-clone check.
 
 ```bash
@@ -87,7 +87,8 @@ python analysis/rq1_staleness/tool_staleness.py --all-skills  # robustness check
 python analysis/rq1_staleness/copy_lag.py        # needs artifacts, repos; source versions cached in upstream_versions.csv
 python analysis/rq1_staleness/model_staleness.py # needs artifacts; retirement dates in model_retirements.csv
 python analysis/rq2_modified_copies/run.py       # needs artifacts
-python analysis/rq3_bundled_scripts/run.py       # needs artifacts, artifact_siblings
+python analysis/rq3_bundled_scripts/run.py          # needs artifacts, artifact_siblings; audit labels in audit_labeled.csv
+python analysis/rq3_bundled_scripts/plot_figures.py # regenerates RQ3 figures from results/rq3_bundled_scripts/
 ```
 
 Every table and figure in the report, and where it comes from:
@@ -110,7 +111,12 @@ Every table and figure in the report, and where it comes from:
 | Text, Results RQ1 (retired models, median shutdown 24 days before snapshot)      | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_went_stale_exposure.csv`      |
 | Text, Results RQ1 (retired models, copied vs. rest: Fisher's exact)              | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_copied_vs_rest.csv`           |
 | TODO (RQ2)                                                                       | `analysis/rq2_modified_copies/run.py`                   | TODO                                                       |
-| TODO (RQ3)                                                                       | `analysis/rq3_bundled_scripts/run.py`                   | TODO                                                       |
+| Table `tab:rq3-tiers` (RQ3 capability breakdown & copy spread)                      | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/copy_spread_summary.csv`      |
+| Table `tab:rq3-extensions` (RQ3 bundled scripts by extension)                       | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/scripts_by_extension.csv`     |
+| Text, Results RQ3 (top 1% copied vs. random sample)                                 | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/top_vs_random_comparison.csv` |
+| Text, Results RQ3 (Mann-Whitney U, Kruskal-Wallis, Chi-square tests)                | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/statistical_tests.csv`        |
+| Text, Methodology RQ3 (60-script manual audit accuracy & Cohen's kappa)             | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/audit_agreement.csv`          |
+| Figure `fig:rq3-tiers` (committed copy `paper/figures/rq3_tier_breakdown.png`)      | `analysis/rq3_bundled_scripts/plot_figures.py` | `results/rq3_bundled_scripts/rq3_tier_breakdown.png`       |                                              
 
 To build the report: `cd paper && latexmk -pdf main.tex`.
 
