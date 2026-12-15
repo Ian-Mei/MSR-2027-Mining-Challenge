@@ -17,7 +17,14 @@ often they fall behind their repository, their copy source and the models they n
 % --- end RQ1 repo staleness ---
 
 % --- RQ1 tool staleness (Ethan) ---
-% Technical lag (Gonzalez-Barahona et al. 2017), dependency freshness (Cox et al. 2015).
+\paragraph{How far behind software is.} Earlier work measured how out of date the software a project depends on
+is. Cox et al.\ scored a system's freshness by how far its libraries are behind their newest releases, and
+found that systems using older libraries were more likely to have security problems~\cite{cox2015freshness}.
+Gonzalez-Barahona et al.\ called this distance \emph{technical lag}: the gap between the version a project uses
+and the newest version available~\cite{gonzalezbarahona2017lag}. Both studies read versions from package lists
+and installed software. We apply the same idea to a new place, the plain-text instructions in skills, where a
+version such as ``use Node 18'' is never checked by a package manager. We measure lag in days, as they do, and
+also ask a simpler question: is the version still supported by its maintainers?
 % --- end RQ1 tool staleness ---
 
 % --- RQ2 modified copies (Euba) ---
