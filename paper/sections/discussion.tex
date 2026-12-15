@@ -6,6 +6,19 @@
 
 \subsection{Threats to Validity}
 % --- RQ1 repo staleness (Ian) ---
+\paragraph{RQ1 repo staleness.} \emph{Measurement.} \texttt{pushed\_at} counts pushes to any branch, so a
+repository can look more active than its default branch, which overstates staleness. A repository that moved on
+does not prove a skill is wrong; the gap shows only that the skill was left untouched while its repository changed.
+Conversely, a skill in an abandoned repository keeps a small gap, so abandonment is not counted. \emph{Sample.}
+Commit history covers almost all skills in standard locations but only about 11\% of the others, so the sample is
+not random. The ecosystem is young: the 6-month rate rests on 14,940 skills and the 12-month rate on only 119, so we
+do not report the latter. A few repositories hold thousands of skills added in one commit; we report the share with
+each repository counted once (24.2\% instead of 30.2\%). \emph{Copies.} We study four popular sources, so the copy
+result describes those, not all copied skills; edited copies are excluded; and we know which version a copy holds
+but not when it was made. Two sources changed many skills just before the snapshot, so we also report the share for
+versions replaced more than 30 and 90 days earlier. \emph{Models.} Only exact dated IDs count, so the model share
+is a lower bound; dates apply to the vendors' own APIs; and two Gemini image previews have approximate shutdown
+dates, so we report the share without them (12.6\%).
 % --- end RQ1 repo staleness ---
 
 % --- RQ1 tool staleness (Ethan) ---

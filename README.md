@@ -94,19 +94,21 @@ Every table and figure in the report, and where it comes from:
 
 | Report item                                                                      | Script                                                  | Output file                                                |
 | -------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
-| TODO (RQ1 staleness table)                                                       | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_staleness_summary.csv`         |
-| TODO (RQ1 age-conditioned rates)                                                 | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_staleness_age_conditioned.csv` |
-| TODO (RQ1 gap histogram)                                                         | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_gap_hist.png`                  |
+| Table `tab:rq1-repo` (RQ1 repo staleness, all-skills column)                     | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_staleness_summary.csv`         |
+| Table `tab:rq1-repo` (old-enough and each-repo-once columns)                     | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_staleness_age_conditioned.csv` |
+| Not in report (RQ1 gap histogram)                                                | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_gap_hist.png`                  |
 | Table `tab:rq1-tool` (RQ1 tool staleness, any mention and newest-version rows)   | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_staleness_summary.csv`         |
 | Text, Results RQ1 (copied vs. rest: Fisher's exact, Mann-Whitney U)              | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_copied_vs_rest.csv`            |
 | Text, Methodology RQ1 (extraction precision)                                     | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_precision.csv`                 |
 | Table `tab:rq1-tool` (instructs row)                                             | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_instruction_estimate.csv`      |
 | Figure `fig:rq1-tool-lag` (committed copy `paper/figures/rq1_tool_lag_hist.png`) | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_lag_hist.png`                  |
 | Text, Results RQ1 (all-skills robustness, chi-square)                            | `analysis/rq1_staleness/tool_staleness.py --all-skills` | `results/rq1_staleness/tool_staleness_all_skills.csv`      |
-| TODO (RQ1 outdated copies table)                                                 | `analysis/rq1_staleness/copy_lag.py`                    | `results/rq1_staleness/copy_lag_summary.csv`               |
-| TODO (RQ1 outdated copies, sensitivity)                                          | `analysis/rq1_staleness/copy_lag.py`                    | `results/rq1_staleness/copy_lag_sensitivity.csv`           |
-| TODO (RQ1 retired AI models)                                                     | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_staleness_summary.csv`        |
-| TODO (RQ1 retired AI models, copied vs. rest)                                    | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_copied_vs_rest.csv`           |
+| Table `tab:rq1-copies` (RQ1 outdated copies)                                     | `analysis/rq1_staleness/copy_lag.py`                    | `results/rq1_staleness/copy_lag_summary.csv`               |
+| Text, Results RQ1 (outdated copies, 30/90-day and per-repo shares)               | `analysis/rq1_staleness/copy_lag.py`                    | `results/rq1_staleness/copy_lag_sensitivity.csv`           |
+| Text, Results RQ1 (outdated copies in active repos)                              | `analysis/rq1_staleness/copy_lag.py`                    | `results/rq1_staleness/copy_lag_by_repo_activity.csv`      |
+| Text, Results RQ1 (retired AI models)                                            | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_staleness_summary.csv`        |
+| Text, Results RQ1 (retired models, median shutdown 24 days before snapshot)      | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_went_stale_exposure.csv`      |
+| Text, Results RQ1 (retired models, copied vs. rest: Fisher's exact)              | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_copied_vs_rest.csv`           |
 | TODO (RQ2)                                                                       | `analysis/rq2_modified_copies/run.py`                   | TODO                                                       |
 | TODO (RQ3)                                                                       | `analysis/rq3_bundled_scripts/run.py`                   | TODO                                                       |
 

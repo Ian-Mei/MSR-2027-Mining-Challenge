@@ -1,13 +1,46 @@
 % OWNER: Ian. BUDGET: about 0.5 page (RQ1 total is 2.25 pages: method + results, Ian + Ethan).
 % NEEDS: repeatable design, filters and rows skipped, number of data points, statistical tests.
-% Also: a 2-sentence RQ1 lead-in that introduces both halves (repo staleness and tool staleness).
-% Repo staleness: gap between a skill's last commit and its repo's pushed_at; stale at T = 3, 6, 12 months;
-% age-conditioned rate (skills first committed >= T months before the snapshot: 3 mo 181,875 skills, 30.2% stale,
-% 24.2% counting each repo once; 6 mo 14,940, 13.6%; 12 mo 119, 51.3%). Also outdated copies (copy_lag.py) and retired AI models (model_staleness.py).
+% Numbers: results/rq1_staleness/repo_staleness_summary.csv, repo_staleness_age_conditioned.csv,
+%   copy_lag_summary.csv, copy_lag_sensitivity.csv, copy_lag_by_repo_activity.csv,
+%   model_staleness_summary.csv, model_copied_vs_rest.csv (see README reproduction table).
 \subsection{RQ1: Staleness}
 \label{sec:rq1-method}
-\todo{RQ1 lead-in (both halves).}
+A skill can fall out of date in two ways: the project around it moves on while the skill stays the same, or the
+tools and versions it tells an agent to use stop being supported. We measure the first against the skill's own
+repository (repo staleness, below) and the second against end-of-life data for the tools it names (tool
+staleness, Section~\ref{sec:rq1-tool-method}). Two smaller analyses extend the first to copied skills and to the
+AI models that skills name. All RQ1 scripts are in \texttt{analysis/rq1\_staleness/}.
 
 \subsubsection{Repo staleness}
 \label{sec:rq1-repo-method}
-\todo{RQ1 repo staleness method.}
+\paragraph{Data.} We keep the 458,473 skill files with fetched commit history (\texttt{history\_fetched = 1}) in
+113,824 repositories and skip the 3,338,569 rows without it. GitSkills fetched history for almost all skills in
+standard locations but for only about 11\% of the others, so this set is not a random sample of all skills.
+
+\paragraph{Measure.} For each skill we take the gap between the repository's last push (\texttt{pushed\_at}) and
+the skill's last commit (\texttt{last\_commit\_at}), in days; a negative gap counts as zero. A skill is
+\emph{stale at $T$ months} if the gap is longer than $T$ months ($T \times 30.44$ days), that is, the repository kept
+changing for more than $T$ months after the skill last did. We report $T = 3$, 6 and 12.
+
+\paragraph{Age conditioning.} Most skills are only weeks or months old at the snapshot (July 9, 2026), so they
+cannot be $T$ months stale yet and the raw share understates staleness. We therefore also report the share among
+skills whose \emph{first} commit was at least $T$ months before the snapshot. We select on the first commit rather
+than the last: selecting on the last commit would drop old skills that were edited recently, which are exactly the
+maintained ones, and would raise the 3-month share from 30.2\% to 35.0\%. Because a few repositories hold
+thousands of skills, we also report the mean share with each repository counted once.
+
+\paragraph{Outdated copies.} A skill copied from another repository is out of date relative to its source when the
+source has since changed it. GitSkills stores each file's git blob hash, so an unedited copy matches exactly one
+version in the source's history. For four popular sources (\texttt{anthropics/skills}, \texttt{obra/superpowers},
+\texttt{vercel-labs/agent-skills}, \texttt{nextlevelbuilder/ui-ux-pro-max-skill}) we list every version of every
+\texttt{SKILL.md} on the default branch (389 versions) and find all exact copies in other repositories. The unit is
+a (repository, skill) pair: 28,776 pairs in 7,273 repositories. A pair is \emph{outdated} if the version it holds
+was no longer in the source at the snapshot while the source still had a skill of that name; 304 pairs whose skill
+the source removed are left out. Edited copies match no version and belong to RQ2. As a sensitivity check we count
+only versions replaced more than 30 and 90 days before the snapshot.
+
+\paragraph{Retired AI models.} Many skills name an exact model ID (e.g., \texttt{claude-3-opus-20240229}). We extract
+Claude, OpenAI and Gemini IDs from all 458,137 distinct skills with history and compare them with the shutdown
+dates on the three vendors' deprecation pages (89 IDs retired by the snapshot). A skill is stale if it names at least
+one retired ID; it was \emph{already retired} at its last commit or \emph{went stale} afterwards. We compare skills
+copied 10 or more times with the rest using Fisher's exact test.
