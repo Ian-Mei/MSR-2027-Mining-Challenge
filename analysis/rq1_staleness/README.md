@@ -106,7 +106,9 @@ Repo staleness (Ian) is done when:
   - Newest-version rule: "newer" = smaller lag, over exact and minimum mentions of the tool in the same skill. Its
     known failure mode is multi-version support ("must stay importable under Python 3.9", "Laravel 11 or 12",
     install steps for Ubuntu 20.04 and 22.04), where the older version is a real target.
-  - React and Vue 3 have no EOL dates on endoflife.date: lag and majors behind only.
+  - A cycle with no EOL date that endoflife.date marks `isEol: false` (Vue 3.5, Tailwind 4, Go 1.26) is supported:
+    judged and not stale. React is the only tool with no EOL data at all, so React mentions count for lag and majors
+    behind only.
   - Majors behind is weak for Python, Go and Kubernetes (always 0) and Ubuntu (counts yearly releases).
   - `last_commit_at` after the snapshot is real (the crawl ran until 2026-07-20); those stale skills are born stale.
   - `--all-skills` (robustness check, about 4 minutes): runs only the stale rate on every distinct skill

@@ -92,7 +92,7 @@ conflicts. Edit only the files you own; `paper/main.tex` is locked (ask Ethan). 
 | Abstract + Introduction | `abstract.tex`, `intro.tex` | 1.0 | Problem, why it matters, RQs stated explicitly, summary of the answers (readable on its own) | TBD | Not started |
 | Background and related work | `related.tex` (+ one paragraph per RQ owner) | 1.0 | Published research papers, and how our work relates to each | TBD + RQ owners | Not started |
 | Methodology: dataset | `data.tex` | 0.75 | GitSkills, how we selected, filtered and processed it, data points per analysis, how RQs relate to the challenge | TBD | Not started |
-| RQ1 repo staleness | `rq1_repo_method.tex`, `rq1_repo_results.tex` | about 1.1 | Repeatable design; what we found, with tables, figures and tests | Ian | Drafted in `analysis/rq1_staleness/FINDINGS.md` |
+| RQ1 repo staleness | `rq1_repo_method.tex`, `rq1_repo_results.tex` | about 1.1 | Repeatable design; what we found, with tables, figures and tests | Ian | Drafted in the paper (method, results, Tables `tab:rq1-repo` and `tab:rq1-copies`, related-work and threats paragraphs); needs a page-length check once built |
 | RQ1 tool staleness | `rq1_tool_method.tex`, `rq1_tool_results.tex` | about 1.1 | Same | Ethan | Notes, table and figure in place; prose to write |
 | RQ2 modified copies | `rq2_method.tex`, `rq2_results.tex` | 1.75 | Same | Euba | Not started |
 | RQ3 bundled scripts | `rq3_method.tex`, `rq3_results.tex` | 1.75 | Same | Chloe | Not started |
