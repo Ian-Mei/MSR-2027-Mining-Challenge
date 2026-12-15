@@ -35,6 +35,18 @@ is compared with all other skills rather than a random sample, so the gap shows 
 % --- end RQ1 tool staleness ---
 
 % --- RQ2 modified copies (Euba) ---
+\paragraph{RQ2 modified copies.} \emph{Reference version.} No registry records who copied whom, and commit history
+covers only about 12\% of files, so 93--100\% of modified copies are compared with an inferred reference version.
+``Added'' therefore means ``differs from the reference'', and dates do not show direction; we report this, test four
+parent rules on the first 7 parts (the rate moved by about a factor of two for top-copied), and call the result a
+reference, not an original. \emph{Measurement.} Regexes over-flag documentation and declared dependencies (18 of 100
+checked lines were false positives); we measured precision on samples but not recall, and the lure count is a lower
+bound. \emph{Sample.} 78 and 77 groups is small and clustered: five groups carry most flags, skills sharing a name are
+merged, and the pooled rate ranges from 0.9\% to 19.5\%. We report group-bootstrap intervals, leave-top-groups-out rates
+and three thresholds instead of one rate. \emph{Labels.} One labeller, with an LLM-assisted first pass and author
+spot-checks; the 782 flagged changes in the full run are unlabelled, and sensitivity and manual checks ran on the
+first 7 parts (about 48\% of rows, in crawl order). \emph{Scope.} We neither decoded nor ran any payload, so we make
+no claim about intent or harm, and the benchmark exclusion is name-based.
 % --- end RQ2 ---
 
 % --- RQ3 bundled scripts (Chloe) ---

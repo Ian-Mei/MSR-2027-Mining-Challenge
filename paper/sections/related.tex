@@ -21,6 +21,20 @@ often they fall behind their repository, their copy source and the models they n
 % --- end RQ1 tool staleness ---
 
 % --- RQ2 modified copies (Euba) ---
+\paragraph{Malicious skills and copied code.} Recent studies examine the security of skills in registries. Liu et
+al.\ statically triaged 98,380 skills from two registries, behaviorally verified the 4,287 candidates and confirmed 157
+malicious skills, attributing 54.1\% of them to one actor who used templated brand impersonation; one confirmed case
+is a near-exact clone of a legitimate skill with three added lines~\cite{liu2026malicious}. A companion study analysed
+31,132 skills for vulnerabilities~\cite{liu2026skillsinthewild}. Holzbauer et al.\ collected 238,180 skills and showed
+that scanners overestimate maliciousness when repository context is ignored: only 15 of 2,887 scanner-flagged
+skill--repository combinations (0.52\%) remained suspicious~\cite{holzbauer2026malicious}. These studies classify
+skills collected from registries; we start from copies on GitHub, where no registry exists, and diff each modified copy
+against a reference version, so our unit is the change. Our finding that most flagged additions are benign setup text
+agrees with the context result, and our three-line cases resemble the injection pattern Liu et al.\ describe.
+Package-ecosystem studies show how copied artifacts carry attacks~\cite{ohm2020backstabber,zimmermann2019npm,duan2021ndss},
+and large-scale studies of duplicated code show that copying is pervasive and hard to
+trace~\cite{lopes2017dejavu,kamiya2002ccfinder}. We use line-set Jaccard similarity~\cite{broder1997resemblance} to
+group near-duplicates and extend the supply-chain question to skills.
 % --- end RQ2 ---
 
 % --- RQ3 bundled scripts (Chloe) ---
