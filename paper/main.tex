@@ -3,6 +3,16 @@
 % at most 10 pages NOT counting references and appendices. Do not change the font size or margins.
 % Figures, tables, captions, footnotes and references may be smaller.
 % Build: latexmk -pdf main.tex
+%
+% HOW WE SPLIT THE WRITING
+% This file is LOCKED: only Ethan changes it (ask in the team chat). Write in your own file under sections/.
+% Each section file starts with its owner, page budget and what the rubric needs. Edit only files you own.
+% In shared files with per-RQ paragraphs (related.tex, discussion.tex), write only between your RQ's markers.
+% Labels: prefix with the RQ (tab:rq2-..., fig:rq3-..., sec:rq1-tool). Figures: paper/figures/rqN_*.png.
+% Citations: add entries to your own bib file (refs_rq1/rq2/rq3/shared.bib); grep all refs*.bib first so a key
+% never appears twice. Every number must come from a script in analysis/ and be in the README reproduction table.
+% Page budget (10 pages): abstract+intro 1.0, related 1.0, data 0.75, RQ1 2.25, RQ2 1.75, RQ3 1.75,
+% discussion 1.0, conclusion 0.25.
 \documentclass[11pt,letterpaper]{article}
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -13,6 +23,9 @@
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 
+% Marks unfinished text in the PDF. The final PDF must contain no TODO.
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+
 \title{TODO: Title}
 \author{Ian Mei \and Ethan Ryan \and Euba TODO \and Chloe TODO\\[2pt]
   \small CS 520, University of Massachusetts Amherst, Fall 2026}
@@ -22,73 +35,48 @@
 \maketitle
 
 \begin{abstract}
-TODO: problem, data, one sentence of findings per RQ.
+\input{sections/abstract}
 \end{abstract}
 
 \section{Introduction}
-% Problem, why it matters, the RQs stated explicitly, and a summary of the ANSWERS.
-% A reader should understand the main findings from the introduction alone.
-% Relate the RQs to the challenge description (direction 5: maintenance and trust).
-\begin{itemize}
-  \item \textbf{RQ1:} How often do skills become outdated relative to the projects and tools they describe?
-  \item \textbf{RQ2:} Do modified copies of widely reused skills introduce command execution or network access
-    absent from the original?
-  \item \textbf{RQ3:} How often do skills bundle executable files, and how widely are these skills copied?
-\end{itemize}
+\label{sec:intro}
+\input{sections/intro}
 
 \section{Background and Related Work}
-% Cite PUBLISHED research papers (not just websites) and say how our work relates to each.
-% Add entries to refs.bib.
-We use the GitSkills dataset~\cite{gitskills}.
+\label{sec:related}
+\input{sections/related}
 
 \section{Methodology}
-% Enough detail that another team could repeat the study.
-
-\subsection{Dataset}
-% Required: dataset name, selection, filtering, processing, and data points per analysis.
-We use GitSkills~\cite{gitskills} (July 2026 collection), via its Hugging Face Parquet mirror at revision
-\texttt{ebab174}. TODO: tables used, filters (e.g., \texttt{history\_fetched = 1}), how many skills and repos
-each analysis keeps and skips.
-
-\subsection{RQ1: Staleness}
-% Repo staleness: gap between a skill's last commit and its repo's pushed_at; stale at T = 3, 6, 12 months;
-% age-conditioned rate. Tool staleness: TODO. Number of data points.
-
-\subsection{RQ2: Modified Copies}
-% Grouping, parent selection, diff detector, hand-labelled precision sample. Number of data points.
-
-\subsection{RQ3: Bundled Scripts}
-% Extension counts, static classifier, agreement check, statistical test. Number of data points.
+\label{sec:method}
+\input{sections/data}
+\input{sections/rq1_repo_method}
+\input{sections/rq1_tool_method}
+\input{sections/rq2_method}
+\input{sections/rq3_method}
 
 \section{Results}
+\label{sec:results}
 % Answer every RQ. State what we FOUND. Tables and figures with labels; statistical tests where relevant.
 % Every table and figure must be listed in the README's reproduction table.
-
-\subsection{RQ1: Staleness}
-
-\subsection{RQ2: Modified Copies}
-
-\subsection{RQ3: Bundled Scripts}
+\input{sections/rq1_repo_results}
+\input{sections/rq1_tool_results}
+\input{sections/rq2_results}
+\input{sections/rq3_results}
 
 \section{Discussion and Threats to Validity}
-% What the results mean. Threats (data bias, measurement error, confounders, sample size) and mitigations.
+\label{sec:discussion}
+\input{sections/discussion}
 
 \section{Conclusion}
-% Contributions, findings, future work.
+\label{sec:conclusion}
+\input{sections/conclusion}
 
 \bibliographystyle{plain}
-\bibliography{refs}
+\bibliography{refs,refs_shared,refs_rq1,refs_rq2,refs_rq3}
 
 \appendix
 \section{Contributions Statement}
-% Read by graders; does not count toward the page limit. All members must agree.
-% Be specific: "wrote the scripts for X and produced Table 2", not "worked on the experiments".
-\begin{itemize}
-  \item \textbf{Ian Mei:} set up the repository, data download pipeline and DuckDB loader; implemented the RQ1
-    repo-staleness analysis; TODO.
-  \item \textbf{Ethan Ryan:} TODO.
-  \item \textbf{Euba TODO:} TODO.
-  \item \textbf{Chloe TODO:} TODO.
-\end{itemize}
+\label{sec:contributions}
+\input{sections/contributions}
 
 \end{document}

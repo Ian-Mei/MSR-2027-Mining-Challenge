@@ -19,6 +19,16 @@ contributions statement, which is an appendix of the report. On Canvas we submit
 - [ ] Link to the replication package repository
 - [ ] Slides PDF
 
+## Remaining, in order (as of Dec 14)
+
+1. Before 2:30 PM Dec 15: finish the slides (Problem, Design, RQ2, RQ3, Conclusions), assign speakers, rehearse
+   under 7 minutes. Everyone attends.
+2. Merge every RQ branch into `main` (`rq1-tool` is already merged into `rq1`).
+3. Write `main.tex`: most sections are still TODO, including authors' full names and the contributions appendix.
+4. Replication package: README reproduction table, `requirements-lock.txt`, disk, RAM and runtime, a fresh-clone
+   check, and a public repo.
+5. By 11:55 PM Dec 15, one member submits to Canvas: the report PDF, the repo link and the slides PDF.
+
 ## Grading (100 points)
 
 No points are lost for negative results, as long as they are reported honestly and explained.
@@ -41,10 +51,11 @@ The only place RQ status is tracked. Tasks and "Done when" criteria are in each 
 
 | RQ | Owner(s) | In the repo now | Missing for the report |
 | --- | --- | --- | --- |
-| RQ1 repo staleness | Ian | `analysis/rq1_staleness/run.py` on branch `rq1` (not merged to `main`): gap between skill last commit and repo `pushed_at`, stale shares at 3/6/12 months by location class, age-conditioned rates, histogram | Top-copied vs. random sample split with a test; `FINDINGS.md`; merge to `main` |
-| RQ1 tool staleness | Ethan | Nothing pushed | Tool and version extraction, release dates, hand-checked precision sample, results |
-| RQ2 modified copies | Euba | Starter script only | Grouping, parent choice, diff detector, precision sample, results |
-| RQ3 bundled scripts | Chloe | Starter script only | Extension counts, static classifier, agreement check, Mann-Whitney U test, results |
+| RQ1 repo staleness | Ian | `analysis/rq1_staleness/run.py` on branch `rq1` (not merged to `main`): gap between skill last commit and repo `pushed_at`, stale shares at 3/6/12 months by location class, age-conditioned rates, histogram; repo section of `FINDINGS.md` | Copied vs. rest test; RQ1 repo prose in the report; merge to `main` |
+| RQ1 tool staleness | Ethan | `analysis/rq1_staleness/tool_staleness.py`, merged into `rq1` (not yet into `main`): versioned tool extraction for 43 endoflife.date tools, cached EOL data (`eol_cache.json`), EOL stale rate (born vs. went stale) with the newest-version rule, technical lag, majors behind, copied vs. rest tests (Fisher's exact, Mann-Whitney U), hand-labelled precision (97%, n = 200) and instruction samples (n = 100), all-skills robustness check (chi-square), `FINDINGS.md`, figure and table skeleton in `paper/` | RQ1 tool prose in the report; merge to `main` |
+| RQ1 outdated copies and retired AI models | Ian | `copy_lag.py` and `model_staleness.py` in `analysis/rq1_staleness/`, with committed source data and sections in `FINDINGS.md` (on branch `rq1`) | Check the 60 labels in `model_labels.csv`; report prose; merge to `main` |
+| RQ2 modified copies | Euba | Starter script only (check for unpushed work) | Grouping, parent choice, diff detector, precision sample, results |
+| RQ3 bundled scripts | Chloe | Starter script only (check for unpushed work) | Extension counts, static classifier, agreement check, Mann-Whitney U test, results |
 
 ## Presentation (7 min hard limit)
 
@@ -59,8 +70,9 @@ report before it is due.
 | 3-5 | The Results | One slide per RQ: key number or chart, and how we know it makes sense | 3:30 | RQ owners |
 | 6 | The Conclusions | What it means, main threats to validity, what we learned | 1:00 | TBD |
 
-- [ ] Slot booked with TA
-- [ ] Slides drafted
+- [x] Slot booked with TA: Tue Dec 15, 2:30 PM
+- [ ] Slides drafted, in the [Google Slides deck](https://docs.google.com/presentation/d/1qwQKbSGw52A_absC_kLGqT548GP2phgpC5HRyDN17yU/edit): RQ1 design, results and backup slides done; Problem, RQ2, RQ3 and Conclusions slides still to do
+- [ ] Speakers assigned in the table above
 - [ ] Rehearsed under 7 minutes
 - [ ] Slides exported to PDF for Canvas
 
@@ -70,17 +82,27 @@ Format: main text 11 pt, 1-inch margins, letter paper, at most 10 pages not coun
 Figures, tables, captions, footnotes and references may be smaller. Staff may skip appendices other than the
 contributions statement, so everything needed goes in the 10 pages.
 
-| Section | What it must contain | Owner | Status |
-| --- | --- | --- | --- |
-| Introduction | Problem, why it matters, RQs stated explicitly, summary of the answers (readable on its own) | TBD | Not started |
-| Background and related work | Published research papers, and how our work relates to each | TBD | Not started |
-| Methodology: dataset | GitSkills, how we selected, filtered and processed it, data points per analysis, how RQs relate to the challenge | TBD | Not started |
-| Methodology and Results: RQ1 | Repeatable design; what we found, with tables, figures and tests | Ian, Ethan | Not started |
-| Methodology and Results: RQ2 | Same | Euba | Not started |
-| Methodology and Results: RQ3 | Same | Chloe | Not started |
-| Discussion and threats to validity | What results mean; data bias, measurement error, confounders, sample size; mitigations | TBD | Not started |
-| Conclusion | Contributions, findings, future work | TBD | Not started |
-| Appendix: contributions statement | Per member, specific bullets (e.g. "wrote the RQ1 scripts and produced Table 2"); all members agree, or contact the professor before the deadline | Everyone | Not started |
+The paper is split into one file per section under `paper/sections/` so we can write in parallel without merge
+conflicts. Edit only the files you own; `paper/main.tex` is locked (ask Ethan). In `related.tex` and
+`discussion.tex`, each RQ owner writes only between their RQ's marker comments. Put citations in your own
+`paper/refs_*.bib`. Prefix labels with the RQ (`tab:rq2-...`). Claim a TBD row in the team chat.
+
+| Section | File(s) in `paper/sections/` | Pages | What it must contain | Owner | Status |
+| --- | --- | --- | --- | --- | --- |
+| Abstract + Introduction | `abstract.tex`, `intro.tex` | 1.0 | Problem, why it matters, RQs stated explicitly, summary of the answers (readable on its own) | TBD | Not started |
+| Background and related work | `related.tex` (+ one paragraph per RQ owner) | 1.0 | Published research papers, and how our work relates to each | TBD + RQ owners | Not started |
+| Methodology: dataset | `data.tex` | 0.75 | GitSkills, how we selected, filtered and processed it, data points per analysis, how RQs relate to the challenge | TBD | Not started |
+| RQ1 repo staleness | `rq1_repo_method.tex`, `rq1_repo_results.tex` | about 1.1 | Repeatable design; what we found, with tables, figures and tests | Ian | Drafted in `analysis/rq1_staleness/FINDINGS.md` |
+| RQ1 tool staleness | `rq1_tool_method.tex`, `rq1_tool_results.tex` | about 1.1 | Same | Ethan | Notes, table and figure in place; prose to write |
+| RQ2 modified copies | `rq2_method.tex`, `rq2_results.tex` | 1.75 | Same | Euba | Not started |
+| RQ3 bundled scripts | `rq3_method.tex`, `rq3_results.tex` | 1.75 | Same | Chloe | Not started |
+| Discussion and threats to validity | `discussion.tex` (+ one threats paragraph per RQ owner) | 1.0 | What results mean; data bias, measurement error, confounders, sample size; mitigations | TBD + RQ owners | Not started |
+| Conclusion | `conclusion.tex` | 0.25 | Contributions, findings, future work | TBD | Not started |
+| Appendix: contributions statement | `contributions.tex` (each edits own bullet) | - | Per member, specific bullets (e.g. "wrote the RQ1 scripts and produced Table 2"); all members agree, or contact the professor before the deadline | Everyone | Not started |
+
+Order: RQ sections, related work, dataset and the intro framing can all start now. Each RQ results file ends with
+an "RQn answer:" sentence; the intro answer summary, abstract, discussion and conclusion are written from those
+once they land.
 
 - [ ] At least 2 published papers per RQ in related work (owners pick)
 - [ ] Every RQ states the number of data points it is based on
