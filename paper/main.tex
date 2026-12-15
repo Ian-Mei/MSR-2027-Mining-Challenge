@@ -3,6 +3,16 @@
 % at most 10 pages NOT counting references and appendices. Do not change the font size or margins.
 % Figures, tables, captions, footnotes and references may be smaller.
 % Build: latexmk -pdf main.tex
+%
+% HOW WE SPLIT THE WRITING
+% This file is LOCKED: only Ethan changes it (ask in the team chat). Write in your own file under sections/.
+% Each section file starts with its owner, page budget and what the rubric needs. Edit only files you own.
+% In shared files with per-RQ paragraphs (related.tex, discussion.tex), write only between your RQ's markers.
+% Labels: prefix with the RQ (tab:rq2-..., fig:rq3-..., sec:rq1-tool). Figures: paper/figures/rqN_*.png.
+% Citations: add entries to your own bib file (refs_rq1/rq2/rq3/shared.bib); grep all refs*.bib first so a key
+% never appears twice. Every number must come from a script in analysis/ and be in the README reproduction table.
+% Page budget (10 pages): abstract+intro 1.0, related 1.0, data 0.75, RQ1 2.25, RQ2 1.75, RQ3 1.75,
+% discussion 1.0, conclusion 0.25.
 \documentclass[11pt,letterpaper]{article}
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -13,6 +23,9 @@
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 
+% Marks unfinished text in the PDF. The final PDF must contain no TODO.
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+
 \title{TODO: Title}
 \author{Ian Mei \and Ethan Ryan \and Euba TODO \and Chloe TODO\\[2pt]
   \small CS 520, University of Massachusetts Amherst, Fall 2026}
@@ -22,131 +35,48 @@
 \maketitle
 
 \begin{abstract}
-TODO: problem, data, one sentence of findings per RQ.
+\input{sections/abstract}
 \end{abstract}
 
 \section{Introduction}
-% Problem, why it matters, the RQs stated explicitly, and a summary of the ANSWERS.
-% A reader should understand the main findings from the introduction alone.
-% Relate the RQs to the challenge description (direction 5: maintenance and trust).
-\begin{itemize}
-  \item \textbf{RQ1:} How often do skills become outdated relative to the projects and tools they describe?
-  \item \textbf{RQ2:} Do modified copies of widely reused skills introduce command execution or network access
-    absent from the original?
-  \item \textbf{RQ3:} How often do skills bundle executable files, and how widely are these skills copied?
-\end{itemize}
+\label{sec:intro}
+\input{sections/intro}
 
 \section{Background and Related Work}
-% Cite PUBLISHED research papers (not just websites) and say how our work relates to each.
-% Add entries to refs.bib.
-We use the GitSkills dataset~\cite{gitskills}.
+\label{sec:related}
+\input{sections/related}
 
 \section{Methodology}
-% Enough detail that another team could repeat the study.
-
-\subsection{Dataset}
-% Required: dataset name, selection, filtering, processing, and data points per analysis.
-We use GitSkills~\cite{gitskills} (July 2026 collection), via its Hugging Face Parquet mirror at revision
-\texttt{ebab174}. TODO: tables used, filters (e.g., \texttt{history\_fetched = 1}), how many skills and repos
-each analysis keeps and skips.
-
-\subsection{RQ1: Staleness}
-% Repo staleness: gap between a skill's last commit and its repo's pushed_at; stale at T = 3, 6, 12 months;
-% age-conditioned rate. Tool staleness: versioned tool mentions for endoflife.date tools; stale = past EOL at the
-% snapshot, split into born stale vs. went stale (relative to last_commit_at); secondary = technical lag in days
-% (cite Gonzalez-Barahona 2017, Cox 2015); precision sample; Fisher's exact and Mann-Whitney U for top-copied vs.
-% random. Number of data points.
-% Population: 458,137 skills (history_fetched = 1, dedup_primary); 17,615 mention a versioned tool (43 tools);
-%   12,688 judgeable (tool has EOL data). Exact mentions = 25,150.
-% Mention vs. instruction: report three numbers for exact mentions (judgeable skills = 12,688):
-%   any stale mention (upper bound) = 4,143 (32.7%); newest-version rule = 3,459 (27.3%);
-%   instructs an EOL version = ~2,667 (21.0%, 95% CI 17.8%-24.2%) from tool_instruction_estimate.csv
-%   (stratified sample, n = 100 skills: 43/60 still stale under the rule instruct, 11/40 stale only through
-%   superseded mentions instruct).
-% Born vs. went (any mention): born 3,647 (88%), went 491 (12%), unknown 5. Newest version: born 2,957, went 497.
-% Per tool: Node 1,282/2,166 (59%, mostly Node 20 and 18); Python 200/2,306 (8.7%); Next.js 479/2,165 (22%).
-% Lag (exact mentions): median 672 days; 59% >= 1 year, 17% >= 3 years; past-EOL mentions median 1,113 days.
-%   Figure: tool_lag_hist.png.
-% Copied 10+ (808 judgeable) vs. rest (11,880): any mention 41.0% vs. 32.1%, Fisher OR 1.47, p < 0.001;
-%   newest version 32.5% vs. 26.9%, OR 1.31, p < 0.001; median max lag 742 vs. 728 days, Mann-Whitney U
-%   p < 0.001 (significant but small). Report both measures.
-% Precision (200 hand-labelled mentions): 97% overall; exact 95.2% (n = 125); minimum 100% (n = 75).
-% Robustness (all 1,877,981 distinct skills, exact, any mention): with history 32.7% vs. without 38.6%,
-%   chi-square p < 0.001; all skills 37.0%, so the main number if anything understates staleness.
-% Threats: the newest-version rule wrongly un-flags multi-version support (e.g. "stay compatible with Python 3.9");
-%   instruction labels come from one labeller.
-
-\subsection{RQ2: Modified Copies}
-% Grouping, parent selection, diff detector, hand-labelled precision sample. Number of data points.
-
-\subsection{RQ3: Bundled Scripts}
-% Extension counts, static classifier, agreement check, statistical test. Number of data points.
+\label{sec:method}
+\input{sections/data}
+\input{sections/rq1_repo_method}
+\input{sections/rq1_tool_method}
+\input{sections/rq2_method}
+\input{sections/rq3_method}
 
 \section{Results}
+\label{sec:results}
 % Answer every RQ. State what we FOUND. Tables and figures with labels; statistical tests where relevant.
 % Every table and figure must be listed in the README's reproduction table.
-
-\subsection{RQ1: Staleness}
-
-% RQ1 tool staleness: numbers from results/rq1_staleness/tool_staleness_summary.csv and
-% tool_instruction_estimate.csv; prose still to write. Figure is paper/figures/rq1_tool_lag_hist.png
-% (copy of results/rq1_staleness/tool_lag_hist.png).
-\begin{table}[t]
-  \centering
-  \small
-  \caption{RQ1 tool staleness: skills (with history, deduplicated) whose exact versioned tool mention is past
-    end of life at the snapshot, out of 12,688 judgeable skills. TODO: final caption.}
-  \label{tab:rq1-tool}
-  \begin{tabular}{lrrrr}
-    \toprule
-    Measure & Stale skills & Share & Born stale & Went stale \\
-    \midrule
-    Any mention (upper bound) & 4,143 & 32.7\% & 3,647 & 491 \\
-    Newest-version rule & 3,459 & 27.3\% & 2,957 & 497 \\
-    Instructs an EOL version (est.) & $\approx$2,667 & 21.0\% (17.8--24.2) & -- & -- \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{rq1_tool_lag_hist}
-  \caption{RQ1 technical lag in years for exact versioned tool mentions, stacked by past EOL, supported and
-    no EOL data. TODO: final caption.}
-  \label{fig:rq1-tool-lag}
-\end{figure}
-
-\subsection{RQ2: Modified Copies}
-
-\subsection{RQ3: Bundled Scripts}
+\input{sections/rq1_repo_results}
+\input{sections/rq1_tool_results}
+\input{sections/rq2_results}
+\input{sections/rq3_results}
 
 \section{Discussion and Threats to Validity}
-% What the results mean. Threats (data bias, measurement error, confounders, sample size) and mitigations.
+\label{sec:discussion}
+\input{sections/discussion}
 
 \section{Conclusion}
-% Contributions, findings, future work.
+\label{sec:conclusion}
+\input{sections/conclusion}
 
 \bibliographystyle{plain}
-\bibliography{refs}
+\bibliography{refs,refs_shared,refs_rq1,refs_rq2,refs_rq3}
 
 \appendix
 \section{Contributions Statement}
-% Read by graders; does not count toward the page limit. All members must agree.
-% Be specific: "wrote the scripts for X and produced Table 2", not "worked on the experiments".
-\begin{itemize}
-  \item \textbf{Ian Mei:} set up the repository, data download pipeline and DuckDB loader; implemented the RQ1
-    repo-staleness analysis; TODO.
-  \item \textbf{Ethan Ryan:} designed and implemented the RQ1 tool-staleness analysis
-    (\texttt{tool\_staleness.py}): version-extraction rules for 43 tools, the cached endoflife.date data
-    (\texttt{eol\_cache.json}), the end-of-life stale share with the born/went-stale split and newest-version
-    rule, technical lag, the copied-vs.-rest tests, and the all-skills robustness check; hand-labelled the
-    200-mention precision sample and the 100-skill instruction sample; wrote the RQ1 tool-staleness findings
-    and produced Table TODO and Figure TODO (lag histogram); organized the project docs and submission
-    checklist (\texttt{docs/final\_submission.md}).
-    % TODO: fill in table/figure numbers; add "wrote the RQ1 tool-staleness methodology and results sections"
-    % once written, plus any slide or presentation work.
-  \item \textbf{Euba TODO:} TODO.
-  \item \textbf{Chloe TODO:} TODO.
-\end{itemize}
+\label{sec:contributions}
+\input{sections/contributions}
 
 \end{document}

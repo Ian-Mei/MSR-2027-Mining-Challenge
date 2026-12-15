@@ -82,17 +82,27 @@ Format: main text 11 pt, 1-inch margins, letter paper, at most 10 pages not coun
 Figures, tables, captions, footnotes and references may be smaller. Staff may skip appendices other than the
 contributions statement, so everything needed goes in the 10 pages.
 
-| Section | What it must contain | Owner | Status |
-| --- | --- | --- | --- |
-| Introduction | Problem, why it matters, RQs stated explicitly, summary of the answers (readable on its own) | TBD | Not started |
-| Background and related work | Published research papers, and how our work relates to each | TBD | Not started |
-| Methodology: dataset | GitSkills, how we selected, filtered and processed it, data points per analysis, how RQs relate to the challenge | TBD | Not started |
-| Methodology and Results: RQ1 | Repeatable design; what we found, with tables, figures and tests | Ian, Ethan | Both halves drafted in `analysis/rq1_staleness/FINDINGS.md`; tool half has a paper skeleton in `main.tex` |
-| Methodology and Results: RQ2 | Same | Euba | Not started |
-| Methodology and Results: RQ3 | Same | Chloe | Not started |
-| Discussion and threats to validity | What results mean; data bias, measurement error, confounders, sample size; mitigations | TBD | Not started |
-| Conclusion | Contributions, findings, future work | TBD | Not started |
-| Appendix: contributions statement | Per member, specific bullets (e.g. "wrote the RQ1 scripts and produced Table 2"); all members agree, or contact the professor before the deadline | Everyone | Not started |
+The paper is split into one file per section under `paper/sections/` so we can write in parallel without merge
+conflicts. Edit only the files you own; `paper/main.tex` is locked (ask Ethan). In `related.tex` and
+`discussion.tex`, each RQ owner writes only between their RQ's marker comments. Put citations in your own
+`paper/refs_*.bib`. Prefix labels with the RQ (`tab:rq2-...`). Claim a TBD row in the team chat.
+
+| Section | File(s) in `paper/sections/` | Pages | What it must contain | Owner | Status |
+| --- | --- | --- | --- | --- | --- |
+| Abstract + Introduction | `abstract.tex`, `intro.tex` | 1.0 | Problem, why it matters, RQs stated explicitly, summary of the answers (readable on its own) | TBD | Not started |
+| Background and related work | `related.tex` (+ one paragraph per RQ owner) | 1.0 | Published research papers, and how our work relates to each | TBD + RQ owners | Not started |
+| Methodology: dataset | `data.tex` | 0.75 | GitSkills, how we selected, filtered and processed it, data points per analysis, how RQs relate to the challenge | TBD | Not started |
+| RQ1 repo staleness | `rq1_repo_method.tex`, `rq1_repo_results.tex` | about 1.1 | Repeatable design; what we found, with tables, figures and tests | Ian | Drafted in `analysis/rq1_staleness/FINDINGS.md` |
+| RQ1 tool staleness | `rq1_tool_method.tex`, `rq1_tool_results.tex` | about 1.1 | Same | Ethan | Notes, table and figure in place; prose to write |
+| RQ2 modified copies | `rq2_method.tex`, `rq2_results.tex` | 1.75 | Same | Euba | Not started |
+| RQ3 bundled scripts | `rq3_method.tex`, `rq3_results.tex` | 1.75 | Same | Chloe | Not started |
+| Discussion and threats to validity | `discussion.tex` (+ one threats paragraph per RQ owner) | 1.0 | What results mean; data bias, measurement error, confounders, sample size; mitigations | TBD + RQ owners | Not started |
+| Conclusion | `conclusion.tex` | 0.25 | Contributions, findings, future work | TBD | Not started |
+| Appendix: contributions statement | `contributions.tex` (each edits own bullet) | - | Per member, specific bullets (e.g. "wrote the RQ1 scripts and produced Table 2"); all members agree, or contact the professor before the deadline | Everyone | Not started |
+
+Order: RQ sections, related work, dataset and the intro framing can all start now. Each RQ results file ends with
+an "RQn answer:" sentence; the intro answer summary, abstract, discussion and conclusion are written from those
+once they land.
 
 - [ ] At least 2 published papers per RQ in related work (owners pick)
 - [ ] Every RQ states the number of data points it is based on
