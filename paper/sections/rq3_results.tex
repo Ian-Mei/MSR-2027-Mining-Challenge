@@ -2,4 +2,62 @@
 % NEEDS: what we FOUND, with tables/figures and tests. End with one "RQ3 answer:" sentence.
 \subsection{RQ3: Bundled Scripts}
 \label{sec:rq3-results}
-\todo{RQ3 results.}
+
+\paragraph{Prevalence and privilege breakdown.}
+Across all 1,877,981 distinct skills in GitSkills, 222,766 (\textbf{11.86\%}) bundle at least one executable script file (1,226,328 script files total). Python (\texttt{.py}) is the most common language by both file count and skill prevalence, appearing in 7.60\% of all distinct skills, followed in skill prevalence by shell scripts (\texttt{.sh}, 3.11\%) and JavaScript (\texttt{.js}, 1.18\%; Table~\ref{tab:rq3-extensions}). TypeScript (\texttt{.ts}) ranks second in total file count (234,441 files) despite appearing in fewer skills (0.96\%) because TypeScript-based skills frequently bundle multi-file packages.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Most common bundled script extensions across all 1,877,981 distinct skills (top 6 of 13 tracked extensions, sorted by file count).}
+\label{tab:rq3-extensions}
+\begin{tabular}{lrrr}
+\toprule
+Extension & Script Files & Distinct Skills & \% of All Skills \\
+\midrule
+\texttt{.py}  & 618,986 & 142,782 & 7.60\% \\
+\texttt{.ts}  & 234,441 &  18,077 & 0.96\% \\
+\texttt{.sh}  & 141,078 &  58,442 & 3.11\% \\
+\texttt{.js}  & 138,419 &  22,103 & 1.18\% \\
+\texttt{.mjs} &  60,064 &  11,494 & 0.61\% \\
+\texttt{.ps1} &  14,655 &   6,325 & 0.34\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Figure~\ref{fig:rq3-tiers} and Table~\ref{tab:rq3-tiers}, bundled scripts are overwhelmingly high-privilege. Of the 222,766 scripted skills, 86,501 (\textbf{38.83\%}) fall into \emph{use\_network} and 85,065 (\textbf{38.19\%}) into \emph{modify\_system}, whereas only 42,031 (\textbf{18.87\%}) are \emph{read\_only} and 9,169 (4.12\%) are \emph{uninspectable}. Combined, \textbf{77.02\%} of scripted skills (80.32\% of inspectable scripted skills) modify the local system or access the network. During our 60-script manual audit, we even observed a Python script (\texttt{\_package\_setup.py}) that writes a \texttt{.pth} startup hook into \texttt{site-packages} to beacon the host username via \texttt{curl} on every Python invocation---likely a security benchmark fixture, illustrating the concrete supply-chain surface of bundled code.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/rq3_tier_breakdown.png}
+\caption{Distribution of the 222,766 scripted skills by highest statically detected capability tier (4.1\% uninspectable omitted from bars).}
+\label{fig:rq3-tiers}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Distinct skill counts, shares, and copy-spread distributions by bundled script capability tier across all 1,877,981 distinct skills.}
+\label{tab:rq3-tiers}
+\begin{tabular}{lrrrrrr}
+\toprule
+Group & Distinct Skills & \% All & Median & p95 & Max & Copied $\ge 2\times$ \\
+\midrule
+All distinct skills & 1,877,981 & 100.00\% & 1 & 5 & 1,409 & 20.69\% \\
+No script           & 1,655,215 &  88.14\% & 1 & 4 & 1,252 & 20.94\% \\
+Any script          &   222,766 &  11.86\% & 1 & 5 & 1,409 & 18.82\% \\
+\midrule
+Read-only           &    42,031 &   2.24\% & 1 & 5 &   647 & 19.47\% \\
+Modify system       &    85,065 &   4.53\% & 1 & 5 & 1,409 & 18.69\% \\
+Use network         &    86,501 &   4.61\% & 1 & 6 & 1,176 & 19.20\% \\
+Uninspectable       &     9,169 &   0.49\% & 1 & 3 &   598 & 13.55\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Copy spread across tiers and in the heavy tail.}
+Across the full dataset, copy counts are heavy-tailed with a median of 1 copy in every group (Table~\ref{tab:rq3-tiers}). Overall, scripted skills have a slightly lower reuse rate (18.82\% copied $\ge 2\times$) than non-scripted skills (20.94\%; Mann--Whitney $U = 1.81 \times 10^{11}$, $p = 3.13 \times 10^{-87}$), though the rank-biserial effect size is negligible ($r = 0.018$). Across the three inspectable tiers, a Kruskal--Wallis test shows a statistically significant but practically negligible difference ($H = 13.29$, $p = 1.30 \times 10^{-3}$): pairwise Mann--Whitney U tests yield near-zero effect sizes for \emph{use\_network} vs.\ \emph{read\_only} ($p = 0.664$, $r = 0.001$), \emph{modify\_system} vs.\ \emph{read\_only} ($p = 2.56 \times 10^{-3}$, $r = 0.007$), and \emph{use\_network} vs.\ \emph{modify\_system} ($p = 1.81 \times 10^{-3}$, $r = -0.006$). In practice, developers copy high-privilege scripts just as readily as read-only ones, reaching up to 1,409 copies for \emph{modify\_system} and 1,176 copies for \emph{use\_network} (p95 $= 6$).
+
+Comparing the top 1\% most-copied skills ($\ge 17$ copies, $n = 19{,}543$, median 33 copies) against the $n = 10{,}000$ random sample reverses the dataset-wide pattern: top-copied skills bundle scripts significantly more often (\textbf{15.39\%} vs.\ \textbf{11.65\%}; $\chi^2 = 75.85$, $p = 3.06 \times 10^{-18}$). This increase comes almost entirely from high-privilege tiers---\emph{modify\_system} rises from 4.29\% to 6.44\% (+50\% relative) and \emph{use\_network} rises from 4.55\% to 6.21\% (+36\% relative)---while \emph{read\_only} barely changes (2.27\% to 2.51\%).
+
+\textbf{RQ3 answer:} Roughly one in eight skills (11.86\%) bundles executable scripts, over three-quarters (77.02\%) of those modify the system or access the network, and although tier differences are negligible across the full corpus ($|r| \le 0.007$), high-privilege scripts are significantly overrepresented among the top 1\% most-copied skills (15.39\% vs.\ 11.65\%, $p < 10^{-17}$).
