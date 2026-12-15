@@ -42,6 +42,11 @@ Static text analysis only. Nothing from the dataset is ever run, decoded or fetc
 - Direction of modification: tried with commit and repo creation dates (done; not established)
 - Every number in `FINDINGS.md` and the report comes from the scripts below
 
+## Done when
+
+TODO: define the criteria for calling RQ2 done. This answers the TA's mid-point question, "How will you know
+when you are done?".
+
 ## Tasks
 
 - [x] Copy counts over all rows (duplicates keep `file_sha` but have no text); text and dates from primary rows

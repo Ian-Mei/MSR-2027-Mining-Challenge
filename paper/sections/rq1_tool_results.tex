@@ -1,0 +1,46 @@
+% OWNER: Ethan. BUDGET: about 0.6 page.
+% NEEDS: what we FOUND, with tables/figures and tests. End with one "RQ1 answer (tool):" sentence.
+% Numbers from results/rq1_staleness/tool_staleness_summary.csv and tool_instruction_estimate.csv.
+% Figure is paper/figures/rq1_tool_lag_hist.png (copy of results/rq1_staleness/tool_lag_hist.png).
+% Mention vs. instruction: report three numbers for exact mentions (judgeable skills = 16,137):
+%   any stale mention (upper bound) = 4,143 (25.7%); newest-version rule = 3,459 (21.4%);
+%   instructs an EOL version = ~2,667 (16.5%, 95% CI 14.0%-19.0%) from tool_instruction_estimate.csv
+%   (stratified sample, n = 100 skills: 43/60 still stale under the rule instruct, 11/40 stale only through
+%   superseded mentions instruct).
+% Born vs. went (any mention): born 3,647 (88%), went 491 (12%), unknown 5. Newest version: born 2,957, went 497.
+% Per tool: Node 1,282/2,166 (59%, mostly Node 20 and 18); Python 200/2,306 (8.7%); Next.js 479/2,165 (22%).
+%   Node explains 323 of the 491 went-stale skills. Ubuntu 224/819 (27%) is mostly one repo (10.5% without it).
+% Lag (exact mentions): median 672 days; 59% >= 1 year, 17% >= 3 years; past-EOL mentions median 1,113 days.
+% Copied 10+ (968 judgeable) vs. rest (15,169): any mention 34.2% vs. 25.1%, Fisher OR 1.55, p < 0.001;
+%   newest version 27.2% vs. 21.1%, OR 1.40, p < 0.001; max lag per skill (1,055 vs. 16,560 skills with a mention):
+%   medians 742 vs. 728 days, means 878 vs. 726, Hodges-Lehmann shift ~97 days, Mann-Whitney U p < 0.001.
+% Robustness (all 1,877,981 distinct skills, exact, any mention): with history 25.7% vs. without 31.5%,
+%   chi-square p < 0.001; all skills 29.9%, so the main number if anything understates staleness.
+\subsubsection{Tool staleness}
+\label{sec:rq1-tool-results}
+\todo{RQ1 tool staleness results prose.}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{RQ1 tool staleness: skills (with history, deduplicated) whose exact versioned tool mention is past
+    end of life at the snapshot, out of 16,137 judgeable skills. TODO: final caption.}
+  \label{tab:rq1-tool}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Measure & Stale skills & Share & Born stale & Went stale \\
+    \midrule
+    Any mention (upper bound) & 4,143 & 25.7\% & 3,647 & 491 \\
+    Newest-version rule & 3,459 & 21.4\% & 2,957 & 497 \\
+    Instructs an EOL version (est.) & $\approx$2,667 & 16.5\% (14.0--19.0) & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{rq1_tool_lag_hist}
+  \caption{RQ1 technical lag in years for exact versioned tool mentions, stacked by past EOL, supported and
+    no EOL data. TODO: final caption.}
+  \label{fig:rq1-tool-lag}
+\end{figure}

@@ -1,0 +1,390 @@
+upstream,skill,blob,first_seen,gone_at,skill_at_snapshot
+anthropics/skills,algorithmic-art,634f6fa42e4e697fa6afd293acd7fb8246574876,2025-10-15 21:07:32+00:00,,True
+anthropics/skills,artifacts-builder,347becd806cffd64bd4e887d89da8b50cf2a386e,2025-10-15 21:07:32+00:00,2025-11-17 21:34:29+00:00,False
+anthropics/skills,brand-guidelines,47c72c607bdb5dd81bdea5de2b5e4f3992a5fd59,2025-10-15 21:07:32+00:00,,True
+anthropics/skills,canvas-design,9f63fee82de84cd4230e1d0e322247b61eb4c94c,2025-10-15 21:07:32+00:00,,True
+anthropics/skills,claude-api,0fa842997c9e8c447151abced6abb0c4c6fb1b7f,2026-03-04 20:05:44+00:00,2026-03-22 16:16:01+00:00,True
+anthropics/skills,claude-api,df93e89a3b607f15215bb79c282d1b44ea2482e9,2026-03-22 16:16:01+00:00,2026-03-25 15:10:46+00:00,True
+anthropics/skills,claude-api,035491e76a4358bfa978dbc982ade734b664d323,2026-03-25 15:10:46+00:00,2026-04-08 17:01:02+00:00,True
+anthropics/skills,claude-api,43617fa732cfb3d877258ad7fd928b7b7968c7ba,2026-04-08 17:01:02+00:00,2026-04-09 17:20:06+00:00,True
+anthropics/skills,claude-api,7494a5ed41634828f8f27bc65662366bc9368e0a,2026-04-09 17:20:06+00:00,2026-04-13 20:37:42+00:00,True
+anthropics/skills,claude-api,1431d447c91fa10af51192634055664dd517431a,2026-04-13 20:37:42+00:00,2026-04-16 19:12:57+00:00,True
+anthropics/skills,claude-api,8531740b7b548946b03164b2d160badf0182e14c,2026-04-16 19:12:57+00:00,2026-04-23 17:07:18+00:00,True
+anthropics/skills,claude-api,ebff1c7961e1898f58cfc7d9147e7cae51850b2f,2026-04-23 17:07:18+00:00,2026-05-06 16:05:49+00:00,True
+anthropics/skills,claude-api,9412f082c05a715d9b4410ad6073f465a0ae9ff0,2026-05-06 16:05:49+00:00,2026-05-29 02:02:26+00:00,True
+anthropics/skills,claude-api,90d3cc8c7aa1a42e935f4ce03e6e6e21abbd2098,2026-05-29 02:02:26+00:00,2026-06-07 20:21:33+00:00,True
+anthropics/skills,claude-api,7db807147bf1ce516ba08b6b0e5fe6b54a91cd02,2026-06-07 20:21:33+00:00,2026-06-09 17:34:55+00:00,True
+anthropics/skills,claude-api,4053b35d3a05c23afed1d6cc630673f4976010be,2026-06-09 17:34:55+00:00,2026-06-09 20:35:16+00:00,True
+anthropics/skills,claude-api,c4c35ce46291221e2560373a58084704452ba74c,2026-06-09 20:35:16+00:00,2026-06-27 16:07:56+00:00,True
+anthropics/skills,claude-api,494e282c892b690298928a5a9657d3ed7b83bd14,2026-06-27 16:07:56+00:00,2026-07-01 18:11:23+00:00,True
+anthropics/skills,claude-api,9a9407309936d7fd36858296374c246dc2c27e46,2026-07-01 18:11:23+00:00,,True
+anthropics/skills,doc-coauthoring,a5a69839ef4a161131d80b6daef10037a9686f4a,2025-12-04 17:01:46+00:00,,True
+anthropics/skills,docx,664663895bcd11b88a632301d830b313cbabb845,2025-10-15 21:07:32+00:00,2026-02-04 02:09:36+00:00,True
+anthropics/skills,docx,ad2e17500d9b77ba871e646054342f8f5a8c88a4,2026-02-04 02:09:36+00:00,2026-02-25 04:28:38+00:00,True
+anthropics/skills,docx,2951e559989765293b6fbf83942378a3c2d0cba6,2026-02-25 04:28:38+00:00,2026-07-17 02:47:37+00:00,True
+anthropics/skills,docx,fb954a460a1ea2294e9595e87fecce8df043eeba,2026-07-17 02:47:37+00:00,,True
+anthropics/skills,frontend-design,43aec9ae8e8ed6b2e5a4706f811c4c88ffad5e81,2025-11-12 17:58:13+00:00,2025-12-04 17:01:46+00:00,True
+anthropics/skills,frontend-design,5be498e2585843c7137bf9a74e262f57415de5ce,2025-12-04 17:01:46+00:00,2026-06-09 19:33:41+00:00,True
+anthropics/skills,frontend-design,decdff43d05908b4c1fc2cfd2d80fc5743440934,2026-06-09 19:33:41+00:00,,True
+anthropics/skills,internal-comms,56ea935b74f371bfeb4c7d3c19d5139df866e73b,2025-10-15 21:07:32+00:00,,True
+anthropics/skills,mcp-builder,c9ef8a261f80e0c37dc73300ce90679e946c4407,2025-10-15 21:07:32+00:00,2025-11-17 21:34:29+00:00,True
+anthropics/skills,mcp-builder,8a1a77a47d141967b246adb4da4f91037578ff7d,2025-11-17 21:34:29+00:00,,True
+anthropics/skills,pdf,f6a22ddf88fdc7e7b7603f4c9064cc51bd930ad9,2025-10-15 21:07:32+00:00,2026-02-04 02:09:36+00:00,True
+anthropics/skills,pdf,d3e046a5ae107a6cb23cfb16c219837094ab35d3,2026-02-04 02:09:36+00:00,,True
+anthropics/skills,pptx,b93b875fe11cf805bdfbbe5f0e7878a7562896ac,2025-10-15 21:07:32+00:00,2026-02-04 02:09:36+00:00,True
+anthropics/skills,pptx,df5000e17ef60ecf400e65bfcd3c58ff88b604c3,2026-02-04 02:09:36+00:00,2026-07-17 02:47:37+00:00,True
+anthropics/skills,pptx,41cd2306977f269bb1d8169a9643b35053aa66bd,2026-07-17 02:47:37+00:00,,True
+anthropics/skills,skill-creator,40699358f2f8098e860838cd68b0382a31c72262,2025-10-15 21:07:32+00:00,2025-11-17 21:34:29+00:00,True
+anthropics/skills,skill-creator,b7f86598b002c99a6be96026443217b6af3c561d,2025-11-17 21:34:29+00:00,2026-02-06 21:19:32+00:00,True
+anthropics/skills,skill-creator,158979709538a4c0de9c370f567917260e0141b2,2026-02-06 21:19:32+00:00,2026-02-25 04:28:38+00:00,True
+anthropics/skills,skill-creator,942bfe89600f6a041d3458619e61f1d7841ebb4f,2026-02-25 04:28:38+00:00,2026-03-06 20:06:23+00:00,True
+anthropics/skills,skill-creator,65b3a402dbd09b8e83f9d637c6b553875189085c,2026-03-06 20:06:23+00:00,,True
+anthropics/skills,slack-gif-creator,5b1dcc44b4404a83c4286298f7ba08dc5557557f,2025-10-15 21:07:32+00:00,2025-11-17 21:34:29+00:00,True
+anthropics/skills,slack-gif-creator,16660d8ceb77af47986bba1c9176c2ff3f287a91,2025-11-17 21:34:29+00:00,,True
+anthropics/skills,template,50a4f9b104357d96361e257adb70454604cd15c0,2025-12-01 18:05:36+00:00,,True
+anthropics/skills,template-skill,50a4f9b104357d96361e257adb70454604cd15c0,2025-10-15 21:07:32+00:00,2025-12-01 18:05:36+00:00,False
+anthropics/skills,theme-factory,90dfceaf2ecdc191a4dcfb0069768a9560638998,2025-10-15 21:07:32+00:00,,True
+anthropics/skills,web-artifacts-builder,8b39b19f259b4216ecb07574741dd8eaa9863a07,2025-11-17 21:34:29+00:00,,True
+anthropics/skills,webapp-testing,4726215301db64a0cc4d41fc3219c61f37a30f4a,2025-10-15 21:07:32+00:00,,True
+anthropics/skills,xlsx,22db189c8b17d48f94f11fa0c45343441239ff40,2025-10-15 21:07:32+00:00,2026-02-04 02:09:36+00:00,True
+anthropics/skills,xlsx,c5c881be9ebaa2bfcdd02f97de2ebd711ab78803,2026-02-04 02:09:36+00:00,2026-07-17 02:47:37+00:00,True
+anthropics/skills,xlsx,9da54804cc8c938586f89363c8da3b3a6e2a563d,2026-07-17 02:47:37+00:00,,True
+nextlevelbuilder/ui-ux-pro-max-skill,banner-design,18fdac634970c086eee9c9eb1dc933402b39d963,2026-03-10 05:41:16+00:00,2026-06-21 13:02:56+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,banner-design,002c2daede7d36a96a3fd566b2119682194f27d3,2026-06-21 13:02:56+00:00,2026-06-24 12:38:31+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,banner-design,a4b05f110d5241265a94a13c84e9564f7ccbe258,2026-06-24 12:38:31+00:00,2026-06-25 09:43:46+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,banner-design,ee935a5c43b15d5c8eb05eba046225ea6066b1f8,2026-06-25 09:43:46+00:00,,True
+nextlevelbuilder/ui-ux-pro-max-skill,brand,035a1960a4e8a87d1cdc10fd1d1d63d4855e5409,2026-03-10 05:11:48+00:00,2026-06-24 12:38:31+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,brand,809463fa308b6878fef88abbe1cdaf04380ee69a,2026-06-24 12:38:31+00:00,2026-06-25 09:43:46+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,brand,336e8ef934464ecf5f492edfc6814eee48c75d41,2026-06-25 09:43:46+00:00,,True
+nextlevelbuilder/ui-ux-pro-max-skill,design,1c4a37fb294a02d1fab922ea4fb7542c8e5e1432,2026-03-10 05:11:48+00:00,2026-06-21 13:02:56+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,design,e3ce436b7ac520d784b30ba34ca14729f07595ae,2026-06-21 13:02:56+00:00,2026-06-24 12:38:31+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,design,d89b457c6efeb3cba4bc2ce781eec8401ecde8b9,2026-06-24 12:38:31+00:00,2026-06-25 09:43:46+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,design,2437221d3055f1bf6d80385b38dfe0cd98fe10b6,2026-06-25 09:43:46+00:00,,True
+nextlevelbuilder/ui-ux-pro-max-skill,design-system,cfbcba0c8d36e5dd8a20ad00c6e9df53ec4a1341,2026-03-10 05:11:48+00:00,2026-06-24 12:38:31+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,design-system,14e3ffbeede0d8d6b57a60ad6b8e35ed572ddb0e,2026-06-24 12:38:31+00:00,2026-06-25 09:43:46+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,design-system,4397c7f8b77fa087dec724900e5bd903d1ea0611,2026-06-25 09:43:46+00:00,,True
+nextlevelbuilder/ui-ux-pro-max-skill,slides,ef4500a086836a4bbaac01781a5989c5af532b05,2026-03-10 05:41:16+00:00,2026-06-21 12:05:21+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,slides,619bb9095006b056b0e7e00980e8e371100cecc2,2026-06-21 12:05:21+00:00,2026-06-24 12:38:31+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,slides,6827c507d02a14c26021b057fdf0cb2cde241cc6,2026-06-24 12:38:31+00:00,2026-06-25 09:43:46+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,slides,38750ff1b089e3ac27c3d7d1bb4f41bb32a91f91,2026-06-25 09:43:46+00:00,,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-styling,f2a8f8dd25042425387d23f35b53e5c237178dcf,2026-03-10 05:11:48+00:00,2026-06-24 12:38:31+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-styling,8cdfdd7e2be03265ff736eb0f3028ffc4219820a,2026-06-24 12:38:31+00:00,2026-06-25 09:43:46+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-styling,5824efeebe76af135a485f7d2cd67b815121364f,2026-06-25 09:43:46+00:00,,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,96cfd401c38c4c94328561246bf0ef4768202ae5,2025-11-30 11:46:26+00:00,2025-12-03 03:31:18+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,a937fb20aad43bf1328b367e182b9b9889cf2028,2025-12-03 03:31:18+00:00,2026-01-11 02:59:11+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,24cf28f0079ddac7f2078af3f1beb144f6f1bd5d,2026-01-07 02:31:42+00:00,2026-01-11 02:59:11+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,68ad62cd8c1fd2f31d44bf7c5aa8865cba884f43,2026-01-07 08:03:45+00:00,2026-01-11 02:59:11+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,7e79686f57b6e37aecdf6f055d9b0947353495b5,2026-01-09 03:24:15+00:00,2026-01-11 02:59:11+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,3f33573630e80a11c2842127d8e4d3a032a29ed6,2026-01-11 02:59:11+00:00,2026-01-15 06:55:51+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,6d52997ae5fdb86863a84d84196746b2fd9b9af2,2026-01-11 02:59:11+00:00,2026-01-16 03:46:41+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,72b9cb0d65802cf65cab368588fac0aad57be786,2026-01-11 02:59:11+00:00,2026-01-16 00:49:20+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,a4cf36f436e0f5d4d31f6745c2841429fe8df39e,2026-01-11 02:59:11+00:00,2026-01-16 03:46:41+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,c8f91153b91085c62eb39ca2794926703d603485,2026-01-11 02:59:11+00:00,2026-01-16 03:46:41+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,f08657bc74964da398904f2f48f5b27aa29f705f,2026-01-14 10:22:25+00:00,2026-01-16 03:46:41+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,8afcda60b7c6b6846c5ee6f7329500997a637756,2026-01-15 06:55:51+00:00,2026-01-16 03:46:41+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,3b116043880b32f94de247694e8b05d1fef1fee0,2026-01-16 00:49:20+00:00,2026-01-16 03:46:41+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,b5fed98060d7ab252935f43217f2aa144bcb4a05,2026-01-16 00:49:49+00:00,2026-01-26 01:52:44+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,0c39a41fe2df3e1b31027804ded27c83ac016481,2026-01-16 03:46:41+00:00,2026-01-22 15:05:41+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,782f7ce3e400efbeb986667c7f6ff95d60fe678a,2026-01-16 04:46:06+00:00,2026-01-17 07:26:07+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,815459cab8943b01b132875af66df2b8c15381cd,2026-01-16 04:46:06+00:00,2026-01-17 07:26:07+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,3edddb497c83db74805460358868cca284a944f1,2026-01-17 07:26:07+00:00,2026-01-22 15:05:41+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,e58d6187f3d2fa94927fccbdb06ea0314ac89b2c,2026-01-18 15:04:31+00:00,2026-03-10 05:11:48+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,0f88d0be520d817e458b0f0e4c8202b326f23c18,2026-01-20 05:52:59+00:00,2026-01-22 15:05:41+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,ef53c439f84e5e5d836666fc1b886ad6e3a6858a,2026-01-22 13:02:36+00:00,2026-01-22 15:05:41+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,965fc23bf4552c07cbcb70f4a5fe9359befb4c93,2026-03-10 05:11:48+00:00,2026-03-10 05:19:20+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,8ea7ccc98be7edd635c4e2bb02513a2b5e146059,2026-03-10 05:19:20+00:00,2026-03-10 06:05:38+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,a64d6c233a6293c05ab70f67156cc7e30284232a,2026-03-10 06:05:38+00:00,2026-06-21 13:02:56+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,75d2e1b22ce1eb675483adcab7670fe7f190c720,2026-06-21 13:02:56+00:00,2026-06-26 07:17:56+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,08a354b59b9e73307b51cc6794058a7f037af0ca,2026-06-26 07:17:56+00:00,2026-07-02 16:26:22+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,6f9bc4cc0a13729d2c397480ed65b1f7c3a8d811,2026-07-02 16:26:22+00:00,2026-07-10 14:30:06+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,4398f2289f317bcb7471823cc84df3f44949cce4,2026-07-10 14:30:06+00:00,2026-07-14 18:32:50+00:00,True
+nextlevelbuilder/ui-ux-pro-max-skill,ui-ux-pro-max,5fffe0c83d03189af7c9eed0622de006fb1ae68e,2026-07-14 18:32:50+00:00,,True
+obra/superpowers,brainstorming,4a9f6ca5ef0b05b8a0246b35deeeef0d337882ae,2025-10-09 19:57:31+00:00,2025-10-11 04:17:33+00:00,True
+obra/superpowers,brainstorming,1b75c381af13dec056c9080cf7fefb01fe0c6806,2025-10-11 04:17:33+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,brainstorming,47e92c6a6807c5f20cf2f7b0049ed46e5b40addf,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,brainstorming,5c3ed7be7ad5cf10472ed5f270041ab41368cf45,2025-10-17 16:40:36+00:00,2025-10-17 17:13:14+00:00,True
+obra/superpowers,brainstorming,d7d94516a61418431b12ef7f2185e59be4f87511,2025-10-17 17:13:14+00:00,2025-10-17 17:18:50+00:00,True
+obra/superpowers,brainstorming,b800989b78569800961726385f27c567187be57f,2025-10-17 17:18:50+00:00,2025-10-17 17:48:50+00:00,True
+obra/superpowers,brainstorming,a8e46116b78cf0e4f82ffcdf06833b743383e1e3,2025-10-17 17:48:50+00:00,2025-10-18 17:19:14+00:00,True
+obra/superpowers,brainstorming,2c674ceec83ac7028094e43d85fc41af81ecfee2,2025-10-18 17:19:14+00:00,2025-10-18 17:38:54+00:00,True
+obra/superpowers,brainstorming,7a05a67104e00fba93097280ea98e686415dead7,2025-10-18 17:38:54+00:00,2025-10-28 17:59:47+00:00,True
+obra/superpowers,brainstorming,df1597c7afe3e364b030226862e1d5c0b948e118,2025-10-28 17:59:47+00:00,2025-10-28 18:07:55+00:00,True
+obra/superpowers,brainstorming,60bae4e71721c4312f9113af7128e84d5c996922,2025-10-28 18:07:55+00:00,2025-10-31 03:21:28+00:00,True
+obra/superpowers,brainstorming,b117ed92fd33d14dd0bbce9792401ace339f4823,2025-10-31 03:21:28+00:00,2025-12-18 00:44:51+00:00,True
+obra/superpowers,brainstorming,32afe223d9741ff5f661d6aa2d8ec06291d6f1e4,2025-12-18 00:44:51+00:00,2025-12-18 00:44:52+00:00,True
+obra/superpowers,brainstorming,2fd19ba1e67d66ee97b178e6691611b9975a82d3,2025-12-18 00:44:52+00:00,2026-02-12 19:01:55+00:00,True
+obra/superpowers,brainstorming,460f73a288bc74ea256682323b0367498935a645,2026-02-12 19:01:55+00:00,2026-03-09 22:35:02+00:00,True
+obra/superpowers,brainstorming,87233bd8e0885f59d98c324380661aba28526eea,2026-03-09 22:35:02+00:00,2026-03-10 01:16:22+00:00,True
+obra/superpowers,brainstorming,562749fd6cfd696dbbd99b677d0c8548333841d0,2026-03-10 01:16:22+00:00,2026-03-11 01:40:49+00:00,True
+obra/superpowers,brainstorming,b108aa34c8bf661806da7e468a9c4800d6136185,2026-03-11 01:40:49+00:00,2026-03-12 01:47:56+00:00,True
+obra/superpowers,brainstorming,724dc79e1d6f003f20e26941f105df8c6485a621,2026-03-12 01:47:56+00:00,2026-03-17 00:56:02+00:00,True
+obra/superpowers,brainstorming,edbc2b57902b0729f64a33b0a9b48bc06a5e492d,2026-03-17 00:56:02+00:00,2026-03-25 18:03:53+00:00,True
+obra/superpowers,brainstorming,06cd0a21ee771f6bb7aaba9341a77ca09a8c7d04,2026-03-25 18:03:53+00:00,2026-06-16 17:09:45+00:00,True
+obra/superpowers,brainstorming,b0d52b258929b75d408fa4292b3f078a1104f078,2026-06-16 17:09:45+00:00,,True
+obra/superpowers,collision-zone-thinking,dd8fff01a3475a3a09836b949a82aa23de99f9ca,2025-10-11 04:17:33+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,condition-based-waiting,423d3d040e3c3d8d0b25b3421103dedef4598a67,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,condition-based-waiting,ef6e051f4e909f8ec9b911555e73bf17cc4e492e,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,False
+obra/superpowers,condition-based-waiting,1684a5741cdabf5909c6647a4499f12089bc1fab,2025-10-17 16:40:36+00:00,2025-12-18 00:44:51+00:00,False
+obra/superpowers,creating-skills,29982b60d4f3b413d8c504aa7d26bee5d9bb823a,2025-10-09 19:57:31+00:00,2025-10-10 05:10:59+00:00,False
+obra/superpowers,creating-skills,b03eb94ebbb351f2921ed564cb47c059857bf0dd,2025-10-10 05:10:59+00:00,2025-10-11 04:16:29+00:00,False
+obra/superpowers,defense-in-depth,9bd33be171f2a583d4f73fcb764dbb53ab33f59c,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,defense-in-depth,0ec613c180781c375bb377e11c03d532eb4c7ca6,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,False
+obra/superpowers,defense-in-depth,08d69930babb80339251d775641fe1f3353bcf27,2025-10-17 16:40:36+00:00,2025-12-18 00:44:51+00:00,False
+obra/superpowers,dispatching-parallel-agents,1f3bde9ae3d0300eba3f77e66f99343d4bce98de,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,dispatching-parallel-agents,0f662dbb8d20eb1a8daf0fbcc84ce4e0f2e638fd,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,dispatching-parallel-agents,493dea2db50a9efab7ab48dab6389208c0b991c8,2025-10-17 16:40:36+00:00,2025-12-18 00:44:52+00:00,True
+obra/superpowers,dispatching-parallel-agents,33b14859f2bcd944e800d9f4dc4d71940100effa,2025-12-18 00:44:52+00:00,2026-03-12 01:47:56+00:00,True
+obra/superpowers,dispatching-parallel-agents,a6a3f5a0798318edb6ccef716cfecce92a50d914,2026-03-12 01:47:56+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,dispatching-parallel-agents,75e7e22cef2e7adc0963e74457cf2664514dee33,2026-06-16 17:09:43+00:00,,True
+obra/superpowers,executing-plans,0aae0ea6ee045c0380c7d0cb4cea89b6df8b170a,2025-10-09 19:57:31+00:00,2025-10-11 04:17:33+00:00,True
+obra/superpowers,executing-plans,a2f96e0059d4a5321f768c2360805416aca5c435,2025-10-11 04:17:33+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,executing-plans,72b8add6302fa3cba3513cb236b853adac99441d,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,executing-plans,f1fc5451313adcba81653b34d25decbbf61bbec4,2025-10-17 16:40:36+00:00,2025-10-17 17:18:50+00:00,True
+obra/superpowers,executing-plans,b8dd374a8eb10629fd8f6315f0034f4d055a6c57,2025-10-17 17:18:50+00:00,2025-10-18 17:38:54+00:00,True
+obra/superpowers,executing-plans,47e545a6704a3b6aed192daf904fac2344962a5a,2025-10-18 17:38:54+00:00,2025-12-18 00:44:52+00:00,True
+obra/superpowers,executing-plans,ca77290c84566a826e21007767ae887dc4453b22,2025-12-18 00:44:52+00:00,2026-01-30 17:51:30+00:00,True
+obra/superpowers,executing-plans,c1b2533f489ab7f8fd01225a0edfd709271c0a39,2026-01-30 17:51:30+00:00,2026-03-09 22:35:02+00:00,True
+obra/superpowers,executing-plans,e67f94c57322affec23f8a02268834b2d0e9ae70,2026-03-09 22:35:02+00:00,2026-05-04 22:05:01+00:00,True
+obra/superpowers,executing-plans,a591862734d39d188a6741874b2678702617f038,2026-05-04 22:05:01+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,executing-plans,78d885406691f2b94e69ad06dcfc775226c9592f,2026-06-16 17:09:43+00:00,2026-06-30 18:29:15+00:00,True
+obra/superpowers,executing-plans,075a1038f1b98181c54193df1b6bcf0ac8b302f0,2026-06-30 18:29:15+00:00,,True
+obra/superpowers,finishing-a-development-branch,c95bcb7543e564c28a2c7d2910157badb7b6a966,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,finishing-a-development-branch,43925ee7b7b77b7ca6d19ae04e2a202c8124d387,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,finishing-a-development-branch,9b2f948d73de690f7f832ee2ff3f184337362693,2025-10-17 16:40:36+00:00,2025-10-17 17:18:50+00:00,True
+obra/superpowers,finishing-a-development-branch,c308b43b4b6a856f8d721c594f0907af614b8e2e,2025-10-17 17:18:50+00:00,2026-05-04 22:05:01+00:00,True
+obra/superpowers,finishing-a-development-branch,43da0ae169d3e7ee0f4586cf720430829ad2f426,2026-05-04 22:05:01+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,finishing-a-development-branch,bb38facb1481ea401812be0e248aa07ba5e9a43e,2026-06-16 17:09:43+00:00,2026-06-16 17:09:44+00:00,True
+obra/superpowers,finishing-a-development-branch,52d10a4bfc860f29b4a3716d103aba0db3169cd5,2026-06-16 17:09:44+00:00,2026-06-16 17:09:44+00:00,True
+obra/superpowers,finishing-a-development-branch,7f5337aaf9efff305db15836412106216dae4756,2026-06-16 17:09:44+00:00,,True
+obra/superpowers,gardening-skills-wiki,35d8a693ae66b40c07acc367a1258b64cd258df8,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,getting-started,1cf5d09f76f9b2f3304d5d7199985ad0abcce0c3,2025-10-09 19:57:31+00:00,2025-10-09 20:26:21+00:00,False
+obra/superpowers,getting-started,48f3f7603daa7dc68dbb9adb6c7c5e7b2314d5bb,2025-10-09 20:26:21+00:00,2025-10-09 20:27:29+00:00,False
+obra/superpowers,getting-started,add7812a91b90769b8591db5e516f199fa6de318,2025-10-09 20:27:29+00:00,2025-10-09 20:31:09+00:00,False
+obra/superpowers,getting-started,9538e42ef50b75551197035ffa9b773fe9716811,2025-10-09 20:31:09+00:00,2025-10-09 20:37:00+00:00,False
+obra/superpowers,getting-started,3833bd54720d17dca5b590df32b82773dc0d839d,2025-10-09 20:37:00+00:00,2025-10-10 06:02:48+00:00,False
+obra/superpowers,getting-started,faaf662ab4fdbf288e0e53cdd2547b0ca65a8058,2025-10-10 06:02:48+00:00,2025-10-11 04:16:29+00:00,False
+obra/superpowers,getting-started,067534609177cb6acf3c1e957f4bc139233e24ae,2025-10-11 04:16:29+00:00,2025-10-11 04:58:01+00:00,False
+obra/superpowers,getting-started,9f2f4a9ff4ae4944f0a8925d0afd989e724535b3,2025-10-11 04:58:01+00:00,2025-10-11 05:19:22+00:00,False
+obra/superpowers,getting-started,64a3d2d4272f8b1940f0754504704e8dbae1968b,2025-10-11 05:19:22+00:00,2025-10-11 05:35:16+00:00,False
+obra/superpowers,getting-started,3a116742bf400742980ee6e1235d668dfcb0ebd3,2025-10-11 05:35:16+00:00,2025-10-11 05:59:26+00:00,False
+obra/superpowers,getting-started,ab8c025498d4c274e4353ffafa3ae7883c56b8c9,2025-10-11 05:59:26+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,installing-skills,8aef867796bce4040e4f48f0a93a61f5aecd42ec,2025-10-09 19:57:31+00:00,2025-10-11 04:16:29+00:00,False
+obra/superpowers,inversion-exercise,529d6fc9ce879c84f7093b5e689b2987f8938ad4,2025-10-11 04:17:33+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,meta-pattern-recognition,d88dbd85b2f5f8e45643fb5a09344fb7706b0927,2025-10-11 04:17:33+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,preserving-productive-tensions,3b189b13e9ddbd94ce9c3077b11f0dc4e0387b54,2025-10-11 04:17:33+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,receiving-code-review,6dc9560ba8320be1579336afde8d5e4503be9fd6,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,receiving-code-review,175ebe5e08e07e88e1160d841449c6a4455b2132,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,receiving-code-review,85d8b0362722f86832b70f8dd01232f05a5a1b11,2025-10-17 16:40:36+00:00,2025-12-24 07:03:19+00:00,True
+obra/superpowers,receiving-code-review,4ea72cdf014d6b18223e4248ed9444bd3953445a,2025-12-24 07:03:19+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,receiving-code-review,368f6df90424c5d1715589b6ff19c63e5fb6cc42,2026-06-16 17:09:43+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,receiving-code-review,4c77a10ee338fb7bddec6f5acf3455c8f2e4465a,2026-06-16 17:09:43+00:00,,True
+obra/superpowers,remembering-conversations,53ff220491fe655787117764c3d8616af0816ebb,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,requesting-code-review,59cf04bb55de898761488af591d891c2ebe6e343,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,requesting-code-review,e6d8b602961efb0f0dba78885ad586458ac06633,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,requesting-code-review,345e44aebc4292680083bd2dc03356149eb84177,2025-10-17 16:40:36+00:00,2025-10-17 17:18:50+00:00,True
+obra/superpowers,requesting-code-review,10964560d0c65a631c37205f4b2d66f5605aa028,2025-10-17 17:18:50+00:00,2025-10-20 17:19:24+00:00,True
+obra/superpowers,requesting-code-review,f8b1a5652e957d78b69378836547ef853dc21ad4,2025-10-20 17:19:24+00:00,2025-12-18 00:44:52+00:00,True
+obra/superpowers,requesting-code-review,f0e33952c8d614b8d0d3fd3f037b81c91b148f39,2025-12-18 00:44:52+00:00,2026-03-09 22:35:02+00:00,True
+obra/superpowers,requesting-code-review,6fc410b0e5a1519d0ecbdb0d9e01f7254d5ea00a,2026-03-09 22:35:02+00:00,2026-03-12 01:47:56+00:00,True
+obra/superpowers,requesting-code-review,fe7c8d90c85bd0de5640f7c4db522659537bbb5e,2026-03-12 01:47:56+00:00,2026-05-04 22:05:01+00:00,True
+obra/superpowers,requesting-code-review,34b8340486d06fcfd5d25a08fa1435b15b234eea,2026-05-04 22:05:01+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,requesting-code-review,0bd03e89b79d92633a507df825ee7d191ac3f114,2026-06-16 17:09:43+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,requesting-code-review,4b8aa605fc2ddf12e90840d2e06015d386c0d68d,2026-06-16 17:09:43+00:00,,True
+obra/superpowers,root-cause-tracing,2a3fc5638ebd5e5823df9de81af2811c9a81be77,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,root-cause-tracing,838c6d09ed769d5803fc5353f80342ccaaac5d0a,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,False
+obra/superpowers,root-cause-tracing,823ed1eee009c1b2fe6515724a9f7f4c19272b9c,2025-10-17 16:40:36+00:00,2025-12-18 00:44:51+00:00,False
+obra/superpowers,scale-game,4b71af360a93786e5a87f8a51fea16d23a9510c1,2025-10-11 04:17:33+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,setting-up-personal-superpowers,961c87ed57e17c484c12fb4a2e2d1d48ce737efa,2025-10-11 04:16:29+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,sharing-skills,94e56288c57324b0c7de8b3cddd992159e88c9da,2025-10-11 04:16:29+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,sharing-skills,a2e8963d91f410f28ad8d6447dc5c3796b428760,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,False
+obra/superpowers,sharing-skills,874ce0b16ffb32b3c887c228512f57f3f0eed099,2025-10-17 16:40:36+00:00,2025-10-17 17:18:50+00:00,False
+obra/superpowers,sharing-skills,eaff38757f4ab0d9942d9d1678a8da68c8c7a508,2025-10-17 17:18:50+00:00,2025-12-18 00:44:51+00:00,False
+obra/superpowers,simplification-cascades,33b9d5d3126d977f4d8af8f4e5a0568c332baf22,2025-10-11 04:17:33+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,subagent-driven-development,80617e20656eb5bc800cefbc4eb61d567f630434,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,subagent-driven-development,6dcc07908bf299120152ca533ace9f9c6fcc70b4,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,subagent-driven-development,23529d295ce03a677d2b00faa32b6557fa50cd39,2025-10-17 16:40:36+00:00,2025-10-17 17:18:50+00:00,True
+obra/superpowers,subagent-driven-development,ee5e8d960bcd87993ea31120bd3229279207c7af,2025-10-17 17:18:50+00:00,2025-10-18 17:38:54+00:00,True
+obra/superpowers,subagent-driven-development,1340ada9a5a284cdb0d394706bdda43bf49f45f3,2025-10-18 17:38:54+00:00,2025-10-20 17:19:24+00:00,True
+obra/superpowers,subagent-driven-development,1e1292cb9d866bb5860b2b36534fe05daba82b26,2025-10-20 17:19:24+00:00,2025-12-18 00:44:49+00:00,True
+obra/superpowers,subagent-driven-development,28cf8e5778398e880e922953312a20f0aa35f084,2025-12-18 00:44:49+00:00,2025-12-18 00:44:49+00:00,True
+obra/superpowers,subagent-driven-development,5269d93d3e7916598ad8eb28447ed42d542b9607,2025-12-18 00:44:49+00:00,2025-12-18 00:44:51+00:00,True
+obra/superpowers,subagent-driven-development,afd42bcc1083acadb585cfd8032e84f9a3c5bfa7,2025-12-18 00:44:49+00:00,2025-12-18 00:44:49+00:00,True
+obra/superpowers,subagent-driven-development,e89d1efcbf199f391a50121cc13b2ed0496c87f7,2025-12-18 00:44:49+00:00,2025-12-18 00:44:49+00:00,True
+obra/superpowers,subagent-driven-development,d43635ac3795c6b450c3d0291249bc2e1cbf0af9,2025-12-18 00:44:51+00:00,2025-12-18 00:44:52+00:00,True
+obra/superpowers,subagent-driven-development,a9a94547a838904650d1de827d85f9043e926c0b,2025-12-18 00:44:52+00:00,2026-01-30 17:51:30+00:00,True
+obra/superpowers,subagent-driven-development,f761840b970c098083525c7ec481f1979338d1e0,2025-12-18 00:44:52+00:00,2025-12-18 00:44:52+00:00,True
+obra/superpowers,subagent-driven-development,b578dfa48a9a7c657b81916cad2b072c5934b1eb,2026-01-30 17:51:30+00:00,2026-03-09 22:35:02+00:00,True
+obra/superpowers,subagent-driven-development,7cbe4a9a3e28e645ba1adf6864e52a4ef16d2674,2026-03-09 22:35:02+00:00,2026-03-12 01:47:56+00:00,True
+obra/superpowers,subagent-driven-development,5150b18632aab99596c87d38cbf56709c1068028,2026-03-12 01:47:56+00:00,2026-05-04 22:05:01+00:00,True
+obra/superpowers,subagent-driven-development,ea7ac8fd8bca19812115831e665a620099e076ce,2026-05-04 22:05:01+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,subagent-driven-development,436a7dda25d6c2ea15b54ef6f865c0dfe818bd20,2026-06-16 17:09:43+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,subagent-driven-development,d44f91bbcd0e7a645b79dcc68fd6561847a155f5,2026-06-16 17:09:43+00:00,2026-06-16 17:09:46+00:00,True
+obra/superpowers,subagent-driven-development,60a8ad96c0b13f7cf54453271e8815474818a580,2026-06-16 17:09:46+00:00,2026-06-16 17:09:46+00:00,True
+obra/superpowers,subagent-driven-development,67257e186d5f0ef928c4f14ff1b9462abc986b34,2026-06-16 17:09:46+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,72a1740feff8a30ffe33c2b15a56444de4c74fc4,2026-06-16 17:09:46+00:00,2026-06-16 17:09:46+00:00,True
+obra/superpowers,subagent-driven-development,7741a53a9c8b5bfd5a031b2c63eb7af43738ef6f,2026-06-16 17:09:46+00:00,2026-06-16 17:09:46+00:00,True
+obra/superpowers,subagent-driven-development,9a0f0660831a9ab1cacb6d27a1c83f4bd99e52ab,2026-06-16 17:09:46+00:00,2026-06-16 17:09:46+00:00,True
+obra/superpowers,subagent-driven-development,ae801025c5bb7b071ce4f543c0f12625324f705f,2026-06-16 17:09:46+00:00,2026-06-16 17:09:46+00:00,True
+obra/superpowers,subagent-driven-development,cc0972fcb17f8ac991addbfee262e4a4ed5f4ba8,2026-06-16 17:09:46+00:00,2026-06-16 17:09:46+00:00,True
+obra/superpowers,subagent-driven-development,de4eca33876f64d42a8bcbd4a1376b9ad4be85c6,2026-06-16 17:09:46+00:00,2026-06-16 17:09:46+00:00,True
+obra/superpowers,subagent-driven-development,ee0639573973abd2bb265bc79405a7ac5fe268f0,2026-06-16 17:09:46+00:00,2026-06-16 17:09:46+00:00,True
+obra/superpowers,subagent-driven-development,1945714af03004246404668280e0219f27acfb57,2026-06-16 17:09:47+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,26760430003edd8b72e63c72458820d3a5a8a391,2026-06-16 17:09:47+00:00,2026-06-18 22:44:22+00:00,True
+obra/superpowers,subagent-driven-development,3514a05e286f3ea36213b81779dbaff8770ae754,2026-06-16 17:09:47+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,4340f9d817810939847212f8a358aa11884af1dd,2026-06-16 17:09:47+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,4976d002717d83c8b14de0200102bf82ed0af309,2026-06-16 17:09:47+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,55c8e3d1b47b01b5cd031a9a7665f1c4875aeabd,2026-06-16 17:09:47+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,64b9e7232bbfb310f1301d73d2f4f42585916c14,2026-06-16 17:09:47+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,6c8d83423cc08486fc95f305d2f98878eb4d43d5,2026-06-16 17:09:47+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,c21dce502d8938c53a4df7f98fe181857ed49717,2026-06-16 17:09:47+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,ca5c4795c71c47d017d5b0c8c2aecbf03af78d0c,2026-06-16 17:09:47+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,d35714d69e6ffa06d6fd8e5b08ee298b59cad1f1,2026-06-16 17:09:47+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,eb4623ab7fdc954b3643daba9c8574015ec8e259,2026-06-16 17:09:47+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,subagent-driven-development,b3dfb6f9aed624b5c2e2d67d90982db60f17c0b7,2026-06-18 22:44:22+00:00,2026-06-18 22:44:22+00:00,True
+obra/superpowers,subagent-driven-development,d8ca081570c1ae7cc86e15f125c2b6063000f755,2026-06-18 22:44:22+00:00,,True
+obra/superpowers,systematic-debugging,da458159ba8897427b6711b2fa3f7e6a9f443655,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,systematic-debugging,b4b34416d30b5ab9b337941f5ea71f218f41f59d,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,systematic-debugging,3fe8f30f08fa359c27afc21c0ad77668ce744feb,2025-10-17 16:40:36+00:00,2025-10-17 17:18:50+00:00,True
+obra/superpowers,systematic-debugging,636b753cbb29821640c8320f1b21e80650cdd9b6,2025-10-17 17:18:50+00:00,2025-10-18 17:38:54+00:00,True
+obra/superpowers,systematic-debugging,15050052c05d87ed4c0e77ab7e172437a0771f8d,2025-10-18 17:38:54+00:00,2025-12-18 00:44:51+00:00,True
+obra/superpowers,systematic-debugging,a6790bd59b54d98a7a4c9899a032db63d1d8e1ce,2025-12-18 00:44:51+00:00,2025-12-18 00:44:52+00:00,True
+obra/superpowers,systematic-debugging,111d2a98c2698b5a202ddae8906f75f16ecfcffd,2025-12-18 00:44:52+00:00,2026-06-16 17:09:44+00:00,True
+obra/superpowers,systematic-debugging,b0eca38b3cf9523ea86c9211e96949c8e69d1d1c,2026-06-16 17:09:44+00:00,,True
+obra/superpowers,test-driven-development,73cbe2a321ef08ebc1a4455222074e3558e8e674,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,test-driven-development,6f796a57af7a071f5a9d876877bf23e67507533a,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,test-driven-development,fa8004b162bf8644b5c64065e9bf8ad6c3d7f0ef,2025-10-17 16:40:36+00:00,2025-12-18 00:44:51+00:00,True
+obra/superpowers,test-driven-development,b138985a48238c7dafae2f5fc39d17115de0c362,2025-12-18 00:44:51+00:00,2025-12-18 00:44:52+00:00,True
+obra/superpowers,test-driven-development,7a751fa946b7fd801feb504cb1af6b5b62adcf43,2025-12-18 00:44:52+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,test-driven-development,60d2609ca56c7177a98f462fb71af77844ce92af,2026-06-16 17:09:43+00:00,,True
+obra/superpowers,testing-anti-patterns,c57addd3fdac658e0fe95f2a867b916f0b8301e8,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,testing-anti-patterns,90958f799919168ce326b53881b65566820ab766,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,False
+obra/superpowers,testing-anti-patterns,acf3a98b40472acc5f7ede64b1e2c911f793a092,2025-10-17 16:40:36+00:00,2025-12-18 00:44:51+00:00,False
+obra/superpowers,testing-skills-with-subagents,9db408d864d9a3b99fc0b533c807d3b43b3de4cd,2025-10-09 19:57:31+00:00,2025-10-10 05:10:59+00:00,False
+obra/superpowers,testing-skills-with-subagents,7e170bfebb008daa222d4a7065a7313a9d7800ab,2025-10-10 05:10:59+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,testing-skills-with-subagents,15e0d7ae65dc1cc6c8202f88a849177477a56607,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,False
+obra/superpowers,testing-skills-with-subagents,851a3094758c6220166f745aac1b76de50894cc5,2025-10-17 16:40:36+00:00,2025-10-17 17:18:50+00:00,False
+obra/superpowers,testing-skills-with-subagents,f430ae99518fd5779fe9a1d28cdddd584cd27830,2025-10-17 17:18:50+00:00,2025-10-18 17:38:54+00:00,False
+obra/superpowers,testing-skills-with-subagents,a623adef4a2e105d05a4c4893056bf515bfb9738,2025-10-18 17:38:54+00:00,2025-12-18 00:44:51+00:00,False
+obra/superpowers,tracing-knowledge-lineages,8541416c766d2c1bc4f72c318a0c8560b2e3bbac,2025-10-11 04:17:33+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,using-git-worktrees,fd35f1e50955f14fb958384e734500bab0adcc12,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,using-git-worktrees,a9d7da7081c9b02d4a683db5c756b4f2807c5671,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,using-git-worktrees,cc4d8841797b9a97354d4d588af36d8ac4cb1e3a,2025-10-17 16:40:36+00:00,2025-10-17 17:18:50+00:00,True
+obra/superpowers,using-git-worktrees,40b9ff910201ebc08cbead05dff12655f39ebd3d,2025-10-17 17:18:50+00:00,2025-12-23 19:26:33+00:00,True
+obra/superpowers,using-git-worktrees,9d52d80cc9ada6dd36c0a8ae9c45d2602a243942,2025-12-23 19:26:33+00:00,2026-01-30 17:51:30+00:00,True
+obra/superpowers,using-git-worktrees,e153843cd17ae234c1f2446ba55019d6a128e18e,2026-01-30 17:51:30+00:00,2026-05-04 22:05:01+00:00,True
+obra/superpowers,using-git-worktrees,134d37140b1b21560f9bab28476a8c06406d64df,2026-05-04 22:05:01+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,using-git-worktrees,212c56926e1c9efab0ce0afd756ac2d1fb8f1b58,2026-06-16 17:09:43+00:00,,True
+obra/superpowers,using-git-worktrees,3697a43fa6dd7a4ee9fbc044272b7d44ddd8b6fd,2026-06-16 17:09:43+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,using-superpowers,6e8cd7adef2fc88d80a97c154bff7b22e5e1de07,2025-10-16 14:35:57+00:00,2025-10-16 15:12:18+00:00,True
+obra/superpowers,using-superpowers,82a71cb8b2103fbb565f2c52930d7e9c1aff1961,2025-10-16 15:12:18+00:00,2025-10-16 18:38:38+00:00,True
+obra/superpowers,using-superpowers,ab658d923b03a6bc242f9e7adf21835532a308b8,2025-10-16 18:38:38+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,using-superpowers,54c0501685f02bd70674fb8e1b29f75a4501cb2a,2025-10-17 16:40:36+00:00,2025-10-22 03:01:06+00:00,True
+obra/superpowers,using-superpowers,7a6555529904129beb463d1c184dc0e707d3aeaa,2025-10-22 03:01:06+00:00,2025-10-23 23:34:05+00:00,True
+obra/superpowers,using-superpowers,e58576f7f2581f3bf74fd0d9a51870d51236fd66,2025-10-23 23:34:05+00:00,2025-12-18 00:44:51+00:00,True
+obra/superpowers,using-superpowers,64f36a1d7af192a1c1e7fa6be04328c5decd4e27,2025-12-18 00:44:51+00:00,2025-12-18 00:44:51+00:00,True
+obra/superpowers,using-superpowers,f325277c60640a72043941108df5194193f7aa0a,2025-12-18 00:44:51+00:00,2025-12-22 22:27:35+00:00,True
+obra/superpowers,using-superpowers,43abcbbbce44d947014145bcd5e4747faf2a3038,2025-12-22 22:27:35+00:00,2025-12-27 04:55:32+00:00,True
+obra/superpowers,using-superpowers,7867fcfc0f7e5e9110c3083fbfff201353586965,2025-12-27 04:55:32+00:00,2026-02-12 19:01:55+00:00,True
+obra/superpowers,using-superpowers,b227eec367edd8de2ca6a317c81c447612526a0a,2026-02-12 19:01:55+00:00,2026-03-09 22:35:02+00:00,True
+obra/superpowers,using-superpowers,1a7d7b211531ed393d7f647e001c165edb0ca77b,2026-03-09 22:35:02+00:00,2026-03-10 03:24:35+00:00,True
+obra/superpowers,using-superpowers,d81353529246bd760eb7fc6d0bd151f0a253321f,2026-03-10 03:24:35+00:00,2026-03-31 18:51:22+00:00,True
+obra/superpowers,using-superpowers,c8a857024b80bd3a3553cdfac9a92bec3bd0175e,2026-03-31 18:51:22+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,using-superpowers,93f72d7333b38032bf0b2f37aaec0efde2674203,2026-06-16 17:09:43+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,using-superpowers,ddf50e1984cd50d8946fcc6a50d5f88647b8f054,2026-06-16 17:09:43+00:00,2026-06-16 17:09:44+00:00,True
+obra/superpowers,using-superpowers,5371221718d63893338aaed10ecc8638af71a1da,2026-06-16 17:09:44+00:00,2026-06-30 18:29:15+00:00,True
+obra/superpowers,using-superpowers,c4c9d5457accad6d5b4fd307d4ca96559f79edd5,2026-06-16 17:09:44+00:00,2026-06-16 17:09:44+00:00,True
+obra/superpowers,using-superpowers,e929478181d60af490ca727de7421b8419112f01,2026-06-16 17:09:44+00:00,2026-06-16 17:09:44+00:00,True
+obra/superpowers,using-superpowers,8a08873ba07c1437f4f3cfd0d06c333eaf2e2715,2026-06-30 18:29:15+00:00,,True
+obra/superpowers,verification-before-completion,22e60d99027439bde655955046e292e5128c2659,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,verification-before-completion,a1e44c5401e8afc8a38ad82cf8361f89cfe23978,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,verification-before-completion,2f14076e59e6ce5cd6f88007421a85f0bd772520,2025-10-17 16:40:36+00:00,,True
+obra/superpowers,when-stuck,fc5bc3358fd97438f1844aaa7547865749496482,2025-10-11 04:17:33+00:00,2025-10-11 21:19:43+00:00,False
+obra/superpowers,writing-plans,59137ff99920fdba7d565163499f03ccd9bfe64c,2025-10-09 19:57:31+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,writing-plans,811dca8e7ef095c95c0c2372f0054fbba2fe732a,2025-10-16 14:19:00+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,writing-plans,238994ba69f733a9b3f8f13bdff92fb648ac79bf,2025-10-17 16:40:36+00:00,2025-10-17 17:18:50+00:00,True
+obra/superpowers,writing-plans,9a8d23193bf293c3aa87c18769a78556e57564db,2025-10-17 17:18:50+00:00,2025-10-18 17:38:54+00:00,True
+obra/superpowers,writing-plans,b26b9d15e415370295d21088421260afc44acab0,2025-10-18 17:38:54+00:00,2025-12-18 00:44:52+00:00,True
+obra/superpowers,writing-plans,448ca3193b0cd68dba36f73160be66a890fd66c4,2025-12-18 00:44:52+00:00,2026-02-12 16:21:59+00:00,True
+obra/superpowers,writing-plans,5fc45b6ff6cf36442472cf2656aec9c3ae0ec0b2,2026-02-12 16:21:59+00:00,2026-03-09 22:35:02+00:00,True
+obra/superpowers,writing-plans,7c86246d28e79f2e457c9f19b4a0dd59b3f1187f,2026-03-09 22:35:02+00:00,2026-03-12 01:47:56+00:00,True
+obra/superpowers,writing-plans,ed67c5e32a695b2cba8bb070614743f8cd3b8cfc,2026-03-12 01:47:56+00:00,2026-03-17 00:56:02+00:00,True
+obra/superpowers,writing-plans,26bae9af28041f095a8372c8b79c5acb83b014cc,2026-03-17 00:56:02+00:00,2026-03-17 22:02:02+00:00,True
+obra/superpowers,writing-plans,60f9834f19224c607e7961947cd4846b25aa924d,2026-03-17 22:02:02+00:00,2026-03-25 18:03:53+00:00,True
+obra/superpowers,writing-plans,0d9c00ba7c3107e76fd0fb71f7f8e337e64b5037,2026-03-25 18:03:53+00:00,2026-05-04 22:05:01+00:00,True
+obra/superpowers,writing-plans,847412ece1ee0c3582f7c04d1f2f7db2988dba1c,2026-05-04 22:05:01+00:00,2026-06-16 17:09:47+00:00,True
+obra/superpowers,writing-plans,b1613eb0578ae4483912bb1f227bd127fa79b577,2026-06-16 17:09:47+00:00,,True
+obra/superpowers,writing-skills,57e71748dc0a6299eb0a0ffb2a4c512100bf2d1c,2025-10-11 04:16:29+00:00,2025-10-11 05:20:28+00:00,True
+obra/superpowers,writing-skills,60850f85f56af59d1868f675d143f12932d4fa14,2025-10-11 05:20:28+00:00,2025-10-11 21:19:43+00:00,True
+obra/superpowers,writing-skills,1bf8a054d8e4aa1d956bb5995be4860784ed8a95,2025-10-16 14:19:00+00:00,2025-10-16 14:30:06+00:00,True
+obra/superpowers,writing-skills,22675d7314b0d29d8df7abe1c89b9b91f6b9dd33,2025-10-16 14:30:06+00:00,2025-10-17 16:40:36+00:00,True
+obra/superpowers,writing-skills,01b1d6037ab0185e256ffc0df27a24ffccfe4e37,2025-10-17 16:40:36+00:00,2025-10-17 17:00:12+00:00,True
+obra/superpowers,writing-skills,f57bfb2465fb1bf8c525d78bc3a26341ce8e55cf,2025-10-17 17:00:12+00:00,2025-10-17 17:18:50+00:00,True
+obra/superpowers,writing-skills,8531eeb8686046c06a913776eb25b3211ebcc04c,2025-10-17 17:18:50+00:00,2025-10-18 17:38:54+00:00,True
+obra/superpowers,writing-skills,bb9129c301e0cd08e7eb3512d94f2c006605de66,2025-10-18 17:38:54+00:00,2025-10-28 17:46:05+00:00,True
+obra/superpowers,writing-skills,984ebce570ddd32d66edc0bdb5c5509593ea546c,2025-10-28 17:46:05+00:00,2025-12-18 00:44:51+00:00,True
+obra/superpowers,writing-skills,70b7e2085827322f4d1b0e609cf4f2b5ed72c82c,2025-12-18 00:44:51+00:00,2025-12-18 00:44:52+00:00,True
+obra/superpowers,writing-skills,da631a7fa88d4d5912b038896c71faffd4152c70,2025-12-18 00:44:51+00:00,2025-12-18 00:44:51+00:00,True
+obra/superpowers,writing-skills,1487f1c041e54e0709eb2684cc2b58b5e2be7546,2025-12-18 00:44:52+00:00,2025-12-24 07:03:19+00:00,True
+obra/superpowers,writing-skills,b678dca47da4bd47151952df1caf2f22017df15f,2025-12-18 00:44:52+00:00,2025-12-18 00:44:52+00:00,True
+obra/superpowers,writing-skills,c60f18a4edd3300c1c2fb755e740b62a06269b8f,2025-12-24 07:03:19+00:00,2026-02-06 01:21:25+00:00,True
+obra/superpowers,writing-skills,4cd8ddfc40c3a8192edea826800f1f0ad3b748ed,2026-02-06 01:21:25+00:00,2026-03-25 18:03:53+00:00,True
+obra/superpowers,writing-skills,c3b73d8b10ba2539da543f069aabf1d156071176,2026-03-25 18:03:53+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,writing-skills,96d5cde58b06ff47403699c6fa0ee783305795a6,2026-06-16 17:09:43+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,writing-skills,d7393dc79009e870ef687ad71d63c463bc16f211,2026-06-16 17:09:43+00:00,2026-06-16 17:09:45+00:00,True
+obra/superpowers,writing-skills,e5853371f24c005fc6703039a43e564c4c930f02,2026-06-16 17:09:43+00:00,2026-06-16 17:09:43+00:00,True
+obra/superpowers,writing-skills,571a54629484579fc2de73912e765b27a85ceaf0,2026-06-16 17:09:45+00:00,2026-06-16 17:09:45+00:00,True
+obra/superpowers,writing-skills,7dcd5383799fe998dce354f9aa9a38d8df55c49c,2026-06-16 17:09:45+00:00,2026-06-16 17:09:45+00:00,True
+obra/superpowers,writing-skills,8928d449f5c7c9e978ab61ea6ac02231d683d5e5,2026-06-16 17:09:45+00:00,2026-06-30 18:29:15+00:00,True
+obra/superpowers,writing-skills,6d3ded6e62ffdaaed7a84b52bc53f66e00e548be,2026-06-30 18:29:15+00:00,,True
+vercel-labs/agent-skills,composition-patterns,49afcfeb88a5b18007f04f92a4be7f5628101b74,2026-01-26 18:21:58+00:00,2026-01-26 18:27:10+00:00,True
+vercel-labs/agent-skills,composition-patterns,7cab23ab83102640404ee1606a2ac6469515581e,2026-01-26 18:27:10+00:00,2026-01-28 16:27:09+00:00,True
+vercel-labs/agent-skills,composition-patterns,d07025bf943345bc1cf15eb923594f889ff881f0,2026-01-28 16:27:09+00:00,,True
+vercel-labs/agent-skills,deploy-to-vercel,a0251ce89a7636230be9c5b989a81e1a54a52a96,2026-03-06 14:32:23+00:00,,True
+vercel-labs/agent-skills,react-best-practices,08e6f59597acfd08beb94c269d242d242e78f16b,2026-01-14 17:52:34+00:00,2026-01-14 23:04:40+00:00,True
+vercel-labs/agent-skills,react-best-practices,25bbe87e4530ccba634113b16f329afcdbf1eef7,2026-01-14 23:04:40+00:00,2026-01-15 18:09:40+00:00,True
+vercel-labs/agent-skills,react-best-practices,b064716f604767a928c243a1ee40551fbeb4cc81,2026-01-15 18:09:40+00:00,2026-01-23 19:26:52+00:00,True
+vercel-labs/agent-skills,react-best-practices,1ad7750e572f8e28ce21090dc1049fa7eecd8cae,2026-01-23 19:26:52+00:00,2026-03-02 17:28:52+00:00,True
+vercel-labs/agent-skills,react-best-practices,7e887d4eef55cc0fcfe7ffc46df97d6a6746bc73,2026-03-02 17:28:52+00:00,2026-03-12 14:56:57+00:00,True
+vercel-labs/agent-skills,react-best-practices,4417c6aef5157469391f0ebaae4ceb25f57f613c,2026-03-12 14:56:57+00:00,2026-03-18 13:59:12+00:00,True
+vercel-labs/agent-skills,react-best-practices,4bdde580fe01ef0e10fdf89c255528ca7069cda1,2026-03-18 13:59:12+00:00,2026-03-24 22:31:55+00:00,True
+vercel-labs/agent-skills,react-best-practices,858b4d92413f5f736a330b919fc78d9ce893ad58,2026-03-24 22:31:55+00:00,2026-03-24 23:00:04+00:00,True
+vercel-labs/agent-skills,react-best-practices,df17a29424adada01faeebff46fb0b2f99bd13f0,2026-03-24 23:00:04+00:00,2026-03-30 18:51:07+00:00,True
+vercel-labs/agent-skills,react-best-practices,c7a806a81eaeebb4f537b0dea0a9755f312c35cc,2026-03-30 18:51:07+00:00,2026-03-31 17:51:26+00:00,True
+vercel-labs/agent-skills,react-best-practices,86c04929458493a0f643fa1e3daeb3bf509236b5,2026-03-31 17:51:26+00:00,2026-04-02 15:15:11+00:00,True
+vercel-labs/agent-skills,react-best-practices,01a98e95f73c5e510635482d1bdc1c5048fc5484,2026-04-02 15:15:11+00:00,2026-04-14 11:02:19+00:00,True
+vercel-labs/agent-skills,react-best-practices,237988de4a66dd8a71d30a2c24ebe1a86b58d04e,2026-04-14 11:02:19+00:00,,True
+vercel-labs/agent-skills,react-native-skills,a9db3018f93fc9238c68857aeccda5d83424c4b2,2026-01-26 18:21:58+00:00,2026-01-26 18:27:10+00:00,True
+vercel-labs/agent-skills,react-native-skills,2f660997acaa92b6d4353b0231e5f9ea8bc85f91,2026-01-26 18:27:10+00:00,2026-01-28 01:19:22+00:00,True
+vercel-labs/agent-skills,react-native-skills,73401865dd7440a43c5243b107a3763e0d2f4aae,2026-01-28 01:19:22+00:00,,True
+vercel-labs/agent-skills,react-view-transitions,50b8e85c6383680d4d8b86345a7e668d254b19c8,2026-03-31 14:50:06+00:00,2026-03-31 18:49:47+00:00,True
+vercel-labs/agent-skills,react-view-transitions,df74aa40e949712e4fe6bd38ab9f86b160e5e29e,2026-03-31 18:49:47+00:00,2026-03-31 20:21:36+00:00,True
+vercel-labs/agent-skills,react-view-transitions,b8c005541cad534cf5b7f7aed23e0f5876f18f6b,2026-03-31 20:21:36+00:00,2026-03-31 21:59:56+00:00,True
+vercel-labs/agent-skills,react-view-transitions,81bba8dd945e8124f9550143e3006661a5f08a5c,2026-03-31 21:59:56+00:00,2026-03-31 22:15:57+00:00,True
+vercel-labs/agent-skills,react-view-transitions,404821c2ec70512d2b91cc6902a28983b017ca97,2026-03-31 22:15:57+00:00,2026-04-01 01:10:16+00:00,True
+vercel-labs/agent-skills,react-view-transitions,f05f08af55df41d89491fe93ba4a1dcb8d3b95dc,2026-04-01 01:10:16+00:00,2026-04-01 13:23:24+00:00,True
+vercel-labs/agent-skills,react-view-transitions,047f36b015392ba7df5daaad102d575e23ce187b,2026-04-01 13:23:24+00:00,2026-04-01 17:34:30+00:00,True
+vercel-labs/agent-skills,react-view-transitions,acd189d4a6d17fe1146bd6fd2f1f9e6742aa3656,2026-04-01 17:34:30+00:00,2026-04-01 17:44:59+00:00,True
+vercel-labs/agent-skills,react-view-transitions,9395d657e2a7aa39cabf50b3a5cd3673519c5827,2026-04-01 17:44:59+00:00,2026-04-01 19:46:51+00:00,True
+vercel-labs/agent-skills,react-view-transitions,60ee101a38f76520ef6ea491490f6acf405d158d,2026-04-01 19:46:51+00:00,2026-04-01 22:08:05+00:00,True
+vercel-labs/agent-skills,react-view-transitions,4dffb213b3f98726533989ccafc235f38ced7423,2026-04-01 22:08:05+00:00,2026-04-02 14:34:58+00:00,True
+vercel-labs/agent-skills,react-view-transitions,1b44a123661c32069622b67214a492be32feb734,2026-04-02 14:34:58+00:00,2026-04-02 14:55:48+00:00,True
+vercel-labs/agent-skills,react-view-transitions,da469c24c7450ac526ccd952a58b229939c055b3,2026-04-02 14:55:48+00:00,2026-04-02 21:18:06+00:00,True
+vercel-labs/agent-skills,react-view-transitions,dcecd8e3f356c73f340676cfcefb33539435e987,2026-04-02 21:18:06+00:00,,True
+vercel-labs/agent-skills,vercel-cli-with-tokens,731c20e7cac4b1e4f42eefbbceb14504342060f4,2026-03-18 17:54:01+00:00,2026-03-18 23:30:31+00:00,True
+vercel-labs/agent-skills,vercel-cli-with-tokens,42884ef00de8d926c9bc91b5ce28a9178959e39b,2026-03-18 23:30:31+00:00,2026-04-17 04:17:46+00:00,True
+vercel-labs/agent-skills,vercel-cli-with-tokens,814423d0c40f56853e0f4f2f64d03a02266dadf4,2026-04-17 04:17:46+00:00,,True
+vercel-labs/agent-skills,vercel-deploy,71b10dff3abbd54886fcc40a9f63ea6b2a77cc2a,2025-12-08 19:12:55+00:00,2025-12-08 20:47:20+00:00,False
+vercel-labs/agent-skills,vercel-deploy,2d1a759a04d6188199f83ad5c032a97706fc3887,2025-12-08 20:47:20+00:00,2026-01-14 17:52:34+00:00,False
+vercel-labs/agent-skills,vercel-deploy-claimable,2d1a759a04d6188199f83ad5c032a97706fc3887,2026-01-14 17:52:34+00:00,2026-01-15 18:09:40+00:00,False
+vercel-labs/agent-skills,vercel-deploy-claimable,77eb53e8ff747f6f65812ad2bf284affae48540d,2026-01-15 18:09:40+00:00,2026-01-16 20:23:00+00:00,False
+vercel-labs/agent-skills,vercel-deploy-claimable,4a51aa4d68aaa3c84c66eac5955978e8b825225d,2026-01-16 20:23:00+00:00,2026-03-06 14:32:23+00:00,False
+vercel-labs/agent-skills,vercel-design-guidelines,526c7b9cedaf2de16c7d8f618eb23ca94b3b6705,2026-01-05 03:38:30+00:00,2026-01-14 20:37:59+00:00,False
+vercel-labs/agent-skills,vercel-optimize,8ae79f930397b154b89fb9f367dc52b948b4e9c5,2026-05-19 22:19:34+00:00,2026-05-21 17:26:58+00:00,True
+vercel-labs/agent-skills,vercel-optimize,8265bbd3098501372226b9a0a5d66cbafde93dc8,2026-05-21 17:26:58+00:00,2026-05-21 19:20:55+00:00,True
+vercel-labs/agent-skills,vercel-optimize,427a2900a7a186d75b3cb45b3d2fb79fc34aa422,2026-05-21 19:20:55+00:00,2026-05-22 17:27:28+00:00,True
+vercel-labs/agent-skills,vercel-optimize,492652db551add02c3d50cc3295fd0fb9742bc49,2026-05-22 17:27:28+00:00,2026-05-27 01:44:18+00:00,True
+vercel-labs/agent-skills,vercel-optimize,c8a6d6d7075b2cc3f7921da89de86e6926f78985,2026-05-27 01:44:18+00:00,,True
+vercel-labs/agent-skills,web-design-guidelines,83b34c2011e9ce4810cb681abcae3ce9997ee11d,2026-01-14 20:37:59+00:00,2026-01-15 18:09:40+00:00,True
+vercel-labs/agent-skills,web-design-guidelines,484cd99fc7f15391d69d5329459d3b52bed1c520,2026-01-15 18:09:40+00:00,2026-01-16 23:47:11+00:00,True
+vercel-labs/agent-skills,web-design-guidelines,ceae92ab319216a68274168fba9b63b998b65997,2026-01-16 23:47:11+00:00,,True
+vercel-labs/agent-skills,writing-guidelines,63facf310252a990d154bed12b3dcdd295ba771a,2026-06-01 16:25:17+00:00,,True

@@ -32,3 +32,6 @@ paper/*.pdf
 Thumbs.db
 .vscode/
 .idea/
+
+# Personal working notes
+NOTES.md
