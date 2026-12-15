@@ -26,8 +26,8 @@
 % Marks unfinished text in the PDF. The final PDF must contain no TODO.
 \newcommand{\todo}[1]{\textbf{[TODO: #1]}}
 
-\title{TODO: Title}
-\author{Ian Mei \and Ethan Ryan \and Euba TODO \and Chloe TODO\\[2pt]
+\title{How Well Are Agent Skills Maintained? Staleness, Modified Copies and Bundled Scripts in GitSkills}
+\author{Ian Mei \and Ethan Ryan \and Euba Tafase \and Chloe Le\\[2pt]
   \small CS 520, University of Massachusetts Amherst, Fall 2026}
 \date{December 2026}
 
@@ -74,7 +74,13 @@
 \bibliographystyle{plain}
 \bibliography{refs,refs_shared,refs_rq1,refs_rq2,refs_rq3}
 
+% Appendices do not count toward the page limit; start them on a fresh page so floats stay with their section.
+\clearpage
 \appendix
+\section{Additional RQ1 Results}
+\label{sec:rq1-appendix}
+\input{sections/rq1_tool_appendix}
+
 \section{Contributions Statement}
 \label{sec:contributions}
 \input{sections/contributions}

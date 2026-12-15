@@ -100,9 +100,9 @@ Every table and figure in the report, and where it comes from:
 | Not in report (RQ1 gap histogram)                                                | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_gap_hist.png`                  |
 | Table `tab:rq1-tool` (RQ1 tool staleness, any mention and newest-version rows)   | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_staleness_summary.csv`         |
 | Text, Results RQ1 (copied vs. rest: Fisher's exact, Mann-Whitney U)              | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_copied_vs_rest.csv`            |
-| Text, Methodology RQ1 (extraction precision)                                     | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_precision.csv`                 |
+| Text, Threats to Validity RQ1 (extraction precision)                             | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_precision.csv`                 |
 | Table `tab:rq1-tool` (instructs row)                                             | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_instruction_estimate.csv`      |
-| Figure `fig:rq1-tool-lag` (committed copy `paper/figures/rq1_tool_lag_hist.png`) | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_lag_hist.png`                  |
+| Figure `fig:rq1-tool-lag`, appendix (copy `paper/figures/rq1_tool_lag_hist.png`) | `analysis/rq1_staleness/tool_staleness.py`              | `results/rq1_staleness/tool_lag_hist.png`                  |
 | Text, Results RQ1 (all-skills robustness, chi-square)                            | `analysis/rq1_staleness/tool_staleness.py --all-skills` | `results/rq1_staleness/tool_staleness_all_skills.csv`      |
 | Table `tab:rq1-copies` (RQ1 outdated copies)                                     | `analysis/rq1_staleness/copy_lag.py`                    | `results/rq1_staleness/copy_lag_summary.csv`               |
 | Text, Results RQ1 (outdated copies, 30/90-day and per-repo shares)               | `analysis/rq1_staleness/copy_lag.py`                    | `results/rq1_staleness/copy_lag_sensitivity.csv`           |
