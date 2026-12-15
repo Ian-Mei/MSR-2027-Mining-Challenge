@@ -40,8 +40,16 @@ Tables:
 ## Setup
 
 Tested with Python 3.14 on macOS. Needs about 13 GB of free disk for the full download. RAM and runtime (fresh
-clone, macOS): `tool_staleness.py` about 1.5 min and 3.9 GB peak memory; with `--all-skills` about 4 min and 4.4 GB. `rq3_bundled_scripts/run.py` about 12 min across all 45 `artifact_siblings` parts.
-Other scripts: TODO, measure during the fresh-clone check.
+clone, macOS): 
+
+- tool_staleness.py: about 1.5 min and 3.9 GB peak memory; with --all-skills, about 4 min and 4.4 GB.
+- rq2_modified_copies/rq2_full.py: about 16 min and 2.6 GB peak memory.
+- rq2_modified_copies/campaign.py: about 19 min and 2.6 GB peak memory.
+- rq2_modified_copies/refine_full.py: about 2 min and 2.0 GB peak memory.
+- rq2_modified_copies/bootstrap_groups.py: under 1 sec and 0.2 GB peak memory.
+- rq2_modified_copies/flag_concentration.py: under 1 sec and 0.2 GB peak memory.
+- rq2_modified_copies/check_parts.py: under 1 sec and 0.5 GB peak memory.
+- rq3_bundled_scripts/run.py: about 12 min across all 45 artifact_siblings parts.
 
 ```bash
 python -m venv .venv
@@ -86,7 +94,15 @@ python analysis/rq1_staleness/tool_staleness.py  # needs artifacts; EOL data cac
 python analysis/rq1_staleness/tool_staleness.py --all-skills  # robustness check on all distinct skills
 python analysis/rq1_staleness/copy_lag.py        # needs artifacts, repos; source versions cached in upstream_versions.csv
 python analysis/rq1_staleness/model_staleness.py # needs artifacts; retirement dates in model_retirements.csv
-python analysis/rq2_modified_copies/run.py       # needs artifacts
+mkdir -p results/rq2_modified_copies
+python analysis/rq2_modified_copies/rq2_full.py | tee results/rq2_modified_copies/full_run.log           # needs artifacts, repos; slowest, run first
+python analysis/rq2_modified_copies/refine_full.py | tee results/rq2_modified_copies/refine_full.log      # needs full_flags.csv
+python analysis/rq2_modified_copies/bootstrap_groups.py | tee results/rq2_modified_copies/bootstrap_groups.log
+python analysis/rq2_modified_copies/flag_concentration.py | tee results/rq2_modified_copies/flag_concentration.log
+python analysis/rq2_modified_copies/campaign.py | tee results/rq2_modified_copies/campaign.log           # needs artifacts; runs five steps in order
+python analysis/rq2_modified_copies/check_parts.py | tee results/rq2_modified_copies/check_parts.log     # needs artifacts
+python analysis/rq2_modified_copies/parent_sensitivity.py   # report numbers come from the first 7 of 31 parts (see note)
+python analysis/rq2_modified_copies/validation_evidence.py  # same; prints evidence for the manual labels
 python analysis/rq3_bundled_scripts/run.py          # needs artifacts, artifact_siblings; audit labels in audit_labeled.csv
 python analysis/rq3_bundled_scripts/plot_figures.py # regenerates RQ3 figures from results/rq3_bundled_scripts/
 ```
@@ -110,7 +126,15 @@ Every table and figure in the report, and where it comes from:
 | Text, Results RQ1 (retired AI models)                                            | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_staleness_summary.csv`        |
 | Text, Results RQ1 (retired models, median shutdown 24 days before snapshot)      | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_went_stale_exposure.csv`      |
 | Text, Results RQ1 (retired models, copied vs. rest: Fisher's exact)              | `analysis/rq1_staleness/model_staleness.py`             | `results/rq1_staleness/model_copied_vs_rest.csv`           |
-| TODO (RQ2)                                                                       | `analysis/rq2_modified_copies/run.py`                   | TODO                                                       |
+| Table `tab:rq2-rates` (RQ2 pooled command-flag rates, groups, modified copies)       | `analysis/rq2_modified_copies/rq2_full.py`              | `results/rq2_modified_copies/full_summary.csv`             |
+| Table `tab:rq2-rates` (group-bootstrap CIs and top-minus-random difference)          | `analysis/rq2_modified_copies/bootstrap_groups.py`      | `results/rq2_modified_copies/bootstrap_groups.log`         |
+| Table `tab:rq2-rates` caption (benchmark excluded), text (unique pairs, groups with a flag) | `analysis/rq2_modified_copies/refine_full.py`    | `results/rq2_modified_copies/refine_full.log`, `unique_flagged_changes.csv` |
+| Table `tab:rq2-conc` (rate without the top 1, 3, 5 flag-groups), text (flag types)   | `analysis/rq2_modified_copies/flag_concentration.py`    | `results/rq2_modified_copies/flag_concentration.log`       |
+| Text, Results RQ2 (threshold sensitivity 0.5 / 0.6 / 0.8)                            | `analysis/rq2_modified_copies/rq2_full.py`              | `results/rq2_modified_copies/full_summary.csv`             |
+| Text, Results RQ2 (templated lure, clean siblings, direction)                        | `analysis/rq2_modified_copies/campaign.py`              | `results/rq2_modified_copies/parent_free_scan.csv`, `clean_sibling.csv`, `campaign_direction.csv` |
+| Text, Results RQ2 (parent-rule sensitivity, first 7 parts)                           | `analysis/rq2_modified_copies/parent_sensitivity.py`    | `results/rq2_modified_copies/parent_robust_summary.csv`    |
+| Text, Results RQ2 (manual checks: 100 command lines, 30 URL flags)                   | `analysis/rq2_modified_copies/validation_evidence.py`   | terminal output (labels summarized in `analysis/rq2_modified_copies/FINDINGS.md`) |
+| Text, Threats RQ2 (parts follow crawl order, history coverage by part)               | `analysis/rq2_modified_copies/check_parts.py`           | `results/rq2_modified_copies/check_parts.log`              |
 | Table `tab:rq3-tiers` (RQ3 capability breakdown & copy spread)                      | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/copy_spread_summary.csv`      |
 | Table `tab:rq3-extensions` (RQ3 bundled scripts by extension)                       | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/scripts_by_extension.csv`     |
 | Text, Results RQ3 (top 1% copied vs. random sample)                                 | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/top_vs_random_comparison.csv` |
