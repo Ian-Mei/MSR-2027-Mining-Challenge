@@ -23,11 +23,17 @@
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 
+% Period after top-level section numbers only ("1. Introduction"); subsections stay "1.1".
+\makeatletter
+\def\@seccntformat#1{\csname the#1\endcsname\csname secdot@#1\endcsname\quad}
+\def\secdot@section{.}
+\makeatother
+
 % Marks unfinished text in the PDF. The final PDF must contain no TODO.
 \newcommand{\todo}[1]{\textbf{[TODO: #1]}}
 
 \title{How Well Are Agent Skills Maintained? Staleness, Modified Copies and Bundled Scripts in GitSkills}
-\author{Ian Mei \and Ethan Ryan \and Euba Tafase \and Chloe Le\\[2pt]
+\author{Ian Mei, Ethan Ryan, Euba Tafase, Chloe Le\\[2pt]
   \small CS 520, University of Massachusetts Amherst, Fall 2026}
 \date{December 2026}
 
