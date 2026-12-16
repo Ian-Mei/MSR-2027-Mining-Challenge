@@ -1,6 +1,7 @@
 % OWNER: Ethan. Appendix, does not count toward the 10-page limit.
+% Tables rq1-repo and rq1-copies (Ian) moved here from rq1_repo_results.tex to save space.
 % Figure is paper/figures/rq1_tool_lag_hist.png (copy of results/rq1_staleness/tool_lag_hist.png).
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{rq1_tool_lag_hist}
   \caption{RQ1 technical lag of the 25,150 exact tool-version mentions: years between the release of the named
@@ -8,3 +9,42 @@
     versions still supported, and versions with no EOL data (React).}
   \label{fig:rq1-tool-lag}
 \end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{RQ1 repo staleness: skills whose repository kept being pushed to for more than $T$ months after the
+    skill's last commit. ``All skills'' uses every skill with history; ``old enough'' only skills first committed
+    at least $T$ months before the snapshot.}
+  \label{tab:rq1-repo}
+  \begin{tabular}{lrrrr}
+    \toprule
+    $T$ & All skills (458,473) & Old enough & Stale (old enough) & Each repo once \\
+    \midrule
+    3 months & 12.4\% & 181,875 & 30.2\% & 24.2\% \\
+    6 months & 0.49\% & 14,940 & 13.6\% & 15.1\% \\
+    12 months & 0.014\% & 119 & (too few) & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{RQ1 outdated copies: exact copies of four popular sources' skills, one row per (repository, skill)
+    pair, that hold a version the source had replaced by the snapshot.}
+  \label{tab:rq1-copies}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Source & Pairs & Outdated & Versions behind & Days behind \\
+    & & & (median) & (median) \\
+    \midrule
+    \texttt{anthropics/skills} & 11,827 & 37.6\% & 1 & 156 \\
+    \texttt{obra/superpowers} & 11,429 & 80.2\% & 3 & 23 \\
+    \texttt{vercel-labs/agent-skills} & 3,017 & 45.1\% & 7.5 & 129 \\
+    \texttt{nextlevelbuilder/ui-ux-pro-max-skill} & 2,503 & 76.8\% & 3 & 18 \\
+    \midrule
+    All & 28,776 & 58.7\% & 2 & 66 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,47 +1,36 @@
 % OWNER: TBD (shared) writes the opening and the glue; each RQ owner writes the paragraph between their markers.
 % BUDGET: 1.0 page. NEEDS (rubric): cite PUBLISHED research papers (not just websites) and say how our work
 % relates to each. Checklist: at least 2 published papers per RQ. Put bib entries in your own refs_*.bib file.
-We use the GitSkills dataset~\cite{gitskills}.
-\todo{Opening: agent skills, GitSkills, prior work on skills and agent configuration files.}
+\paragraph{Agent skills and agent instruction files.} Developers also steer coding agents with project-level
+files such as \texttt{CLAUDE.md}. Galster et al.\ catalogued the ways developers configure agentic
+coding tools in 2,853 repositories, including such context files and skills, and found that \texttt{AGENTS.md} is
+becoming a shared standard~\cite{galster2026configuring}. Skills differ from these files: each one targets a
+single task, can ship its own scripts, and is meant to be reused across projects. Gao et al.\ studied how skills from a public registry are written and how reused copies change
+afterwards~\cite{gao2026registry}. These studies describe what skills and instruction files contain; we instead
+ask whether skills stay correct over time and whether copies and bundled scripts can be trusted.
 
 % --- RQ1 repo staleness (Ian) ---
 \paragraph{Outdated software artifacts.} Developers often leave dependencies out of date: Kula et al.\ found that
-81.5\% of over 4,600 GitHub projects kept outdated library dependencies, and most developers were unaware of
-vulnerable ones~\cite{kula2018update}. Documentation drifts from the code it describes, and outdated or incorrect
-content is a common documentation issue~\cite{aghajani2019docissues}. Copied knowledge ages too: Zhang et al.\
-showed that many Stack Overflow answers become obsolete and are rarely updated~\cite{zhang2021obsolete}, and
-Baltes and Diehl found that code copied from Stack Overflow into GitHub projects is seldom attributed, so a copy
-is hard to trace back when the source is later fixed~\cite{baltes2019attribution}. Agent skills combine all three: they are
-documentation, they pin tool and model versions like dependencies, and they spread by copying. We measure how
-often they fall behind their repository, their copy source and the models they name.
+81.5\% of over 4,600 GitHub projects kept outdated libraries~\cite{kula2018update}. Agent skills can go stale the same way: they pin versions like
+dependencies, but nothing updates them, and they spread by copying.
 % --- end RQ1 repo staleness ---
 
 % --- RQ1 tool staleness (Ethan) ---
-\paragraph{How far behind software is.} Earlier work measured how out of date the software a project depends on
-is. Cox et al.\ scored a system's freshness by how far its libraries are behind their newest releases, and
+\paragraph{How far behind software is.} Cox et al.\ scored a system's freshness by how far its libraries are behind their newest releases, and
 found that systems using older libraries were more likely to have security problems~\cite{cox2015freshness}.
 Gonzalez-Barahona et al.\ called this distance \emph{technical lag}: the gap between the version a project uses
-and the newest version available~\cite{gonzalezbarahona2017lag}. Both studies read versions from package lists
-and installed software. We apply the same idea to a new place, the plain-text instructions in skills, where a
-version such as ``use Node 18'' is never checked by a package manager. We measure lag in days, as they do, and
-also ask a simpler question: is the version still supported by its maintainers?
+and the newest version available~\cite{gonzalezbarahona2017lag}. Both read versions from package lists. We apply
+the idea to plain-text instructions, where a version such as ``use Node 18'' is never checked by a package manager,
+and also ask a simpler question: is the version still supported?
 % --- end RQ1 tool staleness ---
 
 % --- RQ2 modified copies (Euba) ---
-\paragraph{Malicious skills and copied code.} Recent studies examine the security of skills in registries. Liu et
-al.\ statically triaged 98,380 skills from two registries, behaviorally verified the 4,287 candidates and confirmed 157
-malicious skills, attributing 54.1\% of them to one actor who used templated brand impersonation; one confirmed case
-is a near-exact clone of a legitimate skill with three added lines~\cite{liu2026malicious}. A companion study analysed
-31,132 skills for vulnerabilities~\cite{liu2026skillsinthewild}. Holzbauer et al.\ collected 238,180 skills and showed
-that scanners overestimate maliciousness when repository context is ignored: only 15 of 2,887 scanner-flagged
-skill--repository combinations (0.52\%) remained suspicious~\cite{holzbauer2026malicious}. These studies classify
-skills collected from registries; we start from copies on GitHub, where no registry exists, and diff each modified copy
+\paragraph{Malicious skills and copied code.} Liu et al.\ confirmed 157 malicious skills among 98,380 from two registries, most from one actor using templated
+impersonation, including a near-exact clone of a legitimate skill with three added lines~\cite{liu2026malicious}. Holzbauer et al.\ showed
+on 238,180 skills that scanners overestimate maliciousness when repository context is ignored: only 0.52\% of
+scanner-flagged skill-repository pairs remained suspicious~\cite{holzbauer2026malicious}. These studies classify registry skills; we diff each modified copy on GitHub
 against a reference version, so our unit is the change. Our finding that most flagged additions are benign setup text
 agrees with the context result, and our three-line cases resemble the injection pattern Liu et al.\ describe.
-Package-ecosystem studies show how copied artifacts carry attacks~\cite{ohm2020backstabber,zimmermann2019npm,duan2021ndss},
-and large-scale studies of duplicated code show that copying is pervasive and hard to
-trace~\cite{lopes2017dejavu,kamiya2002ccfinder}. We use line-set Jaccard similarity~\cite{broder1997resemblance} to
-group near-duplicates and extend the supply-chain question to skills.
 % --- end RQ2 ---
 
 % --- RQ3 bundled scripts (Chloe) ---

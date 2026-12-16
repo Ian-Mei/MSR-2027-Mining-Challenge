@@ -18,35 +18,32 @@
 %   chi-square p < 0.001; all skills 29.9%, so the main number if anything understates staleness.
 \subsubsection{Tool staleness}
 \label{sec:rq1-tool-results}
-Table~\ref{tab:rq1-tool} gives the main result. Of the 16,137 skills we can judge, 4,143 (25.7\%) name at least
-one version that was past EOL at the snapshot. Under the newest-version rule this drops to 3,459 (21.4\%). Not
-every stale mention is an instruction: in our hand-checked sample, most skills that are stale under the
-newest-version rule tell the agent to use the old version, but few of the others do. Weighting the two groups gives
-an estimated 16.5\% (95\% CI 14.0--19.0\%) of skills, about 2,667, that instruct an agent to use an unsupported
-version. Few skills name an exact tool version at all (3.8\% of skills with history), so this affects a small
-but real group of skills, not most of them.
+Table~\ref{tab:rq1-tool} gives the main result. Of the 16,137 skills we can judge, 25.7\% name at least one
+version past EOL at the snapshot, and 21.4\% under the newest-version rule. Not every stale mention is an
+instruction, however, in our hand-checked sample, most skills that are stale under the newest-version rule tell the agent to
+use the old version, but few of the others do. Weighting the two groups gives an estimated 16.5\% (95\% CI
+14.0--19.0\%) of skills that instruct an agent to use an unsupported version. Few skills name an exact tool version
+at all (3.8\% of skills with history), so this is a small group.
 
 \paragraph{Born stale vs.\ went stale.} Most stale skills were outdated from the start: 88\% named a version that
-was already past EOL on the day of their last edit, and only 12\% went stale afterwards. Part of the reason is age:
-most skills are only a few months old, so few versions have had time to expire since they were written.
+was already past EOL at their last edit, and only 12\% went stale afterwards, partly because most skills are too
+young for many versions to have expired since.
 
 \paragraph{Which tools.} Node.js is the largest source: 1,282 of the 2,166 skills that name a Node version name
-an unsupported one (59\%), and Node accounts for 323 of the 491 skills that went stale. Python is much lower
-(8.7\%) and Next.js is in between (22\%), largely because each project supports its versions for a different
-length of time.
+an unsupported one (59\%), and Node accounts for 323 of the 491 skills that went stale. Python (8.7\%) and Next.js (22\%) are lower, largely because each project supports its versions
+for a different length of time.
 
 \paragraph{How far behind.} The median mention is 672 days behind the tool's newest release, 59\% of mentions are
 at least one year behind, and mentions past EOL have a median lag of 1,113 days
 (Figure~\ref{fig:rq1-tool-lag} in Appendix~\ref{sec:rq1-appendix}).
 
-\paragraph{Copied skills vs.\ the rest.} Skills copied 10 or more times are more often stale: 34.2\% of the 968
-judgeable copied skills, compared with 25.1\% of the other 15,169 (Fisher's exact test, odds ratio 1.55,
-$p < 0.001$). The gap remains under the newest-version rule (27.2\% vs.\ 21.1\%, odds ratio 1.40, $p < 0.001$).
-The copied group also has more skills that are far behind (mean largest lag 878 vs.\ 726 days; Mann-Whitney U,
-$p < 0.001$), although the medians are close.
+\paragraph{Copied skills vs.\ the rest.} Skills copied 10 or more times are more often stale: 34.2\% of 968 vs.\
+25.1\% of 15,169 (Fisher's exact test, odds ratio 1.55, $p < 0.001$), and 27.2\% vs.\ 21.1\% under the
+newest-version rule (odds ratio 1.40, $p < 0.001$). They also have more skills far behind (mean largest lag 878
+vs.\ 726 days; Mann--Whitney U, $p < 0.001$), although the medians are close.
 
-\paragraph{Robustness.} Restricting to skills with history does not inflate the result: across all 1,877,981
-distinct skills, those without history are more often stale (31.5\% vs.\ 25.7\%, chi-square $p < 0.001$).
+\paragraph{Robustness.} Restricting to skills with history does not inflate the result: skills without history
+are more often stale (31.5\% vs.\ 25.7\%, chi-square $p < 0.001$).
 
 \textbf{RQ1 answer (tool):} An estimated 16.5\% of skills that name a tool version tell the agent to use one that
 is no longer supported (25.7\% mention one), most of them were already outdated at their last edit, and heavily
@@ -55,10 +52,9 @@ copied skills are more often stale than the rest.
 \begin{table}[t]
   \centering
   \small
-  \caption{RQ1 tool staleness: skills that name an exact tool version past its end of life on July 9, 2026, out of
-    16,137 judgeable skills with commit history. Newest-version rule: an old version counts only if the skill names
-    no newer version of the same tool. Instructs: the skill tells the agent to use the old version, estimated from
-    a stratified sample of 100 hand-labelled stale skills (95\% CI in parentheses).}
+  \caption{RQ1 tool staleness: skills (of 16,137 judgeable) that name a tool version past end of life on July 9,
+    2026. Newest-version rule: an old version counts only if the skill names no newer version of the same tool.
+    Instructs: estimated from 100 hand-labelled stale skills (95\% CI in parentheses).}
   \label{tab:rq1-tool}
   \begin{tabular}{lrrrr}
     \toprule

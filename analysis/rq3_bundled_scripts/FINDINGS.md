@@ -11,13 +11,13 @@
 | All distinct skills | 1,877,981 | 100.00% | — | 1 | 5 | 1,409 | 20.69% |
 | No script | 1,655,215 | 88.14% | — | 1 | 4 | 1,252 | 20.94% |
 | Any script | 222,766 | 11.86% | 100.00% | 1 | 5 | 1,409 | 18.82% |
-| Read-only | 42,031 | 2.24% | 18.87% | 1 | 5 | 647 | 19.47% |
+| Read-only | 42,030 | 2.24% | 18.87% | 1 | 5 | 647 | 19.47% |
 | Modify system | 85,065 | 4.53% | 38.19% | 1 | 5 | 1,409 | 18.69% |
-| Use network | 86,501 | 4.61% | 38.83% | 1 | 6 | 1,176 | 19.20% |
+| Use network | 86,502 | 4.61% | 38.83% | 1 | 6 | 1,176 | 19.20% |
 | Uninspectable | 9,169 | 0.49% | 4.12% | 1 | 3 | 598 | 13.55% |
 
 - **11.86%** of distinct skills bundle at least one script file.
-- **77.02%** of scripted skills (171,566 / 222,766, or 80.32% of inspectable scripted skills) perform system modifications or network access.
+- **77.02%** of scripted skills (171,567 / 222,766, or 80.32% of inspectable scripted skills) perform system modifications or network access.
 - **Top extensions:** 
 
 | extension | script_files | distinct_skills | pct_of_all_distinct_skills |
@@ -35,10 +35,10 @@
 | --- | --- | ---: | ---: | ---: |
 | Any script vs. no script (full) | Mann-Whitney U | $1.81 \times 10^{11}$ | $3.13 \times 10^{-87}$ | $0.018$ (negligible) |
 | Across 3 capability tiers (full) | Kruskal-Wallis | $H = 13.29$ | $1.30 \times 10^{-3}$ | — |
-| Use network vs. read-only | Mann-Whitney U | $1.82 \times 10^{9}$ | $0.664$ | $0.001$ (negligible) |
-| Modify system vs. read-only | Mann-Whitney U | $1.78 \times 10^{9}$ | $2.56 \times 10^{-3}$ | $0.007$ (negligible) |
-| Use network vs. modify system | Mann-Whitney U | $3.70 \times 10^{9}$ | $1.81 \times 10^{-3}$ | $-0.006$ (negligible) |
-| Script rate: top-copied ($\ge 17$) vs. random ($n=10{,}000$) | Chi-square | $\chi^2 = 75.85$ | $3.06 \times 10^{-18}$ | — |
+| Use network vs. read-only | Mann-Whitney U | $1.82 \times 10^{9}$ | $0.661$ | $0.001$ (negligible) |
+| Modify system vs. read-only | Mann-Whitney U | $1.77 \times 10^{9}$ | $2.55 \times 10^{-3}$ | $0.007$ (negligible) |
+| Use network vs. modify system | Mann-Whitney U | $3.70 \times 10^{9}$ | $1.82 \times 10^{-3}$ | $-0.006$ (negligible) |
+| Script rate: top-copied ($\ge 17$) vs. random ($n=10{,}000$) | Chi-square | $\chi^2 = 61.09$ | $5.44 \times 10^{-15}$ | — |
 
 - Although large sample sizes yield small $p$-values on the full dataset, rank-biserial effect sizes are negligible ($|r| \le 0.018$): skills bundling network or system-modifying scripts spread just as widely as read-only scripts.
 
@@ -47,9 +47,9 @@
 | Cohort | n | Any Script | Read-Only | Modify System | Use Network | Median Copies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Top 1% copied ($\ge 17$ copies) | 19,543 | 15.39% | 2.51% | 6.44% | 6.21% | 33 |
-| Random sample | 10,000 | 11.65% | 2.27% | 4.29% | 4.55% | 1 |
+| Random sample | 10,000 | 12.02% | 2.02% | 4.58% | 4.86% | 1 |
 
-- Widely copied skills bundle scripts significantly more often than a random sample (**15.39%** vs. **11.65%**, $\chi^2 = 75.85, p = 3.06 \times 10^{-18}$), driven primarily by `modify_system` (+50% relative) and `use_network` (+36% relative).
+- Widely copied skills bundle scripts significantly more often than a random sample (**15.39%** vs. **12.02%**, $\chi^2 = 61.09, p = 5.44 \times 10^{-15}$), driven primarily by `modify_system` (+41% relative) and `use_network` (+28% relative); `read_only` rises less (2.02% to 2.51%).
 
 ## 4. Classifier Validation (Manual Audit)
 

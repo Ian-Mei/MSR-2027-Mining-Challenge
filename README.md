@@ -140,7 +140,7 @@ Every table and figure in the report, and where it comes from:
 | Text, Results RQ3 (top 1% copied vs. random sample)                                 | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/top_vs_random_comparison.csv` |
 | Text, Results RQ3 (Mann-Whitney U, Kruskal-Wallis, Chi-square tests)                | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/statistical_tests.csv`        |
 | Text, Methodology RQ3 (60-script manual audit accuracy & Cohen's kappa)             | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/audit_agreement.csv`          |
-| Figure `fig:rq3-tiers` (committed copy `paper/figures/rq3_tier_breakdown.png`)      | `analysis/rq3_bundled_scripts/plot_figures.py` | `results/rq3_bundled_scripts/rq3_tier_breakdown.png`       |                                              
+| Figure `fig:rq3-tiers` (committed copy `paper/figures/rq3_tier_breakdown_paper.pdf`) | `analysis/rq3_bundled_scripts/plot_figures.py` | `results/rq3_bundled_scripts/rq3_tier_breakdown_paper.pdf` |                                              
 
 To build the report: `cd paper && latexmk -pdf main.tex`.
 

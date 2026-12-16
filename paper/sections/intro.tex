@@ -1,17 +1,36 @@
-% OWNER: TBD (shared). BUDGET: 1.0 page together with the abstract.
+% OWNER: Ethan (shared). BUDGET: 1.0 page together with the abstract.
 % NEEDS (rubric): the problem, why it matters, the RQs stated explicitly, and a summary of the ANSWERS.
-% A reader should understand the main findings from the introduction alone.
-% Relate the RQs to the challenge description (direction 5: maintenance and trust):
-% https://2027.msrconf.org/track/msr-2027-mining-challenge
-% The framing (problem, why it matters, challenge link) can be written now; the answer summary waits for the
-% "RQn answer:" sentences at the end of each rqN_results.tex.
-\todo{Problem and motivation.}
+% Numbers are copied from the "RQn answer" sentences at the end of each rqN_results.tex.
+AI coding agents such as Claude Code, Codex and Copilot can now be taught new tasks with \emph{agent skills}. A
+skill is a folder with a Markdown file, \texttt{SKILL.md}, that tells the agent in plain language how to do one job,
+such as filling in a PDF form or deploying a web app, and it may hold helper scripts. When a task matches a skill,
+the agent loads the file and follows its steps, often running the commands it contains.
 
-\begin{itemize}
-  \item \textbf{RQ1:} How often do skills become outdated relative to the projects and tools they describe?
+Skills behave like code but are not managed like code. With no package manager, developers share skills by
+copying the folder between GitHub repositories, and a copy does not record its source, receive updates or get
+reviewed. This raises two concerns. The first is \emph{maintenance}: a skill written for last year's tools may tell an agent to install a
+version that no longer receives security fixes, and nobody may notice. The second is \emph{trust}: a copy can be
+changed on its way between repositories, and a skill can ship scripts that write files or reach the network on the
+user's machine. Because the agent, not a person, carries out the instructions, such problems can go unseen.
+
+We study both concerns using GitSkills~\cite{gitskills}, the dataset of the MSR 2027 Mining Challenge: 3.8
+million \texttt{SKILL.md} files (1.9 million distinct contents) from 282,200 public GitHub repositories, collected
+in July 2026. Our research questions are as follows:
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \textbf{RQ1:} How often do skills become outdated relative to the projects and tools they describe? 
   \item \textbf{RQ2:} Do modified copies of widely reused skills introduce command execution or network access
-    absent from the original?
-  \item \textbf{RQ3:} How often do skills bundle executable files, and how widely are these skills copied?
+    absent from the original? 
+  \item \textbf{RQ3:} How often do skills bundle executable files, and how widely are these skills copied? 
 \end{itemize}
 
-\todo{Summary of the answer to each RQ.}
+\paragraph{What we found.} \emph{RQ1: skills are rarely updated once added.} Among skills at least three months
+old, 3 in 10 were left untouched while their repository kept changing, and 59\% of exact copies of four popular
+skill collections hold a version their source has replaced. An estimated 16.5\% of skills that name a tool version
+tell the agent to use one past its end of life, mostly already at their last edit, and 16\% of skills that name an
+AI model name a retired one. Heavily copied skills are stale more often. \emph{RQ2: harmful edits exist but are rare
+and hard to pin down.} A repeated pattern of hidden, encoded shell commands appears in at least 123 skill contents,
+but the share of edited copies that add commands ranges from 0.9\% to 19.5\% depending on the measurement, and we
+could not tell which version came first. \emph{RQ3: bundled scripts are common and often powerful.} 11.9\% of
+distinct skills ship a script, 77\% of those can change the system or use the network, and such skills are more
+common among the 1\% most-copied skills than in a random sample.

@@ -5,64 +5,47 @@
 
 \begin{table}[t]
 \centering\small
-\caption{RQ2 command-flag rate among modified copies (Jaccard $\geq 0.6$). CIs are group-level bootstrap. Without
-\texttt{MalSkillBench}: top-copied 790/14,488 (5.5\%), random 289/1,486 (19.5\%), difference $-14.0$ points
+\caption{RQ2 command-flag rate among modified copies (Jaccard $\geq 0.6$), with group-level bootstrap 95\% CIs, and
+the rate after removing the 1, 3 or 5 groups with the most flags (benchmark excluded). Without
+\texttt{MalSkillBench} the pooled rates are 790/14,488 (5.5\%) and 289/1,486 (19.5\%), difference $-14.0$ points
 (CI $-31.1$ to $+2.2$).}
 \label{tab:rq2-rates}
-\begin{tabular}{lrrrrr}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
 \toprule
-Sample & Groups & Modified & Flagged & Rate & 95\% CI \\
+Sample & Groups & Modified & Flagged & Rate & 95\% CI & $-1$ gr. & $-3$ gr. & $-5$ gr. \\
 \midrule
-Top-copied & 78 & 14,562 & 803 & 5.5\% & 1.4--10.7\% \\
-Random ($\geq 5$ copies) & 77 & 1,496 & 291 & 19.5\% & 4.2--36.0\% \\
-Top minus random & & & & $-13.9$ pts & $-30.7$ to $+2.2$ \\
+Top-copied & 78 & 14,562 & 803 & 5.5\% & 1.4--10.7\% & 3.4\% & 1.4\% & 0.9\% \\
+Random ($\geq 5$) & 77 & 1,496 & 291 & 19.5\% & 4.2--36.0\% & 12.5\% & 4.2\% & 2.2\% \\
+Top minus random & & & & $-13.9$ pts & $-30.7$ to $+2.2$ & & & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[t]
-\centering\small
-\caption{Command-flag rate after removing the groups with the most flags (benchmark excluded).}
-\label{tab:rq2-conc}
-\begin{tabular}{lrrrr}
-\toprule
-Sample & Pooled & $-1$ group & $-3$ groups & $-5$ groups \\
-\midrule
-Top-copied & 5.5\% & 3.4\% & 1.4\% & 0.9\% \\
-Random & 19.5\% & 12.5\% & 4.2\% & 2.2\% \\
-\bottomrule
-\end{tabular}
-\end{table}
+\paragraph{How often copies add commands.} Table~\ref{tab:rq2-rates} shows that 5.5\% of modified copies of top-copied
+skills and 19.5\% in the random sample add a flagged command. These rates are not stable. They depend on the
+similarity threshold (top-copied 7.0\%, 5.5\%, 3.2\% at 0.5, 0.6, 0.8; random 21.0\%, 19.5\%, 11.5\%), and a few skill
+families drive them (led by \texttt{find-skills} with 314 flags and \texttt{skill-creator} with 231 in the
+top-copied sample, and \texttt{weather} and \texttt{hermes-agent} in the random sample). Without the five highest-flag groups the rates fall to 0.9\% and 2.2\%. The bootstrap interval for the
+difference between samples includes zero, so we find no reliable difference.
 
-\emph{How often copies add commands.} Table~\ref{tab:rq2-rates} shows that 5.5\% of modified copies of top-copied
-skills and 19.5\% in the random sample add a flagged command. These pooled rates are not stable. The rate depends on
-the similarity threshold (top-copied 7.0\%, 5.5\%, 3.2\% at 0.5, 0.6, 0.8; random 21.0\%, 19.5\%, 11.5\%), and a few
-skill families drive it (Table~\ref{tab:rq2-conc}): in the top-copied sample \texttt{find-skills} (314 flags),
-\texttt{skill-creator} (231), \texttt{pdf}, \texttt{pptx} and \texttt{xlsx} carry most flags, and in the random sample
-\texttt{weather} and \texttt{hermes-agent} do. Without the five highest-flag groups the rates fall to 0.9\% and 2.2\%.
-The flagged copies are also repetitive: they contain 556 unique (skill, line) pairs for top-copied and 245 for random.
-The bootstrap interval for the difference between samples includes zero, so we find no reliable difference.
+\paragraph{What the flags are.} Most flagged lines are documentation or setup. Of 100 unique command lines flagged under the
+earliest-dated parent (first 7 parts), 82 were genuine command additions (62 low-risk setup, 9 meaningful changes, 11 suspicious: 10
+from the malware benchmark and one beacon that sends a hostname to a lookalike domain), and 18 were false positives. Of 30 unique URL flags, none was suspicious (26 were attribution or
+documentation links). Raw flag rates therefore
+overstate risk.
 
-\emph{What the flags are.} Most flagged lines are documentation or setup, such as \texttt{npx skills add} instructions,
-\texttt{pip install} lines and local \texttt{curl} calls. Of 100 unique command lines flagged under the
-earliest-dated parent (first 7 parts), 82 were genuine command additions, of which 62 were low-risk setup, 9 meaningful
-changes and 11 suspicious (10 from the malware benchmark and one beacon that sends a hostname to a lookalike domain);
-18 were false positives, such as a metadata line declaring \texttt{curl} as a required binary. Of 30 unique URL flags,
-26 were attribution or documentation links, 4 pointed to a new external resource, and none was suspicious. Raw flag
-rates therefore overstate risk.
-
-\emph{Campaign.} The parent-free scan found 283 contents outside the benchmark with an obfuscated base64-to-shell
+\paragraph{Campaign.} The parent-free scan found 283 contents outside the benchmark with an obfuscated base64-to-shell
 pattern. At least 123 of them, in 19 repositories and 38 skill names, carry a templated fake-dependency notice that
-tells the reader to copy and execute a command; the dependency name changes between skills, the structure does not.
+tells the reader to copy and execute a command.
 For 93 of 253 checked payload contents a near-identical clean same-name copy exists, and 3 differ by only three added
-lines. Several host repositories are mirrors or collections, so they are not necessarily authors.
+lines. Several host repositories are mirrors, so they are not necessarily the authors.
 
-\emph{Which version came first.} We could not establish direction. Commit dates exist for 3 of the 93 payload--clean
-pairs; by repository creation date, a weak proxy, 60 pairs are equal, 18 have the payload later and 15 earlier. Under
-other parent rules (first 7 parts), the top-copied rate ranged from 0.95\% to 1.66\% and the random rate from 0.27\%
-to 1.6\%, so the parent rule alone changes the rate.
+\paragraph{Which version came first.} We could not tell: only 3 of the 93 payload-clean pairs have commit dates, and
+by repository creation date, a weak proxy, 60 are equal, 18 have the payload later and 15 earlier. The parent
+rule alone also moves the rate: under other rules (first 7 parts) the top-copied rate ranged from 0.9\% to 1.7\% and the random
+rate from 0.3\% to 1.6\%.
 
 \textbf{RQ2 answer:} Modified copies that add an obfuscated execution step exist (a templated lure in at least 123
-contents across 19 repositories, 93 of 253 with a clean sibling), but the share of modified copies that add commands
-is unstable (0.9\% to 19.5\%, driven by a few skill families), shows no reliable difference between top-copied and
-random skills, and we could not show which version came first.
+contents), but the share of modified copies that add commands is unstable (0.9\% to 19.5\%), shows no reliable
+difference between top-copied and random skills, and we could not show which version came first.

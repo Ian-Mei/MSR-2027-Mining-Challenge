@@ -1,8 +1,40 @@
-% OWNER: TBD (shared). BUDGET: 0.75 page.
+% OWNER: Ethan (shared). BUDGET: 0.75 page.
 % NEEDS (rubric, MSR): dataset name, how we selected, filtered and processed it, and how many data points each
-% analysis is based on. Ask each RQ owner for their counts (or read them from their method file).
+% analysis is based on. Counts are copied from each RQ's method file.
 \subsection{Dataset}
 \label{sec:data}
-We use GitSkills~\cite{gitskills} (July 2026 collection), via its Hugging Face Parquet mirror at revision
-\texttt{ebab174}. \todo{Tables used, filters (e.g., \texttt{history\_fetched = 1}), how many skills and repos
-each analysis keeps and skips.}
+\paragraph{GitSkills.} We use only GitSkills~\cite{gitskills}, through its Hugging Face mirror pinned to revision
+\texttt{ebab174}. We use three of its tables: \texttt{artifacts} has one row per \texttt{SKILL.md} file (3,797,117 rows in 282,200
+repositories) with its text, location, parsed name and, for some files, first and last commit dates;
+\texttt{artifact\_siblings} lists the other files in each skill's folder, including bundled scripts; and
+\texttt{repos} gives repository data such as creation date and last push. We query them with DuckDB. We take July 9, 2026, the date GitSkills found the files, as the snapshot date.
+
+\paragraph{Files, distinct skills and copies.} The same skill often appears in many repositories. GitSkills stores
+a hash of each file's content, so identical files share a hash; the 3.8 million files have 1,877,981 distinct
+contents. Unless explicitly stated otherwise, a \emph{skill} is one distinct content, and its \emph{copy count} is the number of
+files with that content.
+
+\paragraph{Filtering.} GitSkills fetched commit history for only 458,473 files (in 113,824 repositories), almost all
+of them in the standard skill folders. RQ1 needs to know when a skill last changed, so it keeps only these files
+(\texttt{history\_fetched = 1}) and skips the other 3,338,569. RQ2 and RQ3 do not need dates for their main
+measures, so they use all files. All analysis is static, so we never run, decode or download anything found in the
+dataset. Table~\ref{tab:data-points} lists the data each analysis is based on.
+
+\begin{table}[H] % stays right after Filtering, before 3.2
+  \centering
+  \small
+  \caption{Data points behind each analysis. ``History'' means GitSkills fetched the file's commit history.}
+  \label{tab:data-points}
+  \begin{tabular}{llr}
+    \toprule
+    Analysis & Data kept & Data points \\
+    \midrule
+    RQ1 repo staleness & Files with history & 458,473 files (181,875 $\geq$ 3 months old) \\
+    RQ1 outdated copies & Exact copies of 4 popular sources & 28,776 (repository, skill) pairs \\
+    RQ1 retired AI models & Distinct skills with history & 458,137 (11,601 name a model) \\
+    RQ1 tool staleness & Distinct skills naming a tool version & 16,137 skills, 25,150 mentions \\
+    RQ2 modified copies & Top-100 / random-100 contents & 78 / 77 groups, 14,562 / 1,496 copies \\
+    RQ3 bundled scripts & All distinct skills & 1,877,981 (222,766 with scripts) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,56 +1,67 @@
-% OWNER: TBD (shared) writes the opening (what the results mean together); each RQ owner writes their threats
+% OWNER: Ethan (shared) writes the opening (what the results mean together); each RQ owner writes their threats
 % paragraph between their markers. BUDGET: 1.0 page.
 % NEEDS (rubric): what the results mean; credible threats (data bias, measurement error, confounders, sample
 % size) and what we did to mitigate each.
-\todo{What the results mean, across RQs.}
+\paragraph{Skills are written once and rarely revisited.} A skill is typically added to a repository and then
+left alone (RQ1). Skills that name an end-of-life tool version were
+usually outdated already at their last edit, which points to the moment of writing, not later neglect, perhaps because
+authors reuse versions from older examples or from the AI model that helped write the skill. Because an agent follows the text as written, an outdated version in a skill becomes an
+outdated version installed on a user's machine.
+
+\paragraph{Copying spreads both problems and power.} Heavily copied skills are more often stale (RQ1), and the
+most-copied skills more often ship scripts that change the system or use the network (RQ3). The risk from edited
+copies is real but narrow (RQ2): most added commands are ordinary setup steps in a few skill families, and the
+clearly suspicious cases form one repeated pattern.
+
+\paragraph{Implications.} Skill authors should name versions that are still supported, or avoid exact versions
+when any recent one will do, and say where a copied skill came from. Agent platforms should give skills what
+software packages already have: a record of where a skill came from, a way to learn that the source has changed,
+and simple static checks (end-of-life versions, encoded shell commands, network-using scripts) before an agent
+loads a skill. For researchers, copy direction is the main missing piece.
 
 \subsection{Threats to Validity}
 % --- RQ1 repo staleness (Ian) ---
 \paragraph{RQ1 repo staleness.} \emph{Measurement.} \texttt{pushed\_at} counts pushes to any branch, so a
-repository can look more active than its default branch, which overstates staleness. A repository that moved on
-does not prove a skill is wrong; the gap shows only that the skill was left untouched while its repository changed.
-Conversely, a skill in an abandoned repository keeps a small gap, so abandonment is not counted. \emph{Sample.}
-Commit history covers almost all skills in standard locations but only about 11\% of the others, so the sample is
-not random. The ecosystem is young: the 6-month rate rests on 14,940 skills and the 12-month rate on only 119, so we
-do not report the latter. A few repositories hold thousands of skills added in one commit; we report the share with
-each repository counted once (24.2\% instead of 30.2\%). \emph{Copies.} We study four popular sources, so the copy
-result describes those, not all copied skills; edited copies are excluded; and we know which version a copy holds
-but not when it was made. Two sources changed many skills just before the snapshot, so we also report the share for
-versions replaced more than 30 and 90 days earlier. \emph{Models.} Only exact dated IDs count, so the model share
-is a lower bound; dates apply to the vendors' own APIs; and two Gemini image previews have approximate shutdown
-dates, so we report the share without them (12.6\%).
+repository can look more active than its default branch, which overstates staleness. A gap shows only that the
+skill was left untouched while its repository changed, not that it is wrong, and abandoned repositories keep
+small gaps. \emph{Copies.} The copy result
+describes four popular sources, not all copied skills; edited copies are excluded; and we know which version a
+copy holds but not when it was made. \emph{Models.} Only exact dated IDs count, so the model share is a lower
+bound, and the shutdown dates apply to the vendors' own APIs.
 % --- end RQ1 repo staleness ---
 
 % --- RQ1 tool staleness (Ethan) ---
 % Newest-version rule wrongly un-flags multi-version support (e.g. "stay compatible with Python 3.9");
 % instruction labels come from one labeller.
-\paragraph{RQ1 tool staleness.} The main measurement risk is extraction error. Precision is 97\% over 200
-hand-labelled mentions but only 83\% for stale exact mentions (24 of 29, 95\% CI 66--92\%), so the stale shares may
-be somewhat high; this is one reason we give three measures instead of a single number. One person labelled both
-hand-checked samples, so we have no agreement score. The newest-version rule can miss skills that support several
-versions on purpose (``must still work on Python 3.9''), which pushes that measure down. We cover only 43 tools and
-only skills that write out a version number, so the true amount of tool staleness is likely higher. EOL dates were
-saved on December 13--14, 2026 and can change later. Finally, the copied group is small (968 judgeable skills) and
-is compared with all other skills rather than a random sample, so the gap shows an association, not a cause.
+\paragraph{RQ1 tool staleness.} Extraction precision is 97\% over 200 hand-labelled mentions but only 83\% for
+stale exact mentions (24 of 29, 95\% CI 66--92\%), so the stale shares may be somewhat high, which is why we give three
+measures. The newest-version rule can
+miss skills that support several versions on purpose (``must still work on Python 3.9''), which pushes that measure
+down. Covering only 43 tools and written-out versions makes our numbers a lower bound. EOL dates were saved on December 13--14, 2026 and can change. The copied-vs.-rest gap shows an
+association, not a cause.
 % --- end RQ1 tool staleness ---
 
 % --- RQ2 modified copies (Euba) ---
-\paragraph{RQ2 modified copies.} \emph{Reference version.} No registry records who copied whom, and commit history
-covers only about 12\% of files, so 93--100\% of modified copies are compared with an inferred reference version.
-``Added'' therefore means ``differs from the reference'', and dates do not show direction; we report this, test four
-parent rules on the first 7 parts (the rate moved by about a factor of two for top-copied), and call the result a
-reference, not an original. \emph{Measurement.} Regexes over-flag documentation and declared dependencies (18 of 100
-checked lines were false positives); we measured precision on samples but not recall, and the lure count is a lower
-bound. \emph{Sample.} 78 and 77 groups is small and clustered: five groups carry most flags, skills sharing a name are
-merged, and the pooled rate ranges from 0.9\% to 19.5\%. We report group-bootstrap intervals, leave-top-groups-out rates
-and three thresholds instead of one rate. \emph{Labels.} One labeller, with an LLM-assisted first pass and author
-spot-checks; the 782 flagged changes in the full run are unlabelled, and sensitivity and manual checks ran on the
-first 7 parts (about 48\% of rows, in crawl order). \emph{Scope.} We neither decoded nor ran any payload, so we make
-no claim about intent or harm, and the benchmark exclusion is name-based.
+\paragraph{RQ2 modified copies.} \emph{Reference version.} 93--100\% of modified copies are compared with an inferred
+reference, so ``added'' means ``differs from the reference'', not a change made by the copier; four parent rules
+moved the top-copied rate by about a factor of two. \emph{Measurement.} Regexes over-flag documentation
+and declared dependencies; we measured precision but not recall, and the lure count is a lower bound.
+\emph{Sample.} 78 and 77 groups is small and clustered, and skills sharing a name are merged, hence the
+group-bootstrap intervals and leave-top-groups-out rates. \emph{Labels.} Labels came from an LLM-assisted first pass
+with author spot-checks; the 782 flagged changes in the full run are unlabelled, and the sensitivity and manual checks
+ran on the first 7 parts (about 48\% of rows, in crawl order). \emph{Scope.} We
+neither decoded nor ran any payload, so we make no claim about intent or harm.
 % --- end RQ2 ---
 
 % --- RQ3 bundled scripts (Chloe) ---
 % --- end RQ3 ---
 
-% --- Shared threats (TBD): GitSkills coverage and snapshot date, history_fetched filter ---
+% --- Shared threats (Ethan): GitSkills coverage and snapshot date, history_fetched filter ---
+\paragraph{Shared threats.} \emph{One snapshot.} All results come from a single collection made in July 2026,
+so we see each skill at one point in time and cannot watch it change. \emph{Coverage.} GitSkills covers only public
+GitHub repositories. \emph{Non-random history.} Commit history exists for only about 12\% of files, mostly in standard locations,
+so the RQ1 sample is not random; for tool staleness, skills without history are more often stale, so RQ1 numbers
+are likely low rather than high. \emph{A young ecosystem.} Most skills are
+only a few months old, so RQ1 reports rates among skills old enough to be judged. \emph{Measurement.} Every RQ relies on static text patterns, checked on hand-labelled samples; each sample was
+labelled by one person, so we have no agreement score between labellers.
 % --- end shared ---

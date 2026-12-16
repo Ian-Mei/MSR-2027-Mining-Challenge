@@ -18,6 +18,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{float} % [H] keeps appendix floats under their heading
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption} % captions may be smaller than 11 pt (format rules)
 \usepackage{url}
 \usepackage{cite}
 \usepackage[hidelinks]{hyperref}
@@ -27,13 +29,19 @@
 \makeatletter
 \def\@seccntformat#1{\csname the#1\endcsname\csname secdot@#1\endcsname\quad}
 \def\secdot@section{.}
+% Tighter space above run-in paragraph headings (default 3.25ex) to fit the page limit; font and margins unchanged.
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.25ex \@plus .5ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
 \makeatother
+
+% Abstract at full text width and the normal 11 pt size (article's default is \small and indented),
+% with an unnumbered heading styled like the section headings.
+\renewenvironment{abstract}{\section*{\abstractname}}{\par}
 
 % Marks unfinished text in the PDF. The final PDF must contain no TODO.
 \newcommand{\todo}[1]{\textbf{[TODO: #1]}}
 
 \title{How Well Are Agent Skills Maintained? Staleness, Modified Copies and Bundled Scripts in GitSkills}
-\author{Ian Mei, Ethan Ryan, Euba Tafase, Chloe Le\\[2pt]
+\author{Ian Mei, Ethan Ryan, Euba Tafese, Chloe Le\\[2pt]
   \small CS 520, University of Massachusetts Amherst, Fall 2026}
 \date{December 2026}
 
@@ -86,6 +94,10 @@
 \section{Additional RQ1 Results}
 \label{sec:rq1-appendix}
 \input{sections/rq1_tool_appendix}
+
+\section{Additional RQ3 Results}
+\label{sec:rq3-appendix}
+\input{sections/rq3_appendix}
 
 \section{Contributions Statement}
 \label{sec:contributions}

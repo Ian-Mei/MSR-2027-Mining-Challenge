@@ -8,22 +8,24 @@
     versions count as not stale; wrote the RQ1 findings (\texttt{FINDINGS.md}), the RQ1 repo-staleness
     methodology and results sections with Tables~\ref{tab:rq1-repo} and~\ref{tab:rq1-copies}, and the RQ1
     related-work and threats paragraphs; made the RQ1 presentation slides.
-  \item \textbf{Ethan Ryan:} designed and implemented the RQ1 tool-staleness analysis
-    (\texttt{tool\_staleness.py}): version-extraction rules for 43 tools, the cached endoflife.date data
+  \item \textbf{Ethan Ryan:} built the RQ1 tool-staleness analysis (\texttt{tool\_staleness.py}):
+    version-extraction rules for 43 tools, the cached endoflife.date data
     (\texttt{eol\_cache.json}), the end-of-life stale share with the born/went-stale split and newest-version
     rule, technical lag, the copied-vs.-rest tests, and the all-skills robustness check; hand-labelled the
     200-mention precision sample and the 100-skill instruction sample; wrote the RQ1 tool-staleness findings
     and produced Table~\ref{tab:rq1-tool} and Figure~\ref{fig:rq1-tool-lag} (lag histogram); organized the
-    project docs and submission checklist (\texttt{docs/final\_submission.md}).
-    % TODO: add "wrote the RQ1 tool-staleness methodology and results sections" once written, plus any slide
-    % or presentation work.
-  \item \textbf{Euba Tafese:} designed and implemented the RQ2 analysis (\texttt{rq2\_full.py},
+    project docs and submission checklist; wrote the RQ1 tool-staleness
+    methodology and results sections, the abstract, introduction, dataset section
+    (Table~\ref{tab:data-points}), the related-work opening, the discussion opening and shared threats, and the
+    conclusion.
+    % TODO: add any slide or presentation work.
+  \item {\sloppy\textbf{Euba Tafese:} designed and implemented the RQ2 analysis (\texttt{rq2\_full.py},
     \texttt{refine\_full.py}, \texttt{bootstrap\_groups.py}, \texttt{flag\_concentration.py}, \texttt{campaign.py},
     \texttt{check\_parts.py}, \texttt{parent\_sensitivity.py}, \texttt{validation\_evidence.py}): grouping of exact and
     near-duplicate copies, reference-version selection, the diff and flag detector, group-bootstrap intervals, the
     parent-free obfuscated-pattern scan and the clean-sibling check; labelled the flagged samples (LLM-assisted first
     pass, spot-checked by me); wrote the RQ2 findings (\texttt{FINDINGS.md}), the RQ2 methodology and results sections
-    with Tables~\ref{tab:rq2-rates} and~\ref{tab:rq2-conc}, and the RQ2 related-work and threats paragraphs; made the
-    RQ2 presentation slides.
-  \item \textbf{Chloe:} Chloe: designed and implemented the RQ3 bundled-script static analysis pipeline (run.py, plot_figures.py), performed the 60-script manual audit (audit_labeled.csv), produced Tables~\ref{tab:rq3-extensions}--\ref{tab:rq3-tiers} and Figure~\ref{fig:rq3-tiers}, and wrote the RQ3 methodology, results, and threats sections.
+    with Table~\ref{tab:rq2-rates}, and the RQ2 related-work and threats paragraphs; made the
+    RQ2 presentation slides.\par}
+  \item \textbf{Chloe Le:} designed and implemented the RQ3 bundled-script static analysis pipeline (\texttt{run.py}, \texttt{plot\_figures.py}), performed the 60-script manual audit (\texttt{audit\_labeled.csv}), produced Tables~\ref{tab:rq3-tiers} and~\ref{tab:rq3-extensions} and Figure~\ref{fig:rq3-tiers}, and wrote the RQ3 methodology, results, and threats sections.
 \end{itemize}

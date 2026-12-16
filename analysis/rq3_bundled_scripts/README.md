@@ -39,6 +39,17 @@ table.
 - `audit_labeled.csv`: Manually audited stratified sample of 60 scripts (20 per tier) with ground-truth `manual_category` labels and error notes.
 - `FINDINGS.md`: Summary of RQ3 findings, tables, statistical tests, audit results, and threats to validity.
 
+## Reproducibility
+
+- Both DuckDB queries in `run.py` use `ORDER BY`, so the seeded random sample (`SEED = 42`) and the audit reservoir
+  sample are identical on every run. Without a fixed order, DuckDB's multithreaded scans return rows in a different
+  order each run and the same seed picks different skills.
+- The reported numbers were produced with Python 3.14 (the repo `.venv`). Python scripts are classified with
+  `ast.parse`, whose accepted syntax changes between Python versions, so another version can move a handful of skills
+  between tiers.
+- `audit_sample.csv` from the current code is not the sample Chloe hand-labelled (that sample came from an unordered
+  run). The reported audit agreement is computed from the committed `audit_labeled.csv`, so it does not change.
+
 ## Outputs (in `results/rq3_bundled_scripts/`)
 
 List every file your script writes. Which report table or figure each becomes goes in the
@@ -54,6 +65,7 @@ List every file your script writes. Which report table or figure each becomes go
 | `audit_sample.csv` | Deterministic (`SEED=42`) stratified 60-script sample exported for manual auditing |
 | `audit_agreement.csv` | Overall accuracy, Cohen's $\kappa$, and per-tier precision/recall comparing classifier predictions against `audit_labeled.csv` |
 | `rq3_tier_breakdown.png` | Horizontal bar chart of scripted skills by highest capability tier (also `_transparent.png` for slides) |
+| `rq3_tier_breakdown_paper.pdf` | Report version of the tier chart (grayscale, Computer Modern font); copied to `paper/figures/` for Figure `fig:rq3-tiers` |
 | `rq3_top_vs_random.png` | Grouped bar chart comparing script bundling rates in top-1% copied skills vs. random sample |
 | `rq3_script_extensions.png` | Bar chart of distinct skills bundling the top script extensions |
 | `rq3_copy_spread_by_tier.png` | Log-scale box plot of copy counts per distinct skill across capability tiers |
