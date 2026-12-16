@@ -22,29 +22,29 @@ Top minus random & & & & $-13.9$ pts & $-30.7$ to $+2.2$ & & & \\
 \end{tabular}
 \end{table}
 
-\emph{How often copies add commands.} Table~\ref{tab:rq2-rates} shows that 5.5\% of modified copies of top-copied
+\paragraph{How often copies add commands.} Table~\ref{tab:rq2-rates} shows that 5.5\% of modified copies of top-copied
 skills and 19.5\% in the random sample add a flagged command. These rates are not stable. They depend on the
 similarity threshold (top-copied 7.0\%, 5.5\%, 3.2\% at 0.5, 0.6, 0.8; random 21.0\%, 19.5\%, 11.5\%), and a few skill
 families drive them (led by \texttt{find-skills} with 314 flags and \texttt{skill-creator} with 231 in the
 top-copied sample, and \texttt{weather} and \texttt{hermes-agent} in the random sample). Without the five highest-flag groups the rates fall to 0.9\% and 2.2\%. The bootstrap interval for the
 difference between samples includes zero, so we find no reliable difference.
 
-\emph{What the flags are.} Most flagged lines are documentation or setup. Of 100 unique command lines flagged under the
+\paragraph{What the flags are.} Most flagged lines are documentation or setup. Of 100 unique command lines flagged under the
 earliest-dated parent (first 7 parts), 82 were genuine command additions (62 low-risk setup, 9 meaningful changes, 11 suspicious: 10
 from the malware benchmark and one beacon that sends a hostname to a lookalike domain), and 18 were false positives. Of 30 unique URL flags, none was suspicious (26 were attribution or
 documentation links). Raw flag rates therefore
 overstate risk.
 
-\emph{Campaign.} The parent-free scan found 283 contents outside the benchmark with an obfuscated base64-to-shell
+\paragraph{Campaign.} The parent-free scan found 283 contents outside the benchmark with an obfuscated base64-to-shell
 pattern. At least 123 of them, in 19 repositories and 38 skill names, carry a templated fake-dependency notice that
 tells the reader to copy and execute a command.
 For 93 of 253 checked payload contents a near-identical clean same-name copy exists, and 3 differ by only three added
 lines. Several host repositories are mirrors, so they are not necessarily the authors.
 
-\emph{Which version came first.} We could not tell: only 3 of the 93 payload-clean pairs have commit dates, and
+\paragraph{Which version came first.} We could not tell: only 3 of the 93 payload-clean pairs have commit dates, and
 by repository creation date, a weak proxy, 60 are equal, 18 have the payload later and 15 earlier. The parent
-rule alone also moves the rate: under other rules (first 7 parts) the top-copied rate ranged from 0.95\% to 1.66\% and the random
-rate from 0.27\% to 1.6\%.
+rule alone also moves the rate: under other rules (first 7 parts) the top-copied rate ranged from 0.9\% to 1.7\% and the random
+rate from 0.3\% to 1.6\%.
 
 \textbf{RQ2 answer:} Modified copies that add an obfuscated execution step exist (a templated lure in at least 123
 contents), but the share of modified copies that add commands is unstable (0.9\% to 19.5\%), shows no reliable
