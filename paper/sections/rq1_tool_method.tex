@@ -12,12 +12,10 @@
 \subsubsection{Tool staleness}
 \label{sec:rq1-tool-method}
 Skills often tell an agent which version of a tool to use, for example ``use Node 18'' or a Dockerfile line
-\texttt{FROM python:3.9}. A skill that names a version past its end of life
-(EOL), the date its maintainers stop fixing bugs and security problems, steers the agent toward unsupported
-software.
+\texttt{FROM python:3.9}. A skill that names a version past its end of life (EOL) points the agent toward unsupported software. EOL is the date after which the maintainers stop fixing bugs and security issues.
 
 \paragraph{Skills and mentions.} In the 458,137 distinct skills with commit history we search the text for exact versions of 43
-popular tools tracked by endoflife.date, such as Python, Node.js and PostgreSQL. Each tool has fixed text patterns
+popular tools tracked by the endoflife.date API, such as Python, Node.js and PostgreSQL. Each tool has fixed text patterns
 (``Python 3.9'', \texttt{node:20}, ``Django 4.2''). 17,615 skills name an exact version of a tracked tool. We can
 judge 16,137 of them (the other 1,478 name only React, which publishes no EOL dates). These 16,137 skills, with
 25,150 exact mentions, are our data points.

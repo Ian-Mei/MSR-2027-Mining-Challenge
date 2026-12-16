@@ -15,19 +15,16 @@ user's machine. Because the agent, not a person, carries out the instructions, s
 
 We study both concerns using GitSkills~\cite{gitskills}, the dataset of the MSR 2027 Mining Challenge: 3.8
 million \texttt{SKILL.md} files (1.9 million distinct contents) from 282,200 public GitHub repositories, collected
-in July 2026. Our research questions are the three the challenge lists under its direction 5, ``Maintenance and
-trust'':
+in July 2026. Our research questions are as follows:
 
 \begin{itemize}\setlength{\itemsep}{1pt}
-  \item \textbf{RQ1:} How often do skills become outdated relative to the projects and tools they describe? We
-    compare each skill with its repository, its copy source, and the tool versions and AI models it names.
+  \item \textbf{RQ1:} How often do skills become outdated relative to the projects and tools they describe? 
   \item \textbf{RQ2:} Do modified copies of widely reused skills introduce command execution or network access
-    absent from the original? We compare edited copies with a reference version and flag added commands and links.
-  \item \textbf{RQ3:} How often do skills bundle executable files, and how widely are these skills copied? We sort
-    bundled scripts, without running them, by what they can do and compare how often each kind is copied.
+    absent from the original? 
+  \item \textbf{RQ3:} How often do skills bundle executable files, and how widely are these skills copied? 
 \end{itemize}
 
-\paragraph{What we found.} \emph{RQ1: skills are rarely updated once added.} Among skills at least three months
+\paragraph{What we found:} \emph{RQ1: skills are rarely updated once added.} Among skills at least three months
 old, 3 in 10 were left untouched while their repository kept changing, and 59\% of exact copies of four popular
 skill collections hold a version their source has replaced. An estimated 16.5\% of skills that name a tool version
 tell the agent to use one past its end of life, mostly already at their last edit, and 16\% of skills that name an
@@ -37,9 +34,3 @@ but the share of edited copies that add commands ranges from 0.9\% to 19.5\% dep
 could not tell which version came first. \emph{RQ3: bundled scripts are common and often powerful.} 11.9\% of
 distinct skills ship a script, 77\% of those can change the system or use the network, and such skills are more
 common among the 1\% most-copied skills than in a random sample.
-
-\paragraph{Contributions.} (1) A measurement of how far skills fall behind their repositories, copy
-sources, and the tools and models they name. (2) A method for comparing edited copies with a reference version
-when no registry records their history, and evidence of an encoded-command pattern spread through copies. (3) A
-static classification of 1.2 million bundled script files by what they can do. (4) A replication package with all
-scripts and hand-labelled samples.

@@ -320,6 +320,7 @@ def main() -> None:
         SELECT p.*, c.copy_count, c.repo_count
         FROM primary_rows p
         JOIN copies c USING (file_sha)
+        ORDER BY file_sha  -- fixed row order so the seeded random sample is reproducible
     """).df()
 
     n_distinct = len(skills_df)
@@ -360,6 +361,7 @@ def main() -> None:
             FROM read_parquet('{part.as_posix()}')
             WHERE entry_type = 'file'
               AND ({ext_filter_sql})
+            ORDER BY repo_full_name, artifact_path, entry_name  -- fixed order so the audit reservoir sample is reproducible
         """).fetchall()
 
         for repo, artifact_path, entry_name, content, skipped_reason in rows:

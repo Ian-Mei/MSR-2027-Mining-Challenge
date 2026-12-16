@@ -11,13 +11,13 @@ repositories) with its text, location, parsed name and, for some files, first an
 
 \paragraph{Files, distinct skills and copies.} The same skill often appears in many repositories. GitSkills stores
 a hash of each file's content, so identical files share a hash; the 3.8 million files have 1,877,981 distinct
-contents. Unless we say otherwise, a \emph{skill} is one distinct content, and its \emph{copy count} is the number of
+contents. Unless explicitly stated otherwise, a \emph{skill} is one distinct content, and its \emph{copy count} is the number of
 files with that content.
 
 \paragraph{Filtering.} GitSkills fetched commit history for only 458,473 files (in 113,824 repositories), almost all
 of them in the standard skill folders. RQ1 needs to know when a skill last changed, so it keeps only these files
 (\texttt{history\_fetched = 1}) and skips the other 3,338,569. RQ2 and RQ3 do not need dates for their main
-measures, so they use all files. All analysis is static: we never run, decode or download anything found in the
+measures, so they use all files. All analysis is static, so we never run, decode or download anything found in the
 dataset. Table~\ref{tab:data-points} lists the data each analysis is based on.
 
 \begin{table}[t]
