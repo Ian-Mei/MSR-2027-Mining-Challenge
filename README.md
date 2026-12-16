@@ -51,6 +51,7 @@ clone, macOS):
 python -m venv .venv
 source .venv/bin/activate          # macOS/Linux; on Windows Git Bash use .venv/Scripts/activate
 pip install -r requirements.txt
+export PYTHONUTF8=1                # Windows only: skill text has emoji that the default console encoding cannot print
 ```
 
 `requirements.txt` gives minimum versions; `requirements-lock.txt` pins the exact versions of the environment that
@@ -126,6 +127,7 @@ Every table and figure in the report, and where it comes from:
 
 | Report item                                                                      | Script                                                  | Output file                                                |
 | -------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
+| Table `tab:data-points` (data points per analysis)                               | each RQ's scripts below                                 | `repo_staleness_summary.csv`, `repo_staleness_age_conditioned.csv`, `copy_lag_summary.csv`, `model_staleness_summary.csv`, `tool_staleness_summary.csv` (RQ1); `full_summary.csv` (RQ2); `copy_spread_summary.csv` (RQ3) |
 | Table `tab:rq1-repo` (RQ1 repo staleness, all-skills column)                     | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_staleness_summary.csv`         |
 | Table `tab:rq1-repo` (old-enough and each-repo-once columns)                     | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_staleness_age_conditioned.csv` |
 | Not in report (RQ1 gap histogram)                                                | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_gap_hist.png`                  |
