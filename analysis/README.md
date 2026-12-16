@@ -1,29 +1,13 @@
-# Analysis workspaces
+# Analysis
 
-One folder per research question. Each owner works in their own folder, so nobody edits the same files.
+One folder per research question. Run every script from the repo root; outputs go to `results/<folder>/`
+(git-ignored). Each folder's README describes the method, the scripts, the committed input files and every output.
+Which report table or figure each output becomes is in the [root README](../README.md#reproducing-the-results).
 
-| Folder | RQ | Owner(s) |
+| Folder | RQ | Scripts |
 | --- | --- | --- |
-| [rq1_staleness/](rq1_staleness/) | How often do skills become outdated? | Ian, Ethan |
-| [rq2_modified_copies/](rq2_modified_copies/) | Do modified copies add command execution or network access? | Euba |
-| [rq3_bundled_scripts/](rq3_bundled_scripts/) | How often do skills bundle executables, and how far do they spread? | Chloe |
+| [rq1_staleness/](rq1_staleness/) | RQ1: How often do skills become outdated relative to the projects and tools they describe? | `run.py`, `tool_staleness.py`, `copy_lag.py`, `model_staleness.py` |
+| [rq2_modified_copies/](rq2_modified_copies/) | RQ2: Do modified copies of widely reused skills introduce command execution or network access absent from the original? | `rq2_full.py`, `refine_full.py`, `bootstrap_groups.py`, `flag_concentration.py`, `campaign.py`, `check_parts.py`, `parent_sensitivity.py`, `validation_evidence.py` |
+| [rq3_bundled_scripts/](rq3_bundled_scripts/) | RQ3: How often do skills bundle executable files, and how widely are these skills copied? | `run.py`, `plot_figures.py` |
 
-## Rules
-
-- **Your folder is yours.** Put scripts, notebooks and notes for your RQ there.
-- **Shared code goes in `src/gitskills/`** (for example, commit-date helpers that both RQ1 and RQ2 use).
-  Tell the team in chat before you change a shared function.
-- **Outputs go in `results/<rq folder>/`**, which git ignores. Every table or chart must be reproducible by
-  running a script in your folder.
-- **Clear notebook outputs before committing.**
-- **Never run a script from the dataset.** Static analysis only (see risks in [docs/project_plan.md](../docs/project_plan.md)).
-- Work on a branch named after your RQ (for example `rq2`), and open a PR into `main` when something works.
-  Everything in the report must end up on `main`: the graders check the replication package.
-- **Replication package rule:** every number, table and figure in the report must come from your `run.py` (or a
-  script next to it). List each file it writes in your folder's README under "Outputs", and add each report table
-  or figure to the reproduction table in the [root README](../README.md#reproducing-the-results). Copy final
-  figures into `paper/figures/`.
-
-## Final submission
-
-Requirements, RQ status and the checklist for the report, slides and replication package: [docs/final_submission.md](../docs/final_submission.md).
+Static analysis only: no script from the dataset is ever executed.

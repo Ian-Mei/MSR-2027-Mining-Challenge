@@ -11,11 +11,10 @@ direction 5 (maintenance and trust) of the
 - **RQ2**: Do modified copies of widely reused skills introduce command execution or network access absent from the original?
 - **RQ3**: How often do skills bundle executable files, and how widely are these skills copied?
 
-## Documents
+## Report
 
-- Final report source: [paper/main.tex](paper/main.tex)
-- Course requirements, grading, RQ status and submission checklist: [docs/final_submission.md](docs/final_submission.md)
-- Project plan and changes since: [docs/project_plan.md](docs/project_plan.md)
+The report source is [paper/main.tex](paper/main.tex) (sections in `paper/sections/`, figures in `paper/figures/`).
+Build it with `cd paper && latexmk -pdf main.tex`.
 
 ## Dataset
 
@@ -40,7 +39,7 @@ Tables:
 ## Setup
 
 Tested with Python 3.14 on macOS. Needs about 13 GB of free disk for the full download. RAM and runtime (fresh
-clone, macOS): 
+clone, macOS):
 
 - tool_staleness.py: about 1.5 min and 3.9 GB peak memory; with --all-skills, about 4 min and 4.4 GB.
 - rq2_modified_copies/rq2_full.py: about 16 min and 2.6 GB peak memory.
@@ -56,6 +55,9 @@ python -m venv .venv
 source .venv/bin/activate          # macOS/Linux; on Windows Git Bash use .venv/Scripts/activate
 pip install -r requirements.txt
 ```
+
+`requirements.txt` gives minimum versions; `requirements-lock.txt` pins the exact versions of the environment that
+produced the reported results (`pip install -r requirements-lock.txt` to match it).
 
 ## Obtaining the data
 
@@ -101,7 +103,7 @@ python analysis/rq2_modified_copies/bootstrap_groups.py | tee results/rq2_modifi
 python analysis/rq2_modified_copies/flag_concentration.py | tee results/rq2_modified_copies/flag_concentration.log
 python analysis/rq2_modified_copies/campaign.py | tee results/rq2_modified_copies/campaign.log           # needs artifacts; runs five steps in order
 python analysis/rq2_modified_copies/check_parts.py | tee results/rq2_modified_copies/check_parts.log     # needs artifacts
-python analysis/rq2_modified_copies/parent_sensitivity.py   # report numbers come from the first 7 of 31 parts (see note)
+python analysis/rq2_modified_copies/parent_sensitivity.py   # report numbers come from the first 7 of 31 parts (see note below)
 python analysis/rq2_modified_copies/validation_evidence.py  # same; prints evidence for the manual labels
 python analysis/rq3_bundled_scripts/run.py          # needs artifacts, artifact_siblings; audit labels in audit_labeled.csv
 python analysis/rq3_bundled_scripts/plot_figures.py # regenerates RQ3 figures from results/rq3_bundled_scripts/
@@ -140,20 +142,24 @@ Every table and figure in the report, and where it comes from:
 | Text, Results RQ3 (top 1% copied vs. random sample)                                 | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/top_vs_random_comparison.csv` |
 | Text, Results RQ3 (Mann-Whitney U, Kruskal-Wallis, Chi-square tests)                | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/statistical_tests.csv`        |
 | Text, Methodology RQ3 (60-script manual audit accuracy & Cohen's kappa)             | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/audit_agreement.csv`          |
-| Figure `fig:rq3-tiers` (committed copy `paper/figures/rq3_tier_breakdown_paper.pdf`) | `analysis/rq3_bundled_scripts/plot_figures.py` | `results/rq3_bundled_scripts/rq3_tier_breakdown_paper.pdf` |                                              
+| Figure `fig:rq3-tiers` (committed copy `paper/figures/rq3_tier_breakdown_paper.pdf`) | `analysis/rq3_bundled_scripts/plot_figures.py` | `results/rq3_bundled_scripts/rq3_tier_breakdown_paper.pdf` |
+
+Note: the report's parent-rule sensitivity and manual-check numbers for RQ2 (`parent_sensitivity.py`,
+`validation_evidence.py`) were produced with only the first 7 of 31 `artifacts` parts downloaded
+(`python scripts/download_data.py --tables artifacts --parts 7`, about 48% of rows). Run them on that slice to
+reproduce the reported values; on the full download the numbers differ.
 
 To build the report: `cd paper && latexmk -pdf main.tex`.
 
 ## Layout
 
 ```
-docs/        project plan, final submission requirements and checklist
-scripts/     data download and one-off analysis scripts
-src/gitskills/   shared code (DuckDB loader, helpers)
-analysis/    one workspace per RQ (rq1_staleness, rq2_modified_copies, rq3_bundled_scripts); see analysis/README.md
-paper/       LaTeX source for the final report (figures in paper/figures/)
-data/        downloaded dataset (git-ignored)
-results/     generated tables and figures (git-ignored; copy final figures to paper/figures/)
+scripts/         data download (download_data.py) and a quick look at the data (explore.py)
+src/gitskills/   shared code (DuckDB loader, paths)
+analysis/        one folder per RQ (rq1_staleness, rq2_modified_copies, rq3_bundled_scripts); see analysis/README.md
+paper/           LaTeX source of the report (sections/, figures/, refs.bib)
+data/            downloaded dataset (git-ignored)
+results/         generated tables and figures (git-ignored; final figures are copied to paper/figures/)
 ```
 
 ## Team

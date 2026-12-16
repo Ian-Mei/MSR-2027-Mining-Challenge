@@ -1,16 +1,13 @@
 # RQ1: Staleness
 
-**Owners:** Ian, Ethan
-
 **Question:** How often do skills become outdated relative to the projects and tools they describe?
-Planned experiment: [project plan](../../docs/project_plan.md#experiments).
 
-## Split
+## Method
 
-- **Ian: repo staleness.** Gap between a skill's last commit (`artifacts.last_commit_at`) and its repo's last push
-  (`repos.pushed_at`). Note for threats to validity: `pushed_at` changes on a push to any branch, so it can
+- **Repo staleness.** Gap between a skill's last commit (`artifacts.last_commit_at`) and its repo's last push
+  (`repos.pushed_at`). Caveat: `pushed_at` changes on a push to any branch, so it can
   overstate activity on the default branch.
-- **Ethan: tool staleness.** Extract versioned tool mentions from skill text (e.g. "Python 3.8", `node@16`,
+- **Tool staleness.** Extract versioned tool mentions from skill text (e.g. "Python 3.8", `node@16`,
   `django==3.2`) for the tools covered by [endoflife.date](https://endoflife.date), which gives release and
   end-of-life (EOL) dates per release cycle. Responses are cached to a committed JSON file so results repeat.
   Mentions with no version are excluded.
@@ -31,56 +28,18 @@ Planned experiment: [project plan](../../docs/project_plan.md#experiments).
   - **Secondary measure: technical lag in days.** Days between the release of the mentioned version and the newest
     release of that tool at the snapshot (technical lag, Gonzalez-Barahona et al. 2017; libyears, Cox et al. 2015).
     A continuous measure, compared with a Mann-Whitney U test.
-  - **Backups, only if time allows:** (a) majors behind (mentioned major older than the latest major released by
-    the snapshot), as a sensitivity check; (b) deprecated identifiers: a hand-picked list of retired names with
-    retirement dates (old LLM model IDs, `actions/checkout@v2`, `docker-compose` v1, `create-react-app`), which
-    catches staleness in skills that give no version number.
+  - **Majors behind** (mentioned major older than the latest major released by the snapshot) is reported as a
+    sensitivity check.
+- **Outdated copies.** Exact copies of skills from four popular source repos, compared with the source's current
+  version of the same skill (`copy_lag.py`).
+- **Retired AI models.** Skills that name an AI model ID that was shut down by the snapshot (`model_staleness.py`).
 
-## Done when
+## Limitations
 
-This answers the TA's mid-point question, "How will you know when you are done?".
-
-Tool staleness (Ethan) is done when:
-
-- Extraction precision is measured on a hand-labelled random sample of mentions (done: 97%, n = 200)
-- The EOL stale share at the snapshot is reported under three measures (any mention, newest-version rule,
-  instructs an EOL version with a 95% CI), with the born-stale vs. went-stale split
-- Technical lag in days is reported, with a histogram
-- Copied (10+) vs. rest is compared with a statistical test (Fisher's exact, Mann-Whitney U)
-- Every number in `FINDINGS.md` and the report comes from `tool_staleness.py` outputs
-
-Repo staleness (Ian) is done when:
-
-- The gap between each skill's last commit and its repo's last push is computed for every skill with history,
-  with the number of skills and repos used (done: 458,473 skills, 113,824 repos)
-- The stale share is reported at 3, 6 and 12 months, overall and by location class (done)
-- An age-conditioned stale share is reported, counting only skills old enough to reach each threshold (done)
-- Copied vs. rest is compared with a statistical test (to do)
-- Every number in `FINDINGS.md` and the report comes from `run.py` outputs
-
-## Tasks
-
-- [x] Filter to `history_fetched = 1`; record how many skills are skipped (printed by `run.py`; repo count not yet)
-- [x] Repo staleness: gap between the skill's last edit and the repo's last push
-- [x] Define "outdated" with explicit thresholds (3, 6 and 12 months) and report each, by location class
-- [x] Age-conditioned stale rate (only skills old enough to reach each threshold), to handle right-censoring
-- [x] Tool mentions: extraction rules for 43 endoflife.date tools (18, plus 25 added 2026-12-14), exact vs. minimum versions
-- [x] Tool mentions: hand-label `precision_sample.csv` (200 mentions), save as `precision_labels.csv`
-- [x] Newest-version rule (stale only if no newer version of the same tool in the skill), reported next to any-mention
-- [x] Instruction check: hand-label `instruction_sample.csv` (100 stale skills), save as `instruction_labels.csv`
-- [x] Cache endoflife.date release and EOL dates to a committed file (`eol_cache.json`)
-- [x] Tool staleness (primary): share of skills mentioning a version past EOL at the snapshot, split into born stale and went stale
-- [x] Tool staleness (secondary): technical lag in days per mention
-- [x] Copied skills (same content 10+ times) vs. all other skills, reported separately
-- [x] Statistical tests for copied vs. rest (Fisher's exact on EOL stale rate, Mann-Whitney U on per-skill max lag)
-- [x] Backup: majors behind as a sensitivity check
-- [x] Robustness: stale rate on all 1,877,981 distinct skills (`--all-skills`), with vs. without history (chi-square)
-- [x] Backup: retired AI model IDs (`model_staleness.py`)
-- [ ] Backup, if time allows: other deprecated identifiers (`actions/checkout@v2`, `docker-compose` v1, etc.)
-- [x] Outdated copies: exact copies of skills from four popular repos vs. the source's current version (`copy_lag.py`)
-- [ ] Check the 60 labels in `model_labels.csv` by hand (first pass was made by Claude)
-- [x] `FINDINGS.md`: answer, numbers, charts, threats to validity (both halves done)
-- [ ] Repo staleness: copied vs. rest with a statistical test
+- Repo staleness has no copied-vs-rest statistical test.
+- The first pass of the 60 labels in `model_labels.csv` was made with an LLM (Claude) and was not fully re-checked
+  by hand.
+- Other deprecated identifiers (`actions/checkout@v2`, `docker-compose` v1, and so on) are not covered.
 
 ## Files
 
@@ -117,8 +76,8 @@ Repo staleness (Ian) is done when:
     so the chi-square test compares the two disjoint groups, with history vs. without history; the "with history"
     rows equal the main run.
 - `eol_cache.json`: endoflife.date data (API v1) for the 43 products, with fetch date and schema version; the 25 products added later carry their fetch date under `added` (committed).
-- `precision_labels.csv`: hand-labelled copy of `precision_sample.csv` (committed once labelled).
-- `instruction_labels.csv`: hand-labelled copy of `instruction_sample.csv` (committed once labelled). `instructs` = 1
+- `precision_labels.csv`: hand-labelled copy of `precision_sample.csv` (committed).
+- `instruction_labels.csv`: hand-labelled copy of `instruction_sample.csv` (committed). `instructs` = 1
   if the skill tells the agent to use, target, stay compatible with, or work in a project on that EOL version,
   including copyable code or config (`FROM node:18`, `runtime: nodejs18.x`) even under an "Example" heading. 0 for a
   placeholder or "e.g.", sample output, a feature note ("(Go 1.22+)"), history or a migration "from", a warning or

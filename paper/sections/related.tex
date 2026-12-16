@@ -1,6 +1,3 @@
-% OWNER: TBD (shared) writes the opening and the glue; each RQ owner writes the paragraph between their markers.
-% BUDGET: 1.0 page. NEEDS (rubric): cite PUBLISHED research papers (not just websites) and say how our work
-% relates to each. Checklist: at least 2 published papers per RQ. Put bib entries in your own refs_*.bib file.
 \paragraph{Agent skills and agent instruction files.} Developers also steer coding agents with project-level
 files such as \texttt{CLAUDE.md}. Galster et al.\ catalogued the ways developers configure agentic
 coding tools in 2,853 repositories, including such context files and skills, and found that \texttt{AGENTS.md} is
@@ -9,29 +6,21 @@ single task, can ship its own scripts, and is meant to be reused across projects
 afterwards~\cite{gao2026registry}. These studies describe what skills and instruction files contain; we instead
 ask whether skills stay correct over time and whether copies and bundled scripts can be trusted.
 
-% --- RQ1 repo staleness (Ian) ---
 \paragraph{Outdated software artifacts.} Developers often leave dependencies out of date: Kula et al.\ found that
 81.5\% of over 4,600 GitHub projects kept outdated libraries~\cite{kula2018update}. Agent skills can go stale the same way: they pin versions like
 dependencies, but nothing updates them, and they spread by copying.
-% --- end RQ1 repo staleness ---
 
-% --- RQ1 tool staleness (Ethan) ---
 \paragraph{How far behind software is.} Cox et al.\ scored a system's freshness by how far its libraries are behind their newest releases, and
 found that systems using older libraries were more likely to have security problems~\cite{cox2015freshness}.
 Gonzalez-Barahona et al.\ called this distance \emph{technical lag}: the gap between the version a project uses
 and the newest version available~\cite{gonzalezbarahona2017lag}. Both read versions from package lists. We apply
 the idea to plain-text instructions, where a version such as ``use Node 18'' is never checked by a package manager,
 and also ask a simpler question: is the version still supported?
-% --- end RQ1 tool staleness ---
 
-% --- RQ2 modified copies (Euba) ---
 \paragraph{Malicious skills and copied code.} Liu et al.\ confirmed 157 malicious skills among 98,380 from two registries, most from one actor using templated
 impersonation, including a near-exact clone of a legitimate skill with three added lines~\cite{liu2026malicious}. Holzbauer et al.\ showed
 on 238,180 skills that scanners overestimate maliciousness when repository context is ignored: only 0.52\% of
 scanner-flagged skill-repository pairs remained suspicious~\cite{holzbauer2026malicious}. These studies classify registry skills; we diff each modified copy on GitHub
 against a reference version, so our unit is the change. Our finding that most flagged additions are benign setup text
 agrees with the context result, and our three-line cases resemble the injection pattern Liu et al.\ describe.
-% --- end RQ2 ---
 
-% --- RQ3 bundled scripts (Chloe) ---
-% --- end RQ3 ---

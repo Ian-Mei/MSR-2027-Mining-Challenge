@@ -322,7 +322,7 @@ this kind of staleness because its 43 tools don't include AI models.
   model vs. 15.4% of the rest (Fisher's exact: odds ratio 1.50, p < 0.001).
 - **Most mentions are real uses** [`model_instruction_estimate.csv`]: in a random sample of 60, 47 (78%, 95% CI 66%
   to 87%) use, recommend or offer the retired model. That is about 12% of skills that name a model. **These labels
-  are a first pass made by Claude; a team member still has to check them (`model_labels.csv`).**
+  are a first pass made with an LLM (Claude) and were not fully re-checked by hand (`model_labels.csv`).**
 
 ### Limits of this part
 

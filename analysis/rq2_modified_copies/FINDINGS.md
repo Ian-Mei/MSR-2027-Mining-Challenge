@@ -187,7 +187,7 @@ content (a templated block inserted into unrelated skills), not on timing.
 - **Small, clustered samples.** 78 and 77 groups, and five groups carry most top-copied flags, so the pooled rate is
   unstable (0.9% to 19.5% across samples and settings). Skills sharing a name are merged into one group.
 - **The regexes over-flag documentation and declared dependencies.** Recall was not measured.
-- **Single-person labeling.** One person reviewed and classified the samples, with no second reviewer to verify the labels or measure agreement. with spot-checks by the author on a small number of contexts.
+- **Single-person labeling.** One person reviewed and classified the samples, with spot-checks by the author on a small number of contexts and no second reviewer to verify the labels or measure agreement.
 - **Parent sensitivity and manual checks ran on the first 7 parts** (about 48% of rows), not the full data.
 - **Parts follow crawl order** (discovery time), not repo name; 143,822 of 282,200 repos appear in more than one part,
   and history coverage falls from 16% in part 0 to 8-10% in later parts [`check_parts.log`].

@@ -1,10 +1,7 @@
-# RQ2: Risky copies
-
-**Owner:** Euba
+# RQ2: Modified copies
 
 **Question:** Do modified copies of widely reused skills introduce command execution or network access absent from the
 original, the analog of a supply-chain attack in an ecosystem without a registry?
-Planned experiment: [project plan](../../docs/project_plan.md#experiments).
 
 Static text analysis only. Nothing from the dataset is ever run, decoded or fetched.
 
@@ -14,7 +11,7 @@ Static text analysis only. Nothing from the dataset is ever run, decoded or fetc
   repos sharing a `file_sha`, counted over all rows, because duplicates keep their hash but carry no text). Group
   same-name variants by exact hash plus near-duplicate matching (line-set Jaccard, main threshold 0.6; 0.5 and 0.8 as
   sensitivity). 78 top-copied and 77 random groups resolved.
-- **Reference version ("parent").** The plan was the earliest commit date. Commit history exists for only about 12% of
+- **Reference version ("parent").** The intended rule was the earliest commit date, but commit history exists for only about 12% of
   files (458,473 of 3,797,117), so almost no group has a dated parent. The pipeline uses the earliest commit date when
   it exists, then the earliest repo creation date, then the most-copied content, and marks the result *uncertain*.
   Medoid and cited-origin rules are tested as sensitivity checks. A parent here is a reference version, not a proven
@@ -24,47 +21,18 @@ Static text analysis only. Nothing from the dataset is ever run, decoded or fetc
   (source, upstream, adapted from, and so on).
 - **Benchmark.** One repo (`MalSkillBench`, matched by `malskill` in the name) is a labelled malware benchmark. It is
   reported with and without that repo.
-- **Parent-free scan** (added after the plan). Search all content for obfuscated `base64 ... | sh` and pipe-to-shell
+- **Parent-free scan.** Search all content for obfuscated `base64 ... | sh` and pipe-to-shell
   patterns, then look for a near-identical clean same-name sibling of each payload content.
 - **Statistics.** Group-level bootstrap 95% CIs (10,000 resamples; variants in a group are correlated, so Wilson
   intervals are too narrow), leave-top-k-out rates, and the bootstrap difference between top-copied and random.
 
-## Done when
+## Limitations
 
-- The pipeline runs end to end on the full dataset, with the number of groups and modified copies for each analysis
-  (done: 78 and 77 groups; 14,562 and 1,496 modified copies)
-- Flag rates are reported with group-bootstrap 95% CIs, at three similarity thresholds, with and without the benchmark
-  repo (done)
-- Top-copied and random samples are reported separately and compared (done)
-- Sensitivity to the parent rule is reported (done on the first 7 of 31 parts, about 48% of rows)
-- Flags are validated by hand on samples, with the labeller and method stated (done in part: LLM-assisted first pass,
-  spot-checks by the author; no second human rater)
-- Direction of modification: tried with commit and repo creation dates (done; not established)
-- Every number in `FINDINGS.md` and the report comes from the scripts below
-
-## Done when
-
-TODO: define the criteria for calling RQ2 done. This answers the TA's mid-point question, "How will you know
-when you are done?".
-
-## Tasks
-
-- [x] Copy counts over all rows (duplicates keep `file_sha` but have no text); text and dates from primary rows
-- [x] Exact and near-duplicate grouping (Jaccard 0.5, 0.6, 0.8)
-- [x] Reference version by earliest commit, then repo creation date, then most-copied; `uncertain_parent` flag
-- [x] Diff added lines; flag downloads, installs, shell commands, new non-attribution URLs
-- [x] Top-copied (100 contents) vs. random (100 contents with 5+ copies), reported separately
-- [x] Group bootstrap CIs and the top-minus-random difference
-- [x] Concentration: flags per group, rate without the top 1, 3 and 5 groups
-- [x] Benchmark repo reported separately
-- [x] Parent-rule sensitivity (most-copied, medoid, earliest-dated, cited origin), 48% slice
-- [x] Parent-free scan, lure template count, clean-sibling check, direction check (full data)
-- [x] Slice check: are the downloaded parts ordered? (`check_parts.py`)
-- [x] Manual check of 30 unique URL flags and of the command flags (48% slice)
-- [x] `FINDINGS.md`: answer, numbers, threats to validity
-- [ ] Second human rater on a labelled sample (agreement, Cohen's kappa)
-- [ ] Labels of the full-data flags (782 unique flagged changes are not labelled)
-- [ ] Parent-sensitivity and manual-evidence scripts rerun on the full data (they ran on the first 7 parts)
+- Manual flag checks were an LLM-assisted first pass with spot-checks by one author; there is no second human rater
+  (no agreement statistic).
+- The 782 unique flagged changes on the full data are not hand-labelled.
+- `parent_sensitivity.py` and `validation_evidence.py` ran on the first 7 of 31 `artifacts` parts (about 48% of
+  rows); rerunning them on the full download changes their numbers (see below).
 
 ## Files
 
@@ -120,4 +88,5 @@ URLs, encoded commands), so do not commit them or paste them into the report; de
 | `earliest_commit_evidence.csv` | flagged lines under the earliest-dated parent (48% slice) |
 | `*.log` | terminal output of each script (made with `tee`): `bootstrap_groups`, `flag_concentration`, `refine_full`, `check_parts`, `campaign_*`, `clean_sibling`, `parent_robust`, `earliest_evidence`, `validate_full`, `url_evidence` |
 
-The first 7 parts were also run on their own (48% slice); those results are kept in `results/rq2_modified_copies_48pct/`.
+To reproduce the 48% slice numbers, run `parent_sensitivity.py` and `validation_evidence.py` with only the first 7
+parts downloaded: `python scripts/download_data.py --tables artifacts --parts 7`.
