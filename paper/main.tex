@@ -20,6 +20,9 @@
 \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.25ex \@plus .5ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
 \makeatother
 
+% RQ answer at the end of each results section: unindented, with a small gap above it.
+\newcommand\rqanswer[1]{\par\medskip\noindent\textbf{#1}}
+
 % Abstract at full text width and the normal 11 pt size (article's default is \small and indented),
 % with an unnumbered heading styled like the section headings.
 \renewenvironment{abstract}{\section*{\abstractname}}{\par}
