@@ -33,6 +33,10 @@
 \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.25ex \@plus .5ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
 \makeatother
 
+% Abstract at full text width and the normal 11 pt size (article's default is \small and indented),
+% with an unnumbered heading styled like the section headings.
+\renewenvironment{abstract}{\section*{\abstractname}}{\par}
+
 % Marks unfinished text in the PDF. The final PDF must contain no TODO.
 \newcommand{\todo}[1]{\textbf{[TODO: #1]}}
 
