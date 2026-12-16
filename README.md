@@ -21,11 +21,8 @@ Build it with `cd paper && latexmk -pdf main.tex`.
 GitSkills (Destefanis, Graziotin, Vaccargiu, Ortu; MSR '27) holds 3,797,117 `SKILL.md` occurrences
 from 282,200 public GitHub repositories, collected in July 2026. They dedupe to 1,877,981 distinct contents.
 
-| Source                 | Link                                                   | Notes                                                                                                |
-| ---------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Hugging Face (Parquet) | https://huggingface.co/datasets/mvaccargiu/gitskills   | **What we use**, pinned to revision `ebab17454a7c236f8f26b183567f1a126f42e3f8`. One folder per table |
-| Zenodo (full SQLite)   | https://doi.org/10.5281/zenodo.21875637                | ~44 GB single file                                                                                   |
-| GitHub sample          | https://github.com/giuseppedestefanis/gitskills-sample | Small zip for quick looks                                                                            |
+We use the Hugging Face Parquet mirror, <https://huggingface.co/datasets/mvaccargiu/gitskills>, pinned to
+revision `ebab17454a7c236f8f26b183567f1a126f42e3f8`, with one folder per table.
 
 Tables:
 
