@@ -73,37 +73,53 @@ python scripts/explore.py
 
 Reported results use the **full** download; results from a partial download will differ.
 
-Query the data with DuckDB:
-
-```python
-import sys; sys.path.insert(0, "src")
-from gitskills.db import connect
-con = connect()
-con.sql("SELECT location_class, count(*) n FROM artifacts GROUP BY 1 ORDER BY n DESC").show()
-```
-
 ## Reproducing the results
 
 Run each script from the repo root. Outputs go to `results/<rq folder>/` (git-ignored). The figures used in the
 report are copied from there into `paper/figures/` by hand and committed.
 
 ```bash
-python analysis/rq1_staleness/run.py             # needs artifacts, repos
-python analysis/rq1_staleness/tool_staleness.py  # needs artifacts; EOL data cached in eol_cache.json
-python analysis/rq1_staleness/tool_staleness.py --all-skills  # robustness check on all distinct skills
-python analysis/rq1_staleness/copy_lag.py        # needs artifacts, repos; source versions cached in upstream_versions.csv
-python analysis/rq1_staleness/model_staleness.py # needs artifacts; retirement dates in model_retirements.csv
+# RQ1 (needs artifacts, repos)
+python analysis/rq1_staleness/run.py
+
+# EOL data is cached in eol_cache.json
+python analysis/rq1_staleness/tool_staleness.py
+
+# robustness check on all distinct skills
+python analysis/rq1_staleness/tool_staleness.py --all-skills
+
+# source versions are cached in upstream_versions.csv
+python analysis/rq1_staleness/copy_lag.py
+
+# retirement dates are in model_retirements.csv
+python analysis/rq1_staleness/model_staleness.py
+
+
+# RQ2 (needs artifacts, repos)
+# tee opens its log file before the script starts, so the folder must exist first
 mkdir -p results/rq2_modified_copies
-python analysis/rq2_modified_copies/rq2_full.py | tee results/rq2_modified_copies/full_run.log           # needs artifacts, repos; slowest, run first
-python analysis/rq2_modified_copies/refine_full.py | tee results/rq2_modified_copies/refine_full.log      # needs full_flags.csv
+
+# slowest; writes full_flags.csv, which the next three scripts read
+python analysis/rq2_modified_copies/rq2_full.py | tee results/rq2_modified_copies/full_run.log
+
+python analysis/rq2_modified_copies/refine_full.py | tee results/rq2_modified_copies/refine_full.log
 python analysis/rq2_modified_copies/bootstrap_groups.py | tee results/rq2_modified_copies/bootstrap_groups.log
 python analysis/rq2_modified_copies/flag_concentration.py | tee results/rq2_modified_copies/flag_concentration.log
-python analysis/rq2_modified_copies/campaign.py | tee results/rq2_modified_copies/campaign.log           # needs artifacts; runs five steps in order
-python analysis/rq2_modified_copies/check_parts.py | tee results/rq2_modified_copies/check_parts.log     # needs artifacts
-python analysis/rq2_modified_copies/parent_sensitivity.py   # report numbers come from the first 7 of 31 parts (see note below)
-python analysis/rq2_modified_copies/validation_evidence.py  # same; prints evidence for the manual labels
-python analysis/rq3_bundled_scripts/run.py          # needs artifacts, artifact_siblings; audit labels in audit_labeled.csv
-python analysis/rq3_bundled_scripts/plot_figures.py # regenerates RQ3 figures from results/rq3_bundled_scripts/
+
+# parent-free scan; runs five steps in order
+python analysis/rq2_modified_copies/campaign.py | tee results/rq2_modified_copies/campaign.log
+
+# how the data parts are ordered (needs artifacts only)
+python analysis/rq2_modified_copies/check_parts.py | tee results/rq2_modified_copies/check_parts.log
+
+# parent_sensitivity.py and validation_evidence.py: see "RQ2 numbers from the 48% slice" below
+
+
+# RQ3 (needs artifacts, artifact_siblings); audit labels are in audit_labeled.csv
+python analysis/rq3_bundled_scripts/run.py
+
+# regenerates the RQ3 figures from results/rq3_bundled_scripts/
+python analysis/rq3_bundled_scripts/plot_figures.py
 ```
 
 Every table and figure in the report, and where it comes from:
@@ -131,7 +147,7 @@ Every table and figure in the report, and where it comes from:
 | Table `tab:rq2-conc` (rate without the top 1, 3, 5 flag-groups), text (flag types)   | `analysis/rq2_modified_copies/flag_concentration.py`    | `results/rq2_modified_copies/flag_concentration.log`       |
 | Text, Results RQ2 (threshold sensitivity 0.5 / 0.6 / 0.8)                            | `analysis/rq2_modified_copies/rq2_full.py`              | `results/rq2_modified_copies/full_summary.csv`             |
 | Text, Results RQ2 (templated lure, clean siblings, direction)                        | `analysis/rq2_modified_copies/campaign.py`              | `results/rq2_modified_copies/parent_free_scan.csv`, `clean_sibling.csv`, `campaign_direction.csv` |
-| Text, Results RQ2 (parent-rule sensitivity, first 7 parts)                           | `analysis/rq2_modified_copies/parent_sensitivity.py`    | `results/rq2_modified_copies/parent_robust_summary.csv`    |
+| Text, Results RQ2 (parent-rule sensitivity, 48% slice, see below)                    | `analysis/rq2_modified_copies/parent_sensitivity.py`    | `results/rq2_modified_copies/parent_robust_summary.csv`    |
 | Text, Results RQ2 (manual checks: 100 command lines, 30 URL flags)                   | `analysis/rq2_modified_copies/validation_evidence.py`   | terminal output (labels summarized in `analysis/rq2_modified_copies/FINDINGS.md`) |
 | Text, Threats RQ2 (parts follow crawl order, history coverage by part)               | `analysis/rq2_modified_copies/check_parts.py`           | `results/rq2_modified_copies/check_parts.log`              |
 | Table `tab:rq3-tiers` (RQ3 capability breakdown & copy spread)                      | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/copy_spread_summary.csv`      |
@@ -141,12 +157,36 @@ Every table and figure in the report, and where it comes from:
 | Text, Methodology RQ3 (60-script manual audit accuracy & Cohen's kappa)             | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/audit_agreement.csv`          |
 | Figure `fig:rq3-tiers` (committed copy `paper/figures/rq3_tier_breakdown_paper.pdf`) | `analysis/rq3_bundled_scripts/plot_figures.py` | `results/rq3_bundled_scripts/rq3_tier_breakdown_paper.pdf` |
 
-Note: the report's parent-rule sensitivity and manual-check numbers for RQ2 (`parent_sensitivity.py`,
-`validation_evidence.py`) were produced with only the first 7 of 31 `artifacts` parts downloaded
-(`python scripts/download_data.py --tables artifacts --parts 7`, about 48% of rows). Run them on that slice to
-reproduce the reported values; on the full download the numbers differ.
+### RQ2 numbers from the 48% slice
 
-To build the report: `cd paper && latexmk -pdf main.tex`.
+The report's RQ2 parent-rule sensitivity and manual-check numbers come from `parent_sensitivity.py` and
+`validation_evidence.py` run on only the first 7 of 31 `artifacts` parts (about 48% of rows). On the full download
+their numbers differ. `validation_evidence.py` reads `full_flags.csv`, so `rq2_full.py` is rerun on the slice first.
+Both scripts print to the terminal; `parent_sensitivity.py` also writes `parent_robust_summary.csv`,
+`parent_robust_rows.csv` and `earliest_commit_evidence.csv`.
+
+```bash
+# keep the full-data RQ2 results; the slice run overwrites them
+mv results/rq2_modified_copies results/rq2_modified_copies_full
+
+# hide parts 7-30, so only part-00000 to part-00006 are read
+mkdir -p data/artifacts_rest
+ls data/gitskills/data/artifacts/*.parquet | tail -n +8 | xargs -I{} mv {} data/artifacts_rest/
+
+# run on the slice
+python analysis/rq2_modified_copies/rq2_full.py
+python analysis/rq2_modified_copies/parent_sensitivity.py
+python analysis/rq2_modified_copies/validation_evidence.py
+
+# put the parts back
+mv data/artifacts_rest/*.parquet data/gitskills/data/artifacts/
+```
+
+### Building the report
+
+```bash
+cd paper && latexmk -pdf main.tex
+```
 
 ## Layout
 

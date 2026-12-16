@@ -50,11 +50,11 @@ the real part count). The scripts print to the terminal; the logs in `results/` 
   - Flags look at added lines only. `install` and `shell` flags count only on code lines (fenced or inline code);
     `download` flags count on any line. Provenance lines (source, upstream, adapted, license, author, and so on) are
     skipped for new URLs.
-- `refine_full.py`: needs `full_flags.csv`. Excludes repos whose name matches `malskill`, counts unique
+- `refine_full.py`: needs `full_flags.csv` and the `artifacts` table. Excludes repos whose name matches `malskill`, counts unique
   (skill, line) pairs, runs the group-level Fisher test, and prints context for the benchmark rows.
 - `bootstrap_groups.py`: needs `full_flags.csv`. Group-level bootstrap CIs for each sample and for the difference.
 - `flag_concentration.py`: needs `full_flags.csv`. Flags per group and the rate without the top 1, 3 and 5 groups.
-- `campaign.py`: parent-free analysis. With no argument it runs five steps in order; name one step to run only it:
+- `campaign.py`: parent-free analysis; needs `artifacts` and `repos`. With no argument it runs five steps in order; name one step to run only it:
   `rq2_parent_free_scan`, `rq2_parent_free_detail`, `campaign_template`, `rq2_clean_sibling`, `campaign_direction`.
   - The scan matches `base64 -d | sh`, `curl | sh` and bare-IP URLs in all primary contents. Raw bare-IP and
     pipe-to-shell counts are mostly benign (loopback and private addresses, official installers) and are not findings.
@@ -63,10 +63,10 @@ the real part count). The scripts print to the terminal; the logs in `results/` 
   - Clean sibling: a same-name content without the pattern at Jaccard 0.6 or higher.
   - Direction compares first-commit dates, else repo creation dates, of the payload and its clean sibling.
 - `check_parts.py`: per part, rows, repos, crawl-time range and history coverage; shows the parts follow crawl order.
-- `parent_sensitivity.py` (**ran on the first 7 parts, about 48% of rows; rerunning changes the numbers**): steps
+- `parent_sensitivity.py` (needs `artifacts` and `repos`; **ran on the first 7 parts, about 48% of rows; rerunning changes the numbers**): steps
   `rq2_parent_robust` (four parent rules) and `rq2_earliest_evidence` (unique lines flagged under the earliest-dated
   parent).
-- `validation_evidence.py` (**ran on the first 7 parts**): steps `validate_full` (concentration and evidence for command
+- `validation_evidence.py` (needs `full_flags.csv` and `artifacts`; **ran on the first 7 parts**): steps `validate_full` (concentration and evidence for command
   flags), `url_evidence` (30 unique URL flags) and `spotcheck` (context for three campaign and beacon examples).
 
 ## Outputs (in `results/rq2_modified_copies/`)
@@ -86,7 +86,7 @@ URLs, encoded commands), so do not commit them or paste them into the report; de
 | `campaign_direction.csv` | payload vs. clean sibling dates (commit and repo creation) |
 | `parent_robust_summary.csv`, `parent_robust_rows.csv` | flag rate under each parent rule (48% slice) |
 | `earliest_commit_evidence.csv` | flagged lines under the earliest-dated parent (48% slice) |
-| `*.log` | terminal output of each script (made with `tee`): `bootstrap_groups`, `flag_concentration`, `refine_full`, `check_parts`, `campaign_*`, `clean_sibling`, `parent_robust`, `earliest_evidence`, `validate_full`, `url_evidence` |
+| `*.log` | terminal output, made with `tee` by the root README commands: `full_run`, `refine_full`, `bootstrap_groups`, `flag_concentration`, `campaign`, `check_parts`. `parent_sensitivity.py` and `validation_evidence.py` print to the terminal only |
 
-To reproduce the 48% slice numbers, run `parent_sensitivity.py` and `validation_evidence.py` with only the first 7
-parts downloaded: `python scripts/download_data.py --tables artifacts --parts 7`.
+To reproduce the 48% slice numbers, follow "RQ2 numbers from the 48% slice" in the
+[root README](../../README.md#rq2-numbers-from-the-48-slice).
