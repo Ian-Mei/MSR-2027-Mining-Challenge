@@ -101,6 +101,52 @@ def plot_tier_breakdown(summary_df: pd.DataFrame, out_dir: Path, transparent: bo
     plt.close(fig)
 
 
+PAPER_RC = {
+    # Computer Modern to match the LaTeX report; sized to print at its real size (no scaling).
+    "font.family": "serif",
+    "font.serif": ["cmr10"],
+    "mathtext.fontset": "cm",
+    "axes.formatter.use_mathtext": True,
+    "axes.unicode_minus": False,
+    "font.size": 9,
+    "text.color": "black",
+    "axes.labelcolor": "black",
+    "xtick.color": "black",
+    "ytick.color": "black",
+    "axes.linewidth": 0.6,
+    "xtick.major.width": 0.6,
+    "pdf.fonttype": 42,
+}
+
+
+def plot_tier_breakdown_paper(summary_df: pd.DataFrame, out_dir: Path) -> None:
+    """Report version of the tier chart: plain grayscale, labelled axis, no title (the LaTeX caption has it)."""
+    s = summary_df.set_index("group")
+    total_scripted = s.loc["any_script", "n"]
+    tiers = [("Read-only", "read_only"), ("Modify system", "modify_system"), ("Use network", "use_network")]
+    labels = [t[0] for t in tiers]
+    pcts = [s.loc[t[1], "n"] / total_scripted * 100.0 for t in tiers]
+
+    with plt.rc_context(PAPER_RC):
+        fig, ax = plt.subplots(figsize=(4.6, 1.7))
+        y = np.arange(len(labels))
+        ax.barh(y, pcts, height=0.55, color="0.45", edgecolor="black", linewidth=0.5, zorder=2)
+        ax.invert_yaxis()
+        ax.set_yticks(y, labels)
+        ax.tick_params(axis="y", length=0)
+        ax.set_xlim(0, 50)
+        ax.set_xticks(range(0, 51, 10))
+        ax.set_xlabel(f"Share of scripted skills (%, $n$ = {int(total_scripted):,})")
+        ax.grid(axis="x", color="0.85", linewidth=0.5, zorder=0)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        for yi, pct in zip(y, pcts):
+            ax.text(pct + 0.8, yi, f"{pct:.1f}%", va="center", ha="left", fontsize=8.5)
+        fig.tight_layout(pad=0.3)
+        fig.savefig(out_dir / "rq3_tier_breakdown_paper.pdf")
+        plt.close(fig)
+
+
 def plot_top_vs_random(cohort_df: pd.DataFrame, out_dir: Path, transparent: bool = False) -> None:
     """Grouped horizontal bar chart comparing Top 1% copied skills vs. 10k random sample."""
     bg = "none" if transparent else PALETTE["card_bg"]
@@ -213,6 +259,7 @@ def main() -> None:
         plot_tier_breakdown(summary_df, out_dir, transparent=transparent)
         plot_top_vs_random(cohort_df, out_dir, transparent=transparent)
         plot_extensions(ext_df, out_dir, transparent=transparent)
+    plot_tier_breakdown_paper(summary_df, out_dir)  # report figure (copied to paper/figures/)
 
     print(f"Saved themed figures to {out_dir}")
 

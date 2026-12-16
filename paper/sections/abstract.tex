@@ -1,12 +1,11 @@
 % OWNER: Ethan (shared). BUDGET: about 150-200 words. Numbers from the "RQn answer" sentences.
 Agent skills are plain-language instruction files (\texttt{SKILL.md}) that tell AI coding agents how to carry out a
-task, often by running commands or bundled scripts. Developers share them by copying them between GitHub
-repositories, with no package manager, review or updates. We ask whether skills are kept up to date and whether
+task, often by running commands or bundled scripts, and they spread by copying between GitHub repositories with no
+package manager, review or updates. We ask whether skills are kept up to date and whether
 they can be trusted, using GitSkills, a dataset of 3.8 million skill files from 282,200 repositories. \emph{RQ1:}
 skills are rarely maintained. Among skills at least three months old, 30\% were left behind by their repository,
 59\% of exact copies of popular skills hold a replaced version, and about 16.5\% of skills that name a tool version
-tell the agent to use an unsupported one. \emph{RQ2:} edited copies sometimes add hidden commands; we found an
-encoded-command pattern in at least 123 skill contents. However, the share of edited copies that add commands
-varies widely with the measurement (0.9--19.5\%) and is driven by a few skill families. \emph{RQ3:} 11.9\% of skills
+tell the agent to use an unsupported one. \emph{RQ2:} edited copies sometimes add hidden commands, including an encoded-command pattern in at least 123
+skill contents, but the share of edited copies that add commands varies widely with the measurement (0.9--19.5\%). \emph{RQ3:} 11.9\% of skills
 bundle scripts, and 77\% of those can change the system or reach the network; such skills are overrepresented
 among the most-copied skills. Skills need the maintenance and provenance tools that software packages already have.

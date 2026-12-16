@@ -54,6 +54,7 @@ List every file your script writes. Which report table or figure each becomes go
 | `audit_sample.csv` | Deterministic (`SEED=42`) stratified 60-script sample exported for manual auditing |
 | `audit_agreement.csv` | Overall accuracy, Cohen's $\kappa$, and per-tier precision/recall comparing classifier predictions against `audit_labeled.csv` |
 | `rq3_tier_breakdown.png` | Horizontal bar chart of scripted skills by highest capability tier (also `_transparent.png` for slides) |
+| `rq3_tier_breakdown_paper.pdf` | Report version of the tier chart (grayscale, Computer Modern font); copied to `paper/figures/` for Figure `fig:rq3-tiers` |
 | `rq3_top_vs_random.png` | Grouped bar chart comparing script bundling rates in top-1% copied skills vs. random sample |
 | `rq3_script_extensions.png` | Bar chart of distinct skills bundling the top script extensions |
 | `rq3_copy_spread_by_tier.png` | Log-scale box plot of copy counts per distinct skill across capability tiers |

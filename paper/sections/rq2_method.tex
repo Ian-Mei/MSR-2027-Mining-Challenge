@@ -3,21 +3,16 @@
 % filters and rows skipped, number of data points.
 \subsection{RQ2: Modified Copies}
 \label{sec:rq2-method}
-All RQ2 analysis is static text analysis; nothing from the dataset is run, decoded or fetched.
-
-\emph{Data and samples.} We use the full GitSkills \texttt{artifacts} table (3,797,117 occurrences, 282,200
-repositories). Duplicate occurrences keep their file hash but carry no text, so we count copies as the number of
-distinct repositories that share a hash over all rows, and take text and commit dates from the row that has them.
-We study two samples, reported separately: the 100 most-copied contents and 100 contents drawn at random (seed 0)
-from those with at least five copies. Contents that share a skill name form one group; this leaves 78 and 77 groups
-with at least one modified copy, containing 14,562 and 1,496 modified copies.
+\emph{Data and samples.} We use all 3,797,117 rows of \texttt{artifacts}. A content's copy count is the number of distinct repositories that share its hash. We study two
+samples, reported separately: the 100 most-copied contents and 100 contents drawn at random (seed 0) from those with
+at least five copies. Contents that share a skill name form one group; this leaves 78 and 77 groups with at least
+one modified copy, containing 14,562 and 1,496 modified copies.
 
 \emph{Grouping and reference version.} Within a name, a content joins a group if it is identical to the anchor or its
 line-set Jaccard similarity~\cite{broder1997resemblance} to the anchor is at least 0.6 (0.5 and 0.8 as sensitivity
-checks). Matching by name misses renamed copies. The mid-point plan chose the parent by earliest commit, but commit
-history exists for only about 12\% of files, so we use the earliest commit date when available, else the earliest
-repository creation date, else the most-copied content. We call the result a \emph{reference version}, not an
-original, and mark every group whose reference has no commit date as uncertain (93--100\% of modified copies).
+checks). Matching by name misses renamed copies. As the group's reference we take the content with the earliest commit date when available, else the earliest repository
+creation date, else the most-copied content. We call it a \emph{reference version}, not an original, and mark every
+group whose reference has no commit date as uncertain (93--100\% of modified copies).
 
 \emph{Diff and flags.} For each modified copy we take the added lines (stripped lines absent from the reference) and
 flag (i) downloads (\texttt{curl}, \texttt{wget}, \texttt{git clone}), (ii) package installs and (iii) shell commands,
@@ -26,14 +21,12 @@ license). A copy is \emph{command-flagged} if it has a download, install or shel
 malware benchmark (\texttt{MalSkillBench}, matched by name); we report results with and without it.
 
 \emph{Parent-free scan.} Because reference versions are uncertain, we also scanned all contents for obfuscated
-\texttt{base64 | sh} patterns, counted contents carrying a templated ``copy and execute the following command''
-notice, and looked for a same-name content without the pattern (Jaccard $\geq 0.6$) to measure the difference.
+\texttt{base64 | sh} patterns and templated ``copy and execute the following command'' notices, and looked for a
+same-name content without the pattern (Jaccard $\geq 0.6$).
 
 \emph{Validation and statistics.} Labels (benign, meaningful, suspicious, false positive) were assigned in an
 LLM-assisted first pass and spot-checked by the author: all command-flagged lines under one parent rule (100 unique
-lines), 30 unique URL flags, and the context of the campaign examples. We measured precision only; recall was not
-measured. Copies within a group are correlated, so we report 95\% group-level bootstrap intervals (10,000
-resamples of groups)~\cite{efron1979bootstrap}, rates after removing the groups with the most flags, and the bootstrap
-difference between samples, not per-copy tests. We skipped rows without text or name, and sensitivity to the parent
-rule was run on the first 7 of 31 parts (about 48\% of rows).
-
+lines), 30 unique URL flags, and the context of the campaign examples. We measured precision only. Copies within a
+group are correlated, so instead of per-copy tests we report 95\% group-level bootstrap intervals (10,000 resamples of
+groups)~\cite{efron1979bootstrap}, rates after removing the groups with the most flags, and the bootstrap difference
+between samples. Sensitivity to the parent rule was run on the first 7 of 31 parts (about 48\% of rows).

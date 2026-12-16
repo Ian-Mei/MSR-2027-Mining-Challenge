@@ -8,69 +8,28 @@
 \label{sec:rq1-repo-results}
 The median gap between a skill's last commit and its repository's last push is 15.8 days (75th percentile 53.1
 days). A short gap does not mean skills are maintained: 66\% of skills were never edited after they were added,
-and most are too young for a long gap to have formed. Over all 458,473 skills, only 12.4\% are stale at 3 months
-and 0.49\% at 6 months (Table~\ref{tab:rq1-repo}).
+and most are too young for a long gap to have formed, so over all skills only 12.4\% are stale at 3 months
+(Table~\ref{tab:rq1-repo} in Appendix~\ref{sec:rq1-appendix}). Among skills old enough to be judged, the picture changes: of the 181,875 skills first
+committed at least 3 months before the snapshot, 30.2\% were left untouched while their repository kept being
+pushed to for more than 3 months (24.2\% counting each of the 45,815 repositories once). At 6 months the share is
+13.6\%; only 119 skills are 12 months old, too few to report a rate.
 
-Among skills old enough to be judged, the picture changes. Of the 181,875 skills first committed at least 3 months
-before the snapshot, 30.2\% were left untouched while their repository kept being pushed to for more than 3
-months; counting each of the 45,815 repositories once gives 24.2\%. At 6 months the share is 13.6\% of 14,940
-skills. Only 119 skills are 12 months old, too few to report a rate.
-
-\begin{table}[t]
-  \centering
-  \small
-  \caption{RQ1 repo staleness: skills whose repository kept being pushed to for more than $T$ months after the
-    skill's last commit. ``All skills'' uses every skill with history; ``old enough'' only skills first committed
-    at least $T$ months before the snapshot.}
-  \label{tab:rq1-repo}
-  \begin{tabular}{lrrrr}
-    \toprule
-    $T$ & All skills (458,473) & Old enough & Stale (old enough) & Each repo once \\
-    \midrule
-    3 months & 12.4\% & 181,875 & 30.2\% & 24.2\% \\
-    6 months & 0.49\% & 14,940 & 13.6\% & 15.1\% \\
-    12 months & 0.014\% & 119 & (too few) & -- \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\paragraph{Outdated copies.} Copies fall behind their source more often (Table~\ref{tab:rq1-copies}). Of the 28,776
-copy pairs, 58.7\% hold a version the source had already replaced; the median outdated copy is 2 versions and 66
-days behind. The share is not driven by a few large repositories (mean 61.3\% with each repository counted once).
-Two sources changed many skills shortly before the snapshot; counting only versions replaced more than 30 days
-earlier the share is 36.8\%, and more than 90 days 27.1\%. Outdated copies are not only in abandoned repositories:
+\paragraph{Outdated copies.} Copies fall behind their source more often: 58.7\% of the 28,776
+copy pairs hold a version the source had already replaced (61.3\% with each repository counted once), and the median outdated copy is 2 versions and 66 days behind
+(Table~\ref{tab:rq1-copies} in Appendix~\ref{sec:rq1-appendix} gives each source). Two sources
+changed many skills shortly before the snapshot; counting only versions replaced more than 30 days earlier the
+share is 36.8\%, and more than 90 days 27.1\%. Outdated copies are not only in abandoned repositories:
 of those whose version was replaced more than 30 days before the snapshot, 51\% sit in repositories pushed to more
 than 30 days after the replacement. The most copied file in GitSkills, Anthropic's \texttt{pdf} skill with 1,409
 copies, is an outdated version.
-
-\begin{table}[t]
-  \centering
-  \small
-  \caption{RQ1 outdated copies: exact copies of four popular sources' skills, one row per (repository, skill)
-    pair, that hold a version the source had replaced by the snapshot.}
-  \label{tab:rq1-copies}
-  \begin{tabular}{lrrrr}
-    \toprule
-    Source & Pairs & Outdated & Versions behind & Days behind \\
-    & & & (median) & (median) \\
-    \midrule
-    \texttt{anthropics/skills} & 11,827 & 37.6\% & 1 & 156 \\
-    \texttt{obra/superpowers} & 11,429 & 80.2\% & 3 & 23 \\
-    \texttt{vercel-labs/agent-skills} & 3,017 & 45.1\% & 7.5 & 129 \\
-    \texttt{nextlevelbuilder/ui-ux-pro-max-skill} & 2,503 & 76.8\% & 3 & 18 \\
-    \midrule
-    All & 28,776 & 58.7\% & 2 & 66 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 \paragraph{Retired AI models.} Of the 11,601 skills (2.5\%) that name a model ID, 1,835 (15.8\%) name one its vendor
 had already shut down, and 728 (6.3\%) name only retired models. Unlike tool versions, about half went stale
 after the skill's last commit (987, 54\%), because models are retired quickly; the median shutdown was only 24 days
 before the snapshot. Skills copied 10 or more times name a retired model more often than the rest (21.4\% of 868
-vs.\ 15.4\% of 10,733; Fisher's exact, OR = 1.50, $p < 0.001$). Two Gemini image previews have only approximate
-shutdown dates; without them the share is 12.6\%.
+vs.\ 15.4\% of 10,733; Fisher's exact, OR = 1.50, $p < 0.001$). Without two Gemini image previews whose shutdown dates
+are only approximate, the share is 12.6\%.
 
-\paragraph{RQ1 answer (repo).} Skills are rarely updated once added: among skills at least 3 months old, 3 in 10
-were left behind by their repository for more than 3 months, 59\% of exact copies of popular skills are a version
-their source has replaced, and 16\% of skills that name an AI model name a retired one.
+\textbf{RQ1 answer (repo):} Skills are rarely updated once added: among skills at least 3 months old, 3 in 10
+were left behind by their repository, 59\% of exact copies of popular skills are a version their source has
+replaced, and 16\% of skills that name an AI model name a retired one.

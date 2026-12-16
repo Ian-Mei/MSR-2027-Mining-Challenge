@@ -3,14 +3,11 @@
 % analysis is based on. Counts are copied from each RQ's method file.
 \subsection{Dataset}
 \label{sec:data}
-\paragraph{GitSkills.} We use only the GitSkills dataset~\cite{gitskills} from the MSR 2027 Mining Challenge,
-collected in July 2026, through its Hugging Face Parquet mirror pinned to revision \texttt{ebab174}. It has four
-tables. \texttt{artifacts} has one row per \texttt{SKILL.md} file found on GitHub (3,797,117 rows in 282,200
-repositories), with its text, its location in the repository, its parsed name and description, and, for some
-files, the dates of its first and last commit. \texttt{artifact\_siblings} lists the other files in each skill's
-folder, including the text of bundled scripts. \texttt{repos} gives repository data such as creation date and last
-push. \texttt{mining\_runs} records how the data was collected. We load the Parquet files into DuckDB and query
-them with SQL. We take July 9, 2026, the date GitSkills found the files, as the snapshot date.
+\paragraph{GitSkills.} We use only GitSkills~\cite{gitskills}, through its Hugging Face mirror pinned to revision
+\texttt{ebab174}. We use three of its tables: \texttt{artifacts} has one row per \texttt{SKILL.md} file (3,797,117 rows in 282,200
+repositories) with its text, location, parsed name and, for some files, first and last commit dates;
+\texttt{artifact\_siblings} lists the other files in each skill's folder, including bundled scripts; and
+\texttt{repos} gives repository data such as creation date and last push. We query them with DuckDB. We take July 9, 2026, the date GitSkills found the files, as the snapshot date.
 
 \paragraph{Files, distinct skills and copies.} The same skill often appears in many repositories. GitSkills stores
 a hash of each file's content, so identical files share a hash; the 3.8 million files have 1,877,981 distinct
@@ -20,12 +17,8 @@ files with that content.
 \paragraph{Filtering.} GitSkills fetched commit history for only 458,473 files (in 113,824 repositories), almost all
 of them in the standard skill folders. RQ1 needs to know when a skill last changed, so it keeps only these files
 (\texttt{history\_fetched = 1}) and skips the other 3,338,569. RQ2 and RQ3 do not need dates for their main
-measures, so they use all files; RQ2 uses commit dates only where they exist, to choose a reference version.
-Each RQ defines ``widely copied'' to suit its question: RQ1 compares skills with 10 or more copies against the
-rest, RQ2 studies the 100 most-copied contents and 100 random contents with at least five copies, and RQ3 compares
-the top 1\% most-copied skills (17 or more copies) with a random sample of 10,000. All analysis is static: we
-never run, decode or download anything found in the dataset. Table~\ref{tab:data-points} lists the data each
-analysis is based on.
+measures, so they use all files. All analysis is static: we never run, decode or download anything found in the
+dataset. Table~\ref{tab:data-points} lists the data each analysis is based on.
 
 \begin{table}[t]
   \centering
@@ -36,18 +29,12 @@ analysis is based on.
     \toprule
     Analysis & Data kept & Data points \\
     \midrule
-    RQ1 repo staleness & Files with history & 458,473 files (181,875 at least 3 months old) \\
+    RQ1 repo staleness & Files with history & 458,473 files (181,875 $\geq$ 3 months old) \\
     RQ1 outdated copies & Exact copies of 4 popular sources & 28,776 (repository, skill) pairs \\
     RQ1 retired AI models & Distinct skills with history & 458,137 (11,601 name a model) \\
-    RQ1 tool staleness & Distinct skills with history naming a tool version & 16,137 skills, 25,150 mentions \\
-    RQ2 modified copies & Top-100 and random-100 contents, grouped & 78 / 77 groups, 14,562 / 1,496 copies \\
+    RQ1 tool staleness & Distinct skills naming a tool version & 16,137 skills, 25,150 mentions \\
+    RQ2 modified copies & Top-100 / random-100 contents & 78 / 77 groups, 14,562 / 1,496 copies \\
     RQ3 bundled scripts & All distinct skills & 1,877,981 (222,766 with scripts) \\
     \bottomrule
   \end{tabular}
 \end{table}
-
-\paragraph{Link to the challenge.} The challenge's direction 5, ``Maintenance and trust'', notes that skills can
-tell agents to run commands, access external resources and execute bundled scripts, and that they are copied
-between repositories without formal review. It lists three questions, which are our RQ1--RQ3. RQ1 addresses
-maintenance; RQ2 and RQ3 address trust, one through changes made to copies and one through the code that skills
-carry.

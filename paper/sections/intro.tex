@@ -2,62 +2,44 @@
 % NEEDS (rubric): the problem, why it matters, the RQs stated explicitly, and a summary of the ANSWERS.
 % Numbers are copied from the "RQn answer" sentences at the end of each rqN_results.tex.
 AI coding agents such as Claude Code, Codex and Copilot can now be taught new tasks with \emph{agent skills}. A
-skill is a folder with a Markdown file named \texttt{SKILL.md} that tells the agent, in plain language, how to do
-one job: fill in a PDF form, deploy a web app, or set up a Python project. A skill can also hold helper files, such
-as scripts the agent may run. When a task matches a skill, the agent loads the file and follows its steps, which
-often means running the commands it contains.
+skill is a folder with a Markdown file, \texttt{SKILL.md}, that tells the agent in plain language how to do one job,
+such as filling in a PDF form or deploying a web app, and it may hold helper scripts. When a task matches a skill,
+the agent loads the file and follows its steps, often running the commands it contains.
 
-Skills behave like code, but they are not managed like code. There is no package manager for them: developers share
-skills by copying the folder from one GitHub repository into another. A copy does not record where it came from,
-does not receive updates when the original changes, and is not reviewed by anyone. This raises two kinds of
-concern. The first is \emph{maintenance}: a skill written for last year's tools may tell an agent to install a
+Skills behave like code but are not managed like code. With no package manager, developers share skills by
+copying the folder between GitHub repositories, and a copy does not record its source, receive updates or get
+reviewed. This raises two concerns. The first is \emph{maintenance}: a skill written for last year's tools may tell an agent to install a
 version that no longer receives security fixes, and nobody may notice. The second is \emph{trust}: a copy can be
 changed on its way between repositories, and a skill can ship scripts that write files or reach the network on the
 user's machine. Because the agent, not a person, carries out the instructions, such problems can go unseen.
 
-We study both concerns using GitSkills~\cite{gitskills}, the dataset of the MSR 2027 Mining Challenge. It holds
-3.8 million \texttt{SKILL.md} files (1.9 million distinct contents) from 282,200 public GitHub repositories,
-collected in July 2026. Our three research questions are the three questions the challenge lists under its
-direction 5, ``Maintenance and trust'':
+We study both concerns using GitSkills~\cite{gitskills}, the dataset of the MSR 2027 Mining Challenge: 3.8
+million \texttt{SKILL.md} files (1.9 million distinct contents) from 282,200 public GitHub repositories, collected
+in July 2026. Our research questions are the three the challenge lists under its direction 5, ``Maintenance and
+trust'':
 
-\begin{itemize}
-  \item \textbf{RQ1:} How often do skills become outdated relative to the projects and tools they describe?
-    We check whether a skill was left unchanged while its repository kept changing, whether copies hold a version
-    their source has since replaced, and whether skills name tool versions or AI models that are no longer
-    supported.
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \textbf{RQ1:} How often do skills become outdated relative to the projects and tools they describe? We
+    compare each skill with its repository, its copy source, and the tool versions and AI models it names.
   \item \textbf{RQ2:} Do modified copies of widely reused skills introduce command execution or network access
-    absent from the original? We group copies of the same skill, compare each edited copy with a reference
-    version, and flag added downloads, installs, shell commands and links.
-  \item \textbf{RQ3:} How often do skills bundle executable files, and how widely are these skills copied? We find
-    the scripts shipped with each skill, sort them without running them by what they can do (read only, change
-    the system, or use the network), and compare how often each kind is copied.
+    absent from the original? We compare edited copies with a reference version and flag added commands and links.
+  \item \textbf{RQ3:} How often do skills bundle executable files, and how widely are these skills copied? We sort
+    bundled scripts, without running them, by what they can do and compare how often each kind is copied.
 \end{itemize}
 
 \paragraph{What we found.} \emph{RQ1: skills are rarely updated once added.} Among skills at least three months
-old, 3 in 10 were left untouched while their repository kept changing for more than three months. Copies fall
-behind even more: 59\% of exact copies of four popular skill collections hold a version their source has already
-replaced. Of the skills that name a specific tool version, an estimated 16.5\% tell the agent to use one that is
-past its end of life, and most of these were already outdated at their last edit. Of the skills that name an AI
-model, 16\% name one its vendor has shut down. Heavily copied skills are stale more often than the rest.
+old, 3 in 10 were left untouched while their repository kept changing, and 59\% of exact copies of four popular
+skill collections hold a version their source has replaced. An estimated 16.5\% of skills that name a tool version
+tell the agent to use one past its end of life, mostly already at their last edit, and 16\% of skills that name an
+AI model name a retired one. Heavily copied skills are stale more often. \emph{RQ2: harmful edits exist but are rare
+and hard to pin down.} A repeated pattern of hidden, encoded shell commands appears in at least 123 skill contents,
+but the share of edited copies that add commands ranges from 0.9\% to 19.5\% depending on the measurement, and we
+could not tell which version came first. \emph{RQ3: bundled scripts are common and often powerful.} 11.9\% of
+distinct skills ship a script, 77\% of those can change the system or use the network, and such skills are more
+common among the 1\% most-copied skills than in a random sample.
 
-\emph{RQ2: harmful edits exist but are rare and hard to pin down.} We found a repeated pattern of hidden,
-encoded shell commands in at least 123 skill contents across 19 repositories, often next to a near-identical clean
-copy. But the share of edited copies that add commands depends heavily on how it is measured (from 0.9\% to
-19.5\%), is driven by a few skill families, and does not differ reliably between popular and random skills. Most
-added commands are ordinary setup steps. Without a record of who copied whom, we could not tell which version
-came first.
-
-\emph{RQ3: bundled scripts are common and often powerful.} About 1 in 8 distinct skills (11.9\%) ships at least one
-script, and 77\% of those skills include a script that changes files on the machine or uses the network. Across
-the whole dataset, these powerful skills are copied about as often as harmless ones, but among the 1\% most-copied
-skills they are clearly more common than in a random sample.
-
-\paragraph{Contributions.} (1) A measurement of how far agent skills fall behind their
-repositories, their copy sources, and the tools and models they name. (2) A method for comparing edited copies of a
-skill with a reference version when no registry records their history, and evidence of an encoded-command pattern
-spread through copies. (3) A static, no-execution classification of more than 1.2 million bundled script files by
-what they can do. (4) A replication package with all scripts and hand-labelled samples.
-
-Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} describes the data and methods,
-Section~\ref{sec:results} reports results, Section~\ref{sec:discussion} discusses them and the threats to their
-validity, and Section~\ref{sec:conclusion} concludes.
+\paragraph{Contributions.} (1) A measurement of how far skills fall behind their repositories, copy
+sources, and the tools and models they name. (2) A method for comparing edited copies with a reference version
+when no registry records their history, and evidence of an encoded-command pattern spread through copies. (3) A
+static classification of 1.2 million bundled script files by what they can do. (4) A replication package with all
+scripts and hand-labelled samples.
