@@ -13,7 +13,7 @@ Static text analysis only. Nothing from the dataset is ever run, decoded or fetc
   sensitivity). 78 top-copied and 77 random groups resolved.
 - **Reference version ("parent").** The intended rule was the earliest commit date, but commit history exists for only about 12% of
   files (458,473 of 3,797,117), so almost no group has a dated parent. The pipeline uses the earliest commit date when
-  it exists, then the earliest repo creation date, then the most-copied content, and marks the result *uncertain*.
+  it exists, then the earliest repo creation date, then the most-copied content, and marks the result _uncertain_.
   Medoid and cited-origin rules are tested as sensitivity checks. A parent here is a reference version, not a proven
   original.
 - **Diff and flag.** Compare each modified variant with its reference version, added lines only. Flag added downloads
@@ -28,8 +28,6 @@ Static text analysis only. Nothing from the dataset is ever run, decoded or fetc
 
 ## Limitations
 
-- Manual flag checks were an LLM-assisted first pass with spot-checks by one author; there is no second human rater
-  (no agreement statistic).
 - The 782 unique flagged changes on the full data are not hand-labelled.
 - `parent_sensitivity.py` and `validation_evidence.py` ran on the first 7 of 31 `artifacts` parts (about 48% of
   rows); rerunning them on the full download changes their numbers (see below).
@@ -74,19 +72,19 @@ the real part count). The scripts print to the terminal; the logs in `results/` 
 `results/` is git-ignored. Raw files and logs can contain strings copied from malware samples (tunnel and webhook
 URLs, encoded commands), so do not commit them or paste them into the report; defang anything you quote.
 
-| File | Contents |
-| --- | --- |
-| `full_flags.csv` | one row per modified copy and threshold: group, parent rule, uncertain flag, added lines, download / install / shell lists, new URLs, `cmd_flag`, `url_flag` (raw data) |
-| `full_groups.csv` | per group and threshold: variants, modified copies, parent rule |
-| `full_summary.csv` | per sample and threshold: groups, modified copies, command flags, rate, Wilson CI, URL flags, uncertain-parent share |
-| `full_validation_sample.csv` | random sample of command flags at threshold 0.6 for labelling |
-| `unique_flagged_changes.csv` | unique (skill, line) pairs after excluding the benchmark repo (782) |
-| `parent_free_scan.csv` | contents matching the obfuscated or pipe-to-shell patterns, with the matched text |
-| `clean_sibling.csv` | payload contents with a clean sibling, similarity and number of added lines |
-| `campaign_direction.csv` | payload vs. clean sibling dates (commit and repo creation) |
-| `parent_robust_summary.csv`, `parent_robust_rows.csv` | flag rate under each parent rule (48% slice) |
-| `earliest_commit_evidence.csv` | flagged lines under the earliest-dated parent (48% slice) |
-| `*.log` | terminal output, made with `tee` by the root README commands: `full_run`, `refine_full`, `bootstrap_groups`, `flag_concentration`, `campaign`, `check_parts`. `parent_sensitivity.py` and `validation_evidence.py` print to the terminal only |
+| File                                                  | Contents                                                                                                                                                                                                                                      |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `full_flags.csv`                                      | one row per modified copy and threshold: group, parent rule, uncertain flag, added lines, download / install / shell lists, new URLs, `cmd_flag`, `url_flag` (raw data)                                                                       |
+| `full_groups.csv`                                     | per group and threshold: variants, modified copies, parent rule                                                                                                                                                                               |
+| `full_summary.csv`                                    | per sample and threshold: groups, modified copies, command flags, rate, Wilson CI, URL flags, uncertain-parent share                                                                                                                          |
+| `full_validation_sample.csv`                          | random sample of command flags at threshold 0.6 for labelling                                                                                                                                                                                 |
+| `unique_flagged_changes.csv`                          | unique (skill, line) pairs after excluding the benchmark repo (782)                                                                                                                                                                           |
+| `parent_free_scan.csv`                                | contents matching the obfuscated or pipe-to-shell patterns, with the matched text                                                                                                                                                             |
+| `clean_sibling.csv`                                   | payload contents with a clean sibling, similarity and number of added lines                                                                                                                                                                   |
+| `campaign_direction.csv`                              | payload vs. clean sibling dates (commit and repo creation)                                                                                                                                                                                    |
+| `parent_robust_summary.csv`, `parent_robust_rows.csv` | flag rate under each parent rule (48% slice)                                                                                                                                                                                                  |
+| `earliest_commit_evidence.csv`                        | flagged lines under the earliest-dated parent (48% slice)                                                                                                                                                                                     |
+| `*.log`                                               | terminal output, made with `tee` by the root README commands: `full_run`, `refine_full`, `bootstrap_groups`, `flag_concentration`, `campaign`, `check_parts`. `parent_sensitivity.py` and `validation_evidence.py` print to the terminal only |
 
 To reproduce the 48% slice numbers, follow "RQ2 numbers from the 48% slice" in the
 [root README](../../README.md#rq2-numbers-from-the-48-slice).

@@ -144,7 +144,7 @@ Every table and figure in the report, and where it comes from:
 | Table `tab:rq2-rates` (RQ2 pooled command-flag rates, groups, modified copies)       | `analysis/rq2_modified_copies/rq2_full.py`              | `results/rq2_modified_copies/full_summary.csv`             |
 | Table `tab:rq2-rates` (group-bootstrap CIs and top-minus-random difference)          | `analysis/rq2_modified_copies/bootstrap_groups.py`      | `results/rq2_modified_copies/bootstrap_groups.log`         |
 | Table `tab:rq2-rates` caption (benchmark excluded), text (unique pairs, groups with a flag) | `analysis/rq2_modified_copies/refine_full.py`    | `results/rq2_modified_copies/refine_full.log`, `unique_flagged_changes.csv` |
-| Table `tab:rq2-conc` (rate without the top 1, 3, 5 flag-groups), text (flag types)   | `analysis/rq2_modified_copies/flag_concentration.py`    | `results/rq2_modified_copies/flag_concentration.log`       |
+| Table `tab:rq2-rates` (rate without the top 1, 3, 5 flag-groups), text (flags per skill family) | `analysis/rq2_modified_copies/flag_concentration.py`    | `results/rq2_modified_copies/flag_concentration.log`       |
 | Text, Results RQ2 (threshold sensitivity 0.5 / 0.6 / 0.8)                            | `analysis/rq2_modified_copies/rq2_full.py`              | `results/rq2_modified_copies/full_summary.csv`             |
 | Text, Results RQ2 (templated lure, clean siblings, direction)                        | `analysis/rq2_modified_copies/campaign.py`              | `results/rq2_modified_copies/parent_free_scan.csv`, `clean_sibling.csv`, `campaign_direction.csv` |
 | Text, Results RQ2 (parent-rule sensitivity, 48% slice, see below)                    | `analysis/rq2_modified_copies/parent_sensitivity.py`    | `results/rq2_modified_copies/parent_robust_summary.csv`    |
@@ -193,7 +193,7 @@ cd paper && latexmk -pdf main.tex
 ```
 scripts/         data download (download_data.py) and a quick look at the data (explore.py)
 src/gitskills/   shared code (DuckDB loader, paths)
-analysis/        one folder per RQ (rq1_staleness, rq2_modified_copies, rq3_bundled_scripts); see analysis/README.md
+analysis/        one folder per RQ (rq1_staleness, rq2_modified_copies, rq3_bundled_scripts)
 paper/           LaTeX source of the report (sections/, figures/, refs.bib)
 data/            downloaded dataset (git-ignored)
 results/         generated tables and figures (git-ignored; final figures are copied to paper/figures/)

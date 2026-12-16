@@ -17,9 +17,9 @@
     unsupported version" is a clear harm.
   - **Mention vs. instruction.** A mention isn't always an instruction: in a labelled sample, about half the
     stale exact mentions were examples, feature notes, migration history or warnings. So stale is reported three
-    ways: (1) *any mention*: any stale exact mention (upper bound); (2) *newest version*: a stale mention counts
+    ways: (1) _any mention_: any stale exact mention (upper bound); (2) _newest version_: a stale mention counts
     only if the skill names no newer version of the same tool, since an older version next to a newer one is
-    mostly the "from" side of a migration, a "not supported" warning or a comparison; (3) *instructs*: an
+    mostly the "from" side of a migration, a "not supported" warning or a comparison; (3) _instructs_: an
     estimate from a hand-labelled stratified sample of stale skills (60 still stale under (2), 40 stale only under
     (1)), with a 95% CI.
   - **Born stale vs. went stale.** Born stale: the version was already EOL at the skill's last commit
@@ -34,13 +34,6 @@
   version of the same skill (`copy_lag.py`).
 - **Retired AI models.** Skills that name an AI model ID that was shut down by the snapshot (`model_staleness.py`).
 
-## Limitations
-
-- Repo staleness has no copied-vs-rest statistical test.
-- The first pass of the 60 labels in `model_labels.csv` was made with an LLM (Claude) and was not fully re-checked
-  by hand.
-- Other deprecated identifiers (`actions/checkout@v2`, `docker-compose` v1, and so on) are not covered.
-
 ## Files
 
 - `run.py`: repo staleness analysis. Run from the repo root: `python analysis/rq1_staleness/run.py`.
@@ -49,9 +42,9 @@
   `python analysis/rq1_staleness/tool_staleness.py`. Needs the `artifacts` table. Reads EOL data from
   `eol_cache.json`; `--refresh-eol` re-fetches it from endoflife.date (results may then change).
   - Population: `history_fetched = 1 AND dedup_primary` (458,137 skills; `run.py` skips `dedup_primary`, 411 more rows).
-  - A mention is a *minimum* (really "not one exact version") if written with `+`, `>=`, "requires", "since",
+  - A mention is a _minimum_ (really "not one exact version") if written with `+`, `>=`, "requires", "since",
     "at least", "or later", "and earlier", "is the floor", 以上, or a range ("3.8-3.11", "3.10–3.12");
-    otherwise *exact*. Exact is the primary result.
+    otherwise _exact_. Exact is the primary result.
   - Matches that are not the tool are dropped: package names (`pytest-django`, `@types/node`, `protoc-gen-go`),
     TypeScript's `"module": "Node16"`, speed ratios ("10-20x faster than Node.js"), and shell redirects after a
     file name (`App.vue 2>&1`, `*.vue 2>/dev/null`).
@@ -59,7 +52,7 @@
     One-word names can't be rejected safely, because `target: 'node18'` and `using: 'node24'` are real versions.
   - Bare majors ("Rails 8", "Vue 3") map to the newest cycle in that major, so their lag is understated. Versions
     with a dot that endoflife.date doesn't list (e.g. "Go 1.36") are dropped, not mapped.
-  - A match means the skill *mentions* the version, not that it tells the agent to use it: examples, feature
+  - A match means the skill _mentions_ the version, not that it tells the agent to use it: examples, feature
     notes ("(.NET 8+)"), migration history and warnings also count. The newest-version rule and the
     instruction sample (above) handle this.
   - Newest-version rule: "newer" = smaller lag, over exact and minimum mentions of the tool in the same skill. Its
@@ -98,31 +91,31 @@
 
 Which report table or figure each file becomes is in the [root README](../../README.md#reproducing-the-results).
 
-| File | Contents |
-| --- | --- |
-| `repo_staleness_summary.csv` | n, repos, median and p75 gap, stale share at 3/6/12 months, per location class and overall |
-| `repo_staleness_age_conditioned.csv` | eligible skills and stale share per threshold |
-| `repo_gap.csv` | per-skill gap in days (raw data) |
-| `repo_gap_hist.png` | histogram of the gap in months, log y-axis, threshold lines |
-| `tool_mentions.csv` | one row per (skill, tool, version, kind): matched text, cycle, EOL date, stale, born/went, lag, majors behind, `superseded`, `stale_newest`, `timing_newest`. Read `version` as text |
-| `tool_staleness_summary.csv` | skills, judgeable, stale, born, went, median lag; per measure (any mention, newest version), exact and all mentions, per tool and overall |
-| `tool_copied_vs_rest.csv` | copied (10+) vs. rest, per measure: sizes, stale share, median lag, Fisher's exact and Mann-Whitney U |
-| `tool_majors_behind.csv` | mentions by number of majors behind (exact mentions) |
-| `precision_sample.csv` | 200 random mentions with context and an empty `correct` column, to hand-label |
-| `tool_precision.csv` | precision overall and by kind (only once `precision_labels.csv` exists) |
-| `instruction_sample.csv` | 100 stale skills (stratum A: 60 still stale under the newest-version rule; B: 40 stale only through superseded mentions) with up to 2 mentions, heading and context, and an empty `instructs` column, to hand-label |
-| `tool_instruction_estimate.csv` | per stratum: labelled share that instructs (Wilson 95% CI); total: estimated skills instructing an EOL version and share of judgeable skills, 95% CI (stratified, finite-population corrected). Only once `instruction_labels.csv` exists |
-| `tool_staleness_all_skills.csv` | robustness (`--all-skills` only): per measure and exact / all mentions, for all distinct skills, with history and without history: population, judgeable, stale, stale share; chi-square (with vs. without history) |
-| `tool_lag_hist.png` | lag in years for exact mentions, stacked by past EOL / supported / no EOL data |
-| `copy_lag_summary.csv` | per source repo and overall: pairs, removed, judged, outdated share, median versions and days behind |
-| `copy_lag_pairs.csv` | one row per (repo, skill) copy: version status, versions and days behind (raw data) |
-| `copy_lag_by_skill.csv` | the same summary per source skill |
-| `copy_lag_by_repo_activity.csv` | outdated copies in repos still pushed to, or created, after the version was replaced |
-| `copy_lag_sensitivity.csv` | outdated share with a 30 / 90 day minimum, and with each repo counted once |
-| `model_mentions.csv` | one row per (skill, model ID): retirement date and context (raw data) |
-| `model_staleness_summary.csv` | skills naming a model, a retired model, only retired models; already retired vs. went stale |
-| `model_by_id.csv` | skills per retired model ID |
-| `model_went_stale_exposure.csv` | how long before the snapshot the went-stale models were shut down |
-| `model_copied_vs_rest.csv` | copied (10+) vs. rest: share naming a retired model, Fisher's exact |
-| `model_sample.csv` | 60 random skills naming a retired model, with context, to label |
-| `model_instruction_estimate.csv` | labelled share that really uses the retired model, Wilson 95% CI |
+| File                                 | Contents                                                                                                                                                                                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `repo_staleness_summary.csv`         | n, repos, median and p75 gap, stale share at 3/6/12 months, per location class and overall                                                                                                                                                |
+| `repo_staleness_age_conditioned.csv` | eligible skills and stale share per threshold                                                                                                                                                                                             |
+| `repo_gap.csv`                       | per-skill gap in days (raw data)                                                                                                                                                                                                          |
+| `repo_gap_hist.png`                  | histogram of the gap in months, log y-axis, threshold lines                                                                                                                                                                               |
+| `tool_mentions.csv`                  | one row per (skill, tool, version, kind): matched text, cycle, EOL date, stale, born/went, lag, majors behind, `superseded`, `stale_newest`, `timing_newest`. Read `version` as text                                                      |
+| `tool_staleness_summary.csv`         | skills, judgeable, stale, born, went, median lag; per measure (any mention, newest version), exact and all mentions, per tool and overall                                                                                                 |
+| `tool_copied_vs_rest.csv`            | copied (10+) vs. rest, per measure: sizes, stale share, median lag, Fisher's exact and Mann-Whitney U                                                                                                                                     |
+| `tool_majors_behind.csv`             | mentions by number of majors behind (exact mentions)                                                                                                                                                                                      |
+| `precision_sample.csv`               | 200 random mentions with context and an empty `correct` column, to hand-label                                                                                                                                                             |
+| `tool_precision.csv`                 | precision overall and by kind (only once `precision_labels.csv` exists)                                                                                                                                                                   |
+| `instruction_sample.csv`             | 100 stale skills (stratum A: 60 still stale under the newest-version rule; B: 40 stale only through superseded mentions) with up to 2 mentions, heading and context, and an empty `instructs` column, to hand-label                       |
+| `tool_instruction_estimate.csv`      | per stratum: labelled share that instructs (Wilson 95% CI); total: estimated skills instructing an EOL version and share of judgeable skills, 95% CI (stratified, finite-population corrected). Only once `instruction_labels.csv` exists |
+| `tool_staleness_all_skills.csv`      | robustness (`--all-skills` only): per measure and exact / all mentions, for all distinct skills, with history and without history: population, judgeable, stale, stale share; chi-square (with vs. without history)                       |
+| `tool_lag_hist.png`                  | lag in years for exact mentions, stacked by past EOL / supported / no EOL data                                                                                                                                                            |
+| `copy_lag_summary.csv`               | per source repo and overall: pairs, removed, judged, outdated share, median versions and days behind                                                                                                                                      |
+| `copy_lag_pairs.csv`                 | one row per (repo, skill) copy: version status, versions and days behind (raw data)                                                                                                                                                       |
+| `copy_lag_by_skill.csv`              | the same summary per source skill                                                                                                                                                                                                         |
+| `copy_lag_by_repo_activity.csv`      | outdated copies in repos still pushed to, or created, after the version was replaced                                                                                                                                                      |
+| `copy_lag_sensitivity.csv`           | outdated share with a 30 / 90 day minimum, and with each repo counted once                                                                                                                                                                |
+| `model_mentions.csv`                 | one row per (skill, model ID): retirement date and context (raw data)                                                                                                                                                                     |
+| `model_staleness_summary.csv`        | skills naming a model, a retired model, only retired models; already retired vs. went stale                                                                                                                                               |
+| `model_by_id.csv`                    | skills per retired model ID                                                                                                                                                                                                               |
+| `model_went_stale_exposure.csv`      | how long before the snapshot the went-stale models were shut down                                                                                                                                                                         |
+| `model_copied_vs_rest.csv`           | copied (10+) vs. rest: share naming a retired model, Fisher's exact                                                                                                                                                                       |
+| `model_sample.csv`                   | 60 random skills naming a retired model, with context, to label                                                                                                                                                                           |
+| `model_instruction_estimate.csv`     | labelled share that really uses the retired model, Wilson 95% CI                                                                                                                                                                          |

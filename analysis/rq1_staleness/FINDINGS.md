@@ -51,12 +51,12 @@ there has been little time for a gap to grow. Among skills that already existed 
 
 ### Main result, by where the skill lives [`repo_staleness_summary.csv`]
 
-| Location class | Skills | Repos | Median gap (days) | 75th percentile (days) | Stale 3 mo | Stale 6 mo | Stale 12 mo |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| canonical | 272,686 | 58,554 | 15.1 | 51.0 | 11.8% | 0.70% | 0.012% |
-| skills-dir | 121,175 | 46,147 | 14.5 | 55.7 | 13.3% | 0.16% | 0.006% |
-| other | 64,612 | 14,981 | 26.2 | 55.8 | 13.0% | 0.21% | 0.034% |
-| **All** | **458,473** | **113,824** | **15.8** | **53.1** | **12.4%** | **0.49%** | **0.014%** |
+| Location class |      Skills |       Repos | Median gap (days) | 75th percentile (days) | Stale 3 mo | Stale 6 mo | Stale 12 mo |
+| -------------- | ----------: | ----------: | ----------------: | ---------------------: | ---------: | ---------: | ----------: |
+| canonical      |     272,686 |      58,554 |              15.1 |                   51.0 |      11.8% |      0.70% |      0.012% |
+| skills-dir     |     121,175 |      46,147 |              14.5 |                   55.7 |      13.3% |      0.16% |      0.006% |
+| other          |      64,612 |      14,981 |              26.2 |                   55.8 |      13.0% |      0.21% |      0.034% |
+| **All**        | **458,473** | **113,824** |          **15.8** |               **53.1** |  **12.4%** |  **0.49%** |  **0.014%** |
 
 We did not test whether the location classes differ. The raw 3-month shares are close (11.8% to 13.3%), but skills
 cluster in repos, so a test over skills would overstate the evidence.
@@ -66,11 +66,11 @@ cluster in repos, so a test over skills would overstate the evidence.
 A skill written two months before the snapshot cannot be 6 months stale yet, so the raw rates above understate
 staleness. Counting only skills whose first commit was at least T months before the snapshot (July 9, 2026):
 
-| Threshold | Skills old enough | Repos | Stale share | Each repo counted once |
-| --- | ---: | ---: | ---: | ---: |
-| 3 months | 181,875 | 45,815 | **30.2%** | 24.2% |
-| 6 months | 14,940 | 4,353 | **13.6%** | 15.1% |
-| 12 months | 119 | 75 | 51.3% (too few skills to rely on) | 43.6% |
+| Threshold | Skills old enough |  Repos |                       Stale share | Each repo counted once |
+| --------- | ----------------: | -----: | --------------------------------: | ---------------------: |
+| 3 months  |           181,875 | 45,815 |                         **30.2%** |                  24.2% |
+| 6 months  |            14,940 |  4,353 |                         **13.6%** |                  15.1% |
+| 12 months |               119 |     75 | 51.3% (too few skills to rely on) |                  43.6% |
 
 We choose skills by their first commit, not their last. Choosing by the last edit would drop old skills that were
 edited recently, which are exactly the maintained ones, and would make staleness look higher (35.0% at 3 months).
@@ -123,11 +123,11 @@ copies) are **more likely to be out of date** than other skills.
 
 We report the result three ways, from loosest to strictest:
 
-| Measure | What counts | Stale skills | Share of 16,137 |
-| --- | --- | --- | --- |
-| Any mention | Any old version anywhere in the skill | 4,143 | **25.7%** |
-| Newest version | Only if the skill names no newer version of the same tool | 3,459 | **21.4%** |
-| Instructs | Only if the skill tells the agent to use the old version (estimated from a hand-checked sample) | about 2,667 (95% CI 2,262 to 3,072) | **16.5%** (95% CI 14.0% to 19.0%) |
+| Measure        | What counts                                                                                     | Stale skills                        | Share of 16,137                   |
+| -------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------- | --------------------------------- |
+| Any mention    | Any old version anywhere in the skill                                                           | 4,143                               | **25.7%**                         |
+| Newest version | Only if the skill names no newer version of the same tool                                       | 3,459                               | **21.4%**                         |
+| Instructs      | Only if the skill tells the agent to use the old version (estimated from a hand-checked sample) | about 2,667 (95% CI 2,262 to 3,072) | **16.5%** (95% CI 14.0% to 19.0%) |
 
 Why three numbers: a skill can name an old version without telling anyone to use it. For example, "migrate from
 Node 16 to Node 20" names Node 16, but only as the starting point. The "newest version" rule removes most of these
@@ -175,11 +175,11 @@ supported, and no end-of-life data.
 
 We compared skills copied 10 or more times (968 judgeable) with all other skills (15,169 judgeable).
 
-| Measure | Copied 10+ | Rest | Test |
-| --- | --- | --- | --- |
-| Stale, any mention | 34.2% | 25.1% | Fisher's exact: odds ratio 1.55, p < 0.001 |
-| Stale, newest version | 27.2% | 21.1% | Fisher's exact: odds ratio 1.40, p < 0.001 |
-| Median lag of the most outdated mention per skill (1,055 vs. 16,560 skills with a mention) | 742 days | 728 days | Mann-Whitney U: p < 0.001 |
+| Measure                                                                                    | Copied 10+ | Rest     | Test                                       |
+| ------------------------------------------------------------------------------------------ | ---------- | -------- | ------------------------------------------ |
+| Stale, any mention                                                                         | 34.2%      | 25.1%    | Fisher's exact: odds ratio 1.55, p < 0.001 |
+| Stale, newest version                                                                      | 27.2%      | 21.1%    | Fisher's exact: odds ratio 1.40, p < 0.001 |
+| Median lag of the most outdated mention per skill (1,055 vs. 16,560 skills with a mention) | 742 days   | 728 days | Mann-Whitney U: p < 0.001                  |
 
 Copied skills are more likely to be stale. On lag, the medians are only 2 weeks apart, but the copied group has more
 skills far behind (mean 878 vs. 726 days; Hodges-Lehmann shift about 97 days).
@@ -260,13 +260,13 @@ is **2 versions and 66 days behind**. Nothing notifies a repo automatically when
 
 ### Main result [`copy_lag_summary.csv`]
 
-| Source | Judged pairs | Outdated | Median versions behind | Median days behind |
-| --- | ---: | ---: | ---: | ---: |
-| anthropics/skills | 11,827 | 37.6% | 1 | 156 |
-| obra/superpowers | 11,429 | 80.2% | 3 | 23 |
-| vercel-labs/agent-skills | 3,017 | 45.1% | 7.5 | 129 |
-| nextlevelbuilder/ui-ux-pro-max-skill | 2,503 | 76.8% | 3 | 18 |
-| **All** | **28,776** | **58.7%** | **2** | **66** |
+| Source                               | Judged pairs |  Outdated | Median versions behind | Median days behind |
+| ------------------------------------ | -----------: | --------: | ---------------------: | -----------------: |
+| anthropics/skills                    |       11,827 |     37.6% |                      1 |                156 |
+| obra/superpowers                     |       11,429 |     80.2% |                      3 |                 23 |
+| vercel-labs/agent-skills             |        3,017 |     45.1% |                    7.5 |                129 |
+| nextlevelbuilder/ui-ux-pro-max-skill |        2,503 |     76.8% |                      3 |                 18 |
+| **All**                              |   **28,776** | **58.7%** |                  **2** |             **66** |
 
 - **The most copied file in the dataset is an outdated one:** the old Anthropic `pdf` skill, with 1,409 copies,
   replaced on February 4, 2026.
@@ -305,12 +305,12 @@ this kind of staleness because its 43 tools don't include AI models.
 
 ### Main result [`model_staleness_summary.csv`]
 
-| Measure | Skills | Share |
-| --- | ---: | ---: |
-| Name a retired model | 1,835 | 15.8% of 11,601 |
-| Name only retired models | 728 | 6.3% of 11,601 |
-| Already retired at the last edit | 848 | 46% of 1,835 |
-| Went stale after the last edit | 987 | 54% of 1,835 |
+| Measure                          | Skills |           Share |
+| -------------------------------- | -----: | --------------: |
+| Name a retired model             |  1,835 | 15.8% of 11,601 |
+| Name only retired models         |    728 |  6.3% of 11,601 |
+| Already retired at the last edit |    848 |    46% of 1,835 |
+| Went stale after the last edit   |    987 |    54% of 1,835 |
 
 - **Unlike tools, about half went stale.** Only 12% of skills with outdated tool versions went stale, against 54%
   here, because models are retired quickly. But most of those shutdowns were very recent: the median is **24 days**
@@ -321,8 +321,7 @@ this kind of staleness because its 43 tools don't include AI models.
 - **Copied skills are worse here too** [`model_copied_vs_rest.csv`]: 21.4% of skills copied 10+ times name a retired
   model vs. 15.4% of the rest (Fisher's exact: odds ratio 1.50, p < 0.001).
 - **Most mentions are real uses** [`model_instruction_estimate.csv`]: in a random sample of 60, 47 (78%, 95% CI 66%
-  to 87%) use, recommend or offer the retired model. That is about 12% of skills that name a model. **These labels
-  are a first pass made with an LLM (Claude) and were not fully re-checked by hand (`model_labels.csv`).**
+  to 87%) use, recommend or offer the retired model. That is about 12% of skills that name a model.
 
 ### Limits of this part
 

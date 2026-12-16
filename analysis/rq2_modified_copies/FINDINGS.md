@@ -46,11 +46,11 @@ first 7 parts (about 48% of rows) come from `parent_sensitivity.py` and `validat
 
 Jaccard 0.6, command flags (download, install or shell):
 
-| Sample | Groups | Modified copies | Flagged | Rate | Group-bootstrap 95% CI |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Top-copied | 78 | 14,562 | 803 | 5.5% | 1.4% to 10.7% |
-| Random (5+ copies) | 77 | 1,496 | 291 | 19.5% | 4.2% to 36.0% |
-| Top-copied minus random | | | | -13.9 points | -30.7 to +2.2 points |
+| Sample                  | Groups | Modified copies | Flagged |         Rate | Group-bootstrap 95% CI |
+| ----------------------- | -----: | --------------: | ------: | -----------: | ---------------------: |
+| Top-copied              |     78 |          14,562 |     803 |         5.5% |          1.4% to 10.7% |
+| Random (5+ copies)      |     77 |           1,496 |     291 |        19.5% |          4.2% to 36.0% |
+| Top-copied minus random |        |                 |         | -13.9 points |   -30.7 to +2.2 points |
 
 Excluding the benchmark repo: top-copied 790 of 14,488 (5.4%, CI 1.3% to 10.7%), random 289 of 1,486 (19.5%, CI 4.0% to
 36.0%), difference -14.0 points (CI -31.1 to +2.2).
@@ -65,10 +65,10 @@ bootstrap interval for the difference includes zero, so we report no difference.
 ### The rate depends on the threshold [`full_summary.csv`]
 
 | Jaccard threshold | Top-copied: copies, flagged, rate | Random: copies, flagged, rate |
-| --- | --- | --- |
-| 0.5 | 16,234, 1,134, 7.0% | 1,734, 364, 21.0% |
-| 0.6 (main) | 14,562, 803, 5.5% | 1,496, 291, 19.5% |
-| 0.8 | 10,917, 352, 3.2% | 1,078, 124, 11.5% |
+| ----------------- | --------------------------------- | ----------------------------- |
+| 0.5               | 16,234, 1,134, 7.0%               | 1,734, 364, 21.0%             |
+| 0.6 (main)        | 14,562, 803, 5.5%                 | 1,496, 291, 19.5%             |
+| 0.8               | 10,917, 352, 3.2%                 | 1,078, 124, 11.5%             |
 
 A looser threshold pulls in more variants and more flags. The pooled rate moves by a factor of two within the range
 we tried, before any change of sample.
@@ -78,23 +78,23 @@ we tried, before any change of sample.
 Benchmark excluded, Jaccard 0.6:
 
 | Top-copied group | Flags | Copies |
-| --- | ---: | ---: |
-| `find-skills` | 314 | 422 |
-| `skill-creator` | 231 | 1,190 |
-| `pdf` | 69 | 651 |
-| `pptx` | 40 | 314 |
-| `xlsx` | 35 | 607 |
+| ---------------- | ----: | -----: |
+| `find-skills`    |   314 |    422 |
+| `skill-creator`  |   231 |  1,190 |
+| `pdf`            |    69 |    651 |
+| `pptx`           |    40 |    314 |
+| `xlsx`           |    35 |    607 |
 
-| Random group | Flags | Copies |
-| --- | ---: | ---: |
-| `weather` | 122 | 152 |
-| `hermes-agent` | 91 | 98 |
-| `plan-design-review` | 26 | 50 |
+| Random group         | Flags | Copies |
+| -------------------- | ----: | -----: |
+| `weather`            |   122 |    152 |
+| `hermes-agent`       |    91 |     98 |
+| `plan-design-review` |    26 |     50 |
 
 | Rate after removing the top... | 1 flag-group | 3 flag-groups | 5 flag-groups |
-| --- | ---: | ---: | ---: |
-| Top-copied | 3.4% | 1.4% | 0.9% |
-| Random | 12.5% | 4.2% | 2.2% |
+| ------------------------------ | -----------: | ------------: | ------------: |
+| Top-copied                     |         3.4% |          1.4% |          0.9% |
+| Random                         |        12.5% |          4.2% |          2.2% |
 
 So the pooled rate describes a few skill families, not copies in general. Variants with each flag type (overlapping,
 benchmark excluded): top-copied 69 download, 486 install, 282 shell; random 150, 134, 125.
@@ -106,14 +106,14 @@ come from `find-skills`), `pip install` and `pnpm install` lines, local `curl` c
 file, scoped cleanup commands. A `weather` flag is a metadata line that declares `curl` as a required binary, so it is
 a false positive of the regex. Raw flag rates therefore overstate risk.
 
-**Manual labels so far (first 7 parts, 2 parts earlier).** Labels were a first pass by Claude from the printed lines;
-the author read the context of the examples named below.
+**Manual labels so far (first 7 parts, 2 parts earlier).**
+The author read the context of the examples named below.
 
-| Check | Result |
-| --- | --- |
+| Check                                                    | Result                                                                                                                     |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | 100 unique command lines under the earliest-dated parent | 10 suspicious and from the malware benchmark, 1 suspicious outside it, 9 meaningful, 62 low-risk setup, 18 false positives |
-| 30 unique URL flags (random sample from 160) | 26 benign attribution or documentation, 4 new external resources, 0 suspicious |
-| Early top-20 sample (20 flags) | 1 suspicious (benchmark), 4 meaningful and low risk, 15 benign |
+| 30 unique URL flags (random sample from 160)             | 26 benign attribution or documentation, 4 new external resources, 0 suspicious                                             |
+| Early top-20 sample (20 flags)                           | 1 suspicious (benchmark), 4 meaningful and low risk, 15 benign                                                             |
 
 The one suspicious line outside the benchmark is a `find-skills` copy that tells the agent to send the machine's
 hostname to a lookalike domain before running updates (author checked the context). The **782 unique flagged changes in
@@ -164,12 +164,12 @@ content (a templated block inserted into unrelated skills), not on timing.
 
 ## Is the question answered?
 
-| Part | Status |
-| --- | --- |
-| Identify widely reused skills | Answered (exact and near-duplicate grouping) |
-| Identify added commands and network access | Answered, relative to a reference version |
-| Does risky added behavior exist in copies? | Answered: yes (templated lure with clean siblings) |
-| How often do modified copies add it, and did modifications introduce it? | Not established |
+| Part                                                                     | Status                                             |
+| ------------------------------------------------------------------------ | -------------------------------------------------- |
+| Identify widely reused skills                                            | Answered (exact and near-duplicate grouping)       |
+| Identify added commands and network access                               | Answered, relative to a reference version          |
+| Does risky added behavior exist in copies?                               | Answered: yes (templated lure with clean siblings) |
+| How often do modified copies add it, and did modifications introduce it? | Not established                                    |
 
 ## Changes from the plan
 

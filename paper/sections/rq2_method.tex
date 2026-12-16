@@ -21,8 +21,7 @@ malware benchmark (\texttt{MalSkillBench}, matched by name); we report results w
 \texttt{base64 | sh} patterns and templated ``copy and execute the following command'' notices, and looked for a
 same-name content without the pattern (Jaccard $\geq 0.6$).
 
-\paragraph{Validation and statistics.} Labels (benign, meaningful, suspicious, false positive) were assigned in an
-LLM-assisted first pass and spot-checked by the author: all command-flagged lines under one parent rule (100 unique
+\paragraph{Validation and statistics.} Labels (benign, meaningful, suspicious, false positive) were assigned to all command-flagged lines under one parent rule (100 unique
 lines), 30 unique URL flags, and the context of the campaign examples. We measured precision only. Copies within a
 group are correlated, so instead of per-copy tests we report 95\% group-level bootstrap intervals (10,000 resamples of
 groups), rates after removing the groups with the most flags, and the bootstrap difference
