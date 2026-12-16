@@ -1,36 +1,20 @@
 # RQ3: Bundled scripts
 
-**Owner:** Chloe
-
 **Question:** How often do skills bundle executable files, and how widely are these skills copied?
-Planned experiment: [project plan](../../docs/project_plan.md#experiments).
 
-## First thing to check
+## Method notes
 
-Does `artifact_siblings` include the scripts' contents, or only paths and flags? Run `run.py` after downloading the
-table.
-
-**Verified:** The Parquet table includes `content`, `content_fetched`, and `skipped_reason`, so scripts are classified directly from the pinned Hugging Face snapshot without scraping GitHub. Skills whose bundled scripts lack fetched text (`9,169` distinct skills; `0.49%`) are reported separately as `uninspectable`.
-
-**Never execute a script from the dataset.**
-
-## Done when
-
-- [x] Full `artifacts` and `artifact_siblings` tables processed via `run.py` with zero script execution (~12 min runtime).
-- [x] Prevalence of bundled scripts computed across all `1,877,981` distinct skills and broken down by extension (13 script extensions).
-- [x] Per-language static classifier (Python AST + comment-stripped regex) assigns every scripted skill its highest capability tier (`read_only`, `modify_system`, `use_network`, or `uninspectable`).
-- [x] Stratified 60-script manual audit completed (`audit_labeled.csv`) with accuracy, per-tier precision/recall, and Cohen's κ computed (`audit_agreement.csv`).
-- [x] Copy-spread comparisons evaluated with Mann-Whitney U (with rank-biserial effect sizes), Kruskal-Wallis across tiers, and a Chi-square test comparing top-1% copied skills ($\ge 17$ copies) against a `10,000`-skill random sample.
-
-## Tasks
-
-- [x] Share of skills with bundled scripts, by extension (.sh, .py, .js, ...)
-- [x] Copy counts for skills with vs. without scripts
-- [x] Static classifier: read-only / modifies files or system / uses network (rules per language)
-- [x] Hand-check a sample of classified scripts; report agreement
-- [x] Compare copy spread across the three groups (with a statistical test, for example Mann-Whitney U)
-- [x] Top-copied skills vs. random sample, reported separately, with a statistical test
-- [x] `FINDINGS.md`: answer, numbers, charts, threats to validity
+- The `artifact_siblings` Parquet table includes `content`, `content_fetched` and `skipped_reason`, so scripts are
+  classified directly from the pinned Hugging Face snapshot without fetching anything from GitHub. Skills whose
+  bundled scripts lack fetched text (9,169 distinct skills, 0.49%) are reported separately as `uninspectable`.
+- Static analysis only: no script from the dataset is ever executed.
+- `run.py` streams all 45 `artifact_siblings` parts (about 12 minutes) and assigns every scripted skill its highest
+  capability tier (`read_only`, `modify_system`, `use_network`, `uninspectable`) with a per-language static
+  classifier (Python AST plus comment-stripped regex).
+- A stratified 60-script manual audit (`audit_labeled.csv`, 20 per tier) gives accuracy, per-tier precision and
+  recall, and Cohen's kappa (`audit_agreement.csv`).
+- Copy spread is compared with Mann-Whitney U (rank-biserial effect sizes), Kruskal-Wallis across tiers, and a
+  chi-square test of the top 1% most-copied skills (17+ copies) against a 10,000-skill random sample.
 
 ## Files
 
@@ -47,13 +31,12 @@ table.
 - The reported numbers were produced with Python 3.14 (the repo `.venv`). Python scripts are classified with
   `ast.parse`, whose accepted syntax changes between Python versions, so another version can move a handful of skills
   between tiers.
-- `audit_sample.csv` from the current code is not the sample Chloe hand-labelled (that sample came from an unordered
+- `audit_sample.csv` from the current code is not the sample that was hand-labelled (that sample came from an unordered
   run). The reported audit agreement is computed from the committed `audit_labeled.csv`, so it does not change.
 
 ## Outputs (in `results/rq3_bundled_scripts/`)
 
-List every file your script writes. Which report table or figure each becomes goes in the
-[root README](../../README.md#reproducing-the-results).
+Which report table or figure each file becomes is in the [root README](../../README.md#reproducing-the-results).
 
 | File | Contents |
 | --- | --- |

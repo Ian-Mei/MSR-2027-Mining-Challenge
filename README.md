@@ -11,22 +11,18 @@ direction 5 (maintenance and trust) of the
 - **RQ2**: Do modified copies of widely reused skills introduce command execution or network access absent from the original?
 - **RQ3**: How often do skills bundle executable files, and how widely are these skills copied?
 
-## Documents
+## Report
 
-- Final report source: [paper/main.tex](paper/main.tex)
-- Course requirements, grading, RQ status and submission checklist: [docs/final_submission.md](docs/final_submission.md)
-- Project plan and changes since: [docs/project_plan.md](docs/project_plan.md)
+The report source is [paper/main.tex](paper/main.tex) (sections in `paper/sections/`, figures in `paper/figures/`).
+Build it with `cd paper && latexmk -pdf main.tex`.
 
 ## Dataset
 
 GitSkills (Destefanis, Graziotin, Vaccargiu, Ortu; MSR '27) holds 3,797,117 `SKILL.md` occurrences
 from 282,200 public GitHub repositories, collected in July 2026. They dedupe to 1,877,981 distinct contents.
 
-| Source                 | Link                                                   | Notes                                                                                                |
-| ---------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Hugging Face (Parquet) | https://huggingface.co/datasets/mvaccargiu/gitskills   | **What we use**, pinned to revision `ebab17454a7c236f8f26b183567f1a126f42e3f8`. One folder per table |
-| Zenodo (full SQLite)   | https://doi.org/10.5281/zenodo.21875637                | ~44 GB single file                                                                                   |
-| GitHub sample          | https://github.com/giuseppedestefanis/gitskills-sample | Small zip for quick looks                                                                            |
+We use the Hugging Face Parquet mirror, <https://huggingface.co/datasets/mvaccargiu/gitskills>, pinned to
+revision `ebab17454a7c236f8f26b183567f1a126f42e3f8`, with one folder per table.
 
 Tables:
 
@@ -40,7 +36,7 @@ Tables:
 ## Setup
 
 Tested with Python 3.14 on macOS. Needs about 13 GB of free disk for the full download. RAM and runtime (fresh
-clone, macOS): 
+clone, macOS):
 
 - tool_staleness.py: about 1.5 min and 3.9 GB peak memory; with --all-skills, about 4 min and 4.4 GB.
 - rq2_modified_copies/rq2_full.py: about 16 min and 2.6 GB peak memory.
@@ -55,7 +51,11 @@ clone, macOS):
 python -m venv .venv
 source .venv/bin/activate          # macOS/Linux; on Windows Git Bash use .venv/Scripts/activate
 pip install -r requirements.txt
+export PYTHONUTF8=1                # Windows only: skill text has emoji that the default console encoding cannot print
 ```
+
+`requirements.txt` gives minimum versions; `requirements-lock.txt` pins the exact versions of the environment that
+produced the reported results (`pip install -r requirements-lock.txt` to match it).
 
 ## Obtaining the data
 
@@ -74,43 +74,60 @@ python scripts/explore.py
 
 Reported results use the **full** download; results from a partial download will differ.
 
-Query the data with DuckDB:
-
-```python
-import sys; sys.path.insert(0, "src")
-from gitskills.db import connect
-con = connect()
-con.sql("SELECT location_class, count(*) n FROM artifacts GROUP BY 1 ORDER BY n DESC").show()
-```
-
 ## Reproducing the results
 
 Run each script from the repo root. Outputs go to `results/<rq folder>/` (git-ignored). The figures used in the
 report are copied from there into `paper/figures/` by hand and committed.
 
 ```bash
-python analysis/rq1_staleness/run.py             # needs artifacts, repos
-python analysis/rq1_staleness/tool_staleness.py  # needs artifacts; EOL data cached in eol_cache.json
-python analysis/rq1_staleness/tool_staleness.py --all-skills  # robustness check on all distinct skills
-python analysis/rq1_staleness/copy_lag.py        # needs artifacts, repos; source versions cached in upstream_versions.csv
-python analysis/rq1_staleness/model_staleness.py # needs artifacts; retirement dates in model_retirements.csv
+# RQ1 (needs artifacts, repos)
+python analysis/rq1_staleness/run.py
+
+# EOL data is cached in eol_cache.json
+python analysis/rq1_staleness/tool_staleness.py
+
+# robustness check on all distinct skills
+python analysis/rq1_staleness/tool_staleness.py --all-skills
+
+# source versions are cached in upstream_versions.csv
+python analysis/rq1_staleness/copy_lag.py
+
+# retirement dates are in model_retirements.csv
+python analysis/rq1_staleness/model_staleness.py
+
+
+# RQ2 (needs artifacts, repos)
+# tee opens its log file before the script starts, so the folder must exist first
 mkdir -p results/rq2_modified_copies
-python analysis/rq2_modified_copies/rq2_full.py | tee results/rq2_modified_copies/full_run.log           # needs artifacts, repos; slowest, run first
-python analysis/rq2_modified_copies/refine_full.py | tee results/rq2_modified_copies/refine_full.log      # needs full_flags.csv
+
+# slowest; writes full_flags.csv, which the next three scripts read
+python analysis/rq2_modified_copies/rq2_full.py | tee results/rq2_modified_copies/full_run.log
+
+python analysis/rq2_modified_copies/refine_full.py | tee results/rq2_modified_copies/refine_full.log
 python analysis/rq2_modified_copies/bootstrap_groups.py | tee results/rq2_modified_copies/bootstrap_groups.log
 python analysis/rq2_modified_copies/flag_concentration.py | tee results/rq2_modified_copies/flag_concentration.log
-python analysis/rq2_modified_copies/campaign.py | tee results/rq2_modified_copies/campaign.log           # needs artifacts; runs five steps in order
-python analysis/rq2_modified_copies/check_parts.py | tee results/rq2_modified_copies/check_parts.log     # needs artifacts
-python analysis/rq2_modified_copies/parent_sensitivity.py   # report numbers come from the first 7 of 31 parts (see note)
-python analysis/rq2_modified_copies/validation_evidence.py  # same; prints evidence for the manual labels
-python analysis/rq3_bundled_scripts/run.py          # needs artifacts, artifact_siblings; audit labels in audit_labeled.csv
-python analysis/rq3_bundled_scripts/plot_figures.py # regenerates RQ3 figures from results/rq3_bundled_scripts/
+
+# parent-free scan; runs five steps in order
+python analysis/rq2_modified_copies/campaign.py | tee results/rq2_modified_copies/campaign.log
+
+# how the data parts are ordered (needs artifacts only)
+python analysis/rq2_modified_copies/check_parts.py | tee results/rq2_modified_copies/check_parts.log
+
+# parent_sensitivity.py and validation_evidence.py: see "RQ2 numbers from the 48% slice" below
+
+
+# RQ3 (needs artifacts, artifact_siblings); audit labels are in audit_labeled.csv
+python analysis/rq3_bundled_scripts/run.py
+
+# regenerates the RQ3 figures from results/rq3_bundled_scripts/
+python analysis/rq3_bundled_scripts/plot_figures.py
 ```
 
 Every table and figure in the report, and where it comes from:
 
 | Report item                                                                      | Script                                                  | Output file                                                |
 | -------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
+| Table `tab:data-points` (data points per analysis)                               | each RQ's scripts below                                 | `repo_staleness_summary.csv`, `repo_staleness_age_conditioned.csv`, `copy_lag_summary.csv`, `model_staleness_summary.csv`, `tool_staleness_summary.csv` (RQ1); `full_summary.csv` (RQ2); `copy_spread_summary.csv` (RQ3) |
 | Table `tab:rq1-repo` (RQ1 repo staleness, all-skills column)                     | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_staleness_summary.csv`         |
 | Table `tab:rq1-repo` (old-enough and each-repo-once columns)                     | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_staleness_age_conditioned.csv` |
 | Not in report (RQ1 gap histogram)                                                | `analysis/rq1_staleness/run.py`                         | `results/rq1_staleness/repo_gap_hist.png`                  |
@@ -129,10 +146,10 @@ Every table and figure in the report, and where it comes from:
 | Table `tab:rq2-rates` (RQ2 pooled command-flag rates, groups, modified copies)       | `analysis/rq2_modified_copies/rq2_full.py`              | `results/rq2_modified_copies/full_summary.csv`             |
 | Table `tab:rq2-rates` (group-bootstrap CIs and top-minus-random difference)          | `analysis/rq2_modified_copies/bootstrap_groups.py`      | `results/rq2_modified_copies/bootstrap_groups.log`         |
 | Table `tab:rq2-rates` caption (benchmark excluded), text (unique pairs, groups with a flag) | `analysis/rq2_modified_copies/refine_full.py`    | `results/rq2_modified_copies/refine_full.log`, `unique_flagged_changes.csv` |
-| Table `tab:rq2-conc` (rate without the top 1, 3, 5 flag-groups), text (flag types)   | `analysis/rq2_modified_copies/flag_concentration.py`    | `results/rq2_modified_copies/flag_concentration.log`       |
+| Table `tab:rq2-rates` (rate without the top 1, 3, 5 flag-groups), text (flags per skill family) | `analysis/rq2_modified_copies/flag_concentration.py`    | `results/rq2_modified_copies/flag_concentration.log`       |
 | Text, Results RQ2 (threshold sensitivity 0.5 / 0.6 / 0.8)                            | `analysis/rq2_modified_copies/rq2_full.py`              | `results/rq2_modified_copies/full_summary.csv`             |
 | Text, Results RQ2 (templated lure, clean siblings, direction)                        | `analysis/rq2_modified_copies/campaign.py`              | `results/rq2_modified_copies/parent_free_scan.csv`, `clean_sibling.csv`, `campaign_direction.csv` |
-| Text, Results RQ2 (parent-rule sensitivity, first 7 parts)                           | `analysis/rq2_modified_copies/parent_sensitivity.py`    | `results/rq2_modified_copies/parent_robust_summary.csv`    |
+| Text, Results RQ2 (parent-rule sensitivity, 48% slice, see below)                    | `analysis/rq2_modified_copies/parent_sensitivity.py`    | `results/rq2_modified_copies/parent_robust_summary.csv`    |
 | Text, Results RQ2 (manual checks: 100 command lines, 30 URL flags)                   | `analysis/rq2_modified_copies/validation_evidence.py`   | terminal output (labels summarized in `analysis/rq2_modified_copies/FINDINGS.md`) |
 | Text, Threats RQ2 (parts follow crawl order, history coverage by part)               | `analysis/rq2_modified_copies/check_parts.py`           | `results/rq2_modified_copies/check_parts.log`              |
 | Table `tab:rq3-tiers` (RQ3 capability breakdown & copy spread)                      | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/copy_spread_summary.csv`      |
@@ -140,20 +157,48 @@ Every table and figure in the report, and where it comes from:
 | Text, Results RQ3 (top 1% copied vs. random sample)                                 | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/top_vs_random_comparison.csv` |
 | Text, Results RQ3 (Mann-Whitney U, Kruskal-Wallis, Chi-square tests)                | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/statistical_tests.csv`        |
 | Text, Methodology RQ3 (60-script manual audit accuracy & Cohen's kappa)             | `analysis/rq3_bundled_scripts/run.py`          | `results/rq3_bundled_scripts/audit_agreement.csv`          |
-| Figure `fig:rq3-tiers` (committed copy `paper/figures/rq3_tier_breakdown_paper.pdf`) | `analysis/rq3_bundled_scripts/plot_figures.py` | `results/rq3_bundled_scripts/rq3_tier_breakdown_paper.pdf` |                                              
+| Figure `fig:rq3-tiers` (committed copy `paper/figures/rq3_tier_breakdown_paper.pdf`) | `analysis/rq3_bundled_scripts/plot_figures.py` | `results/rq3_bundled_scripts/rq3_tier_breakdown_paper.pdf` |
 
-To build the report: `cd paper && latexmk -pdf main.tex`.
+### RQ2 numbers from the 48% slice
+
+The report's RQ2 parent-rule sensitivity and manual-check numbers come from `parent_sensitivity.py` and
+`validation_evidence.py` run on only the first 7 of 31 `artifacts` parts (about 48% of rows). On the full download
+their numbers differ. `validation_evidence.py` reads `full_flags.csv`, so `rq2_full.py` is rerun on the slice first.
+Both scripts print to the terminal; `parent_sensitivity.py` also writes `parent_robust_summary.csv`,
+`parent_robust_rows.csv` and `earliest_commit_evidence.csv`.
+
+```bash
+# keep the full-data RQ2 results; the slice run overwrites them
+mv results/rq2_modified_copies results/rq2_modified_copies_full
+
+# hide parts 7-30, so only part-00000 to part-00006 are read
+mkdir -p data/artifacts_rest
+ls data/gitskills/data/artifacts/*.parquet | tail -n +8 | xargs -I{} mv {} data/artifacts_rest/
+
+# run on the slice
+python analysis/rq2_modified_copies/rq2_full.py
+python analysis/rq2_modified_copies/parent_sensitivity.py
+python analysis/rq2_modified_copies/validation_evidence.py
+
+# put the parts back
+mv data/artifacts_rest/*.parquet data/gitskills/data/artifacts/
+```
+
+### Building the report
+
+```bash
+cd paper && latexmk -pdf main.tex
+```
 
 ## Layout
 
 ```
-docs/        project plan, final submission requirements and checklist
-scripts/     data download and one-off analysis scripts
-src/gitskills/   shared code (DuckDB loader, helpers)
-analysis/    one workspace per RQ (rq1_staleness, rq2_modified_copies, rq3_bundled_scripts); see analysis/README.md
-paper/       LaTeX source for the final report (figures in paper/figures/)
-data/        downloaded dataset (git-ignored)
-results/     generated tables and figures (git-ignored; copy final figures to paper/figures/)
+scripts/         data download (download_data.py) and a quick look at the data (explore.py)
+src/gitskills/   shared code (DuckDB loader, paths)
+analysis/        one folder per RQ (rq1_staleness, rq2_modified_copies, rq3_bundled_scripts)
+paper/           LaTeX source of the report (sections/, figures/, refs.bib)
+data/            downloaded dataset (git-ignored)
+results/         generated tables and figures (git-ignored; final figures are copied to paper/figures/)
 ```
 
 ## Team
